@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UA2 Asincrónica 2 - Tu buscador de verdad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #E31E24;
+      --blue:   #C0392B;
+      --green:  #4A4A4A;
+      --orange: #8E1A1F;
+      --purple: #8E1A1F;
+      --dark:   #1A1A1A;
+      --gray:   #F4F4F4;
+      --border: #E0E0E0;
+      --text:   #1A1A1A;
+      --muted:  #666;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: #F0F0F0; color: var(--text);
+      scroll-snap-type: y mandatory; overflow-y: scroll; height: 100vh;
+    }
+
+    .slide {
+      min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always;
+      display: flex; flex-direction: column; position: relative;
+    }
+
+    /* PORTADA */
+    .slide-cover {
+      background: linear-gradient(135deg, #1A1A1A 0%, #2C2C2C 100%);
+      color: white; justify-content: center; padding: 80px;
+      border-bottom: 6px solid var(--red);
+    }
+    .cover-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 24px;
+    }
+    .cover-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 80px; font-weight: 900; text-transform: uppercase;
+      line-height: 0.92; letter-spacing: -0.01em; margin-bottom: 32px;
+    }
+    .cover-title span { color: var(--red); }
+    .cover-desc {
+      font-size: 22px; color: rgba(255,255,255,0.5);
+      max-width: 640px; line-height: 1.65; margin-bottom: 56px;
+    }
+    .cover-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cover-chip {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 600;
+      padding: 8px 16px; border-radius: 20px;
+    }
+    .cover-chip span { color: white; }
+
+    /* SEPARADOR */
+    .slide-separator {
+      background: var(--dark); color: white;
+      justify-content: center; padding: 80px; border-bottom: 6px solid var(--red);
+    }
+    .slide-separator.sep-green  { border-color: var(--green); }
+    .slide-separator.sep-orange { border-color: var(--orange); }
+    .slide-separator.sep-blue   { border-color: var(--blue); }
+    .sep-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+    }
+    .sep-green .sep-num { color: #AFAFAF; }
+    .sep-orange .sep-num { color: #D98A8E; }
+    .sep-blue .sep-num { color: #E08B80; }
+    .sep-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 72px; font-weight: 900; text-transform: uppercase;
+      line-height: 0.92; letter-spacing: -0.01em; margin-bottom: 24px;
+    }
+    .cover-title span, .sep-title span, .concept-title span { color: var(--red) !important; }
+    .sep-desc { font-size: 22px; color: rgba(255,255,255,0.45); max-width: 640px; line-height: 1.65; }
+
+    /* CONCEPTO */
+    .slide-concept {
+      background: white; padding: 56px 80px;
+      border-bottom: 3px solid var(--border); justify-content: center;
+    }
+    .slide-concept.blue-accent   { border-top: 6px solid var(--blue); }
+    .slide-concept.green-accent  { border-top: 6px solid var(--green); }
+    .slide-concept.orange-accent { border-top: 6px solid var(--orange); }
+    .slide-concept.red-accent    { border-top: 6px solid var(--red); }
+    .concept-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
+    }
+    .concept-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 50px; font-weight: 900; text-transform: uppercase;
+      line-height: 0.95; letter-spacing: -0.01em; color: var(--dark); margin-bottom: 26px;
+    }
+    .concept-body { max-width: 940px; }
+    .concept-body.ancho { max-width: 1180px; }
+    .concept-body p { font-size: 20px; line-height: 1.65; color: #333; margin-bottom: 16px; }
+    .concept-body p:last-child { margin-bottom: 0; }
+    .concept-body strong { color: var(--dark); }
+
+    /* CALLOUTS */
+    .callout {
+      border-radius: 6px; padding: 16px 20px; margin: 16px 0;
+      max-width: 940px; display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout-icon { font-size: 18px; flex-shrink: 0; }
+    .callout-content { flex: 1; }
+    .callout-content > strong {
+      display: block; font-size: 14px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px;
+    }
+    .callout-content p { font-size: 17px; line-height: 1.55; margin: 0; }
+    .callout-important { background: #FFF1F2; border: 1px solid #FECDD3; }
+    .callout-important strong { color: var(--red); }
+    .callout-important p { color: #881337; }
+    .callout-tip { background: #F2F2F2; border: 1px solid #DADADA; }
+    .callout-tip strong { color: var(--green); }
+    .callout-tip p { color: #333333; }
+    .callout-info { background: #FBEEEC; border: 1px solid #ECCFCB; }
+    .callout-info strong { color: var(--blue); }
+    .callout-info p { color: #7A1E16; }
+    .callout-warn { background: #F7EFEF; border: 1px solid #E2CACA; }
+    .callout-warn strong { color: var(--orange); }
+    .callout-warn p { color: #5A1418; }
+
+    /* INDICE (sobre fondo oscuro) */
+    .index-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 30px; max-width: 780px; }
+    .index-item {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 16px 20px;
+    }
+    .index-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 8px;
+    }
+    .index-name { font-size: 16px; font-weight: 600; color: white; line-height: 1.4; }
+    .index-type { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* BADGE */
+    .slide-badge {
+      position: absolute; top: 24px; right: 32px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px;
+    }
+    .badge-concepto { background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; }
+    .badge-pasos    { background: #F2F2F2; color: var(--green); border: 1px solid #DADADA; }
+    .badge-practica { background: #F7E3E3; color: #8E1A1F; border: 1px solid #E2CACA; }
+    .badge-cierre   { background: rgba(227,30,36,0.10); color: var(--red); border: 1px solid rgba(227,30,36,0.3); }
+
+    /* RESUMEN */
+    .resumen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; max-width: 880px; }
+    .resumen-item {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 16px 18px;
+    }
+    .resumen-cmd { font-size: 16px; color: white; margin-bottom: 6px; font-weight: 700; }
+    .resumen-desc { font-size: 15px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+    /* TABLA */
+    .tbl { width: 100%; max-width: 940px; border-collapse: collapse; margin-top: 14px; font-size: 16px; }
+    .tbl th {
+      background: var(--dark); color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 9px 14px; text-align: left;
+    }
+    .tbl td { padding: 10px 14px; border-bottom: 1px solid #E0E0E0; vertical-align: middle; line-height: 1.4; }
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tr:nth-child(even) td { background: #F8F8F8; }
+
+    /* VOCABULARIO */
+    .voc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 980px; margin-top: 18px; }
+    .voc-grid.tres { grid-template-columns: repeat(3, 1fr); }
+    .voc-card {
+      background: #F8F8F8; border: 1px solid #E0E0E0; border-left: 4px solid var(--red);
+      border-radius: 8px; padding: 16px 20px;
+    }
+    .voc-nombre {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 900; text-transform: uppercase;
+      color: var(--dark); margin-bottom: 6px;
+    }
+    .voc-desc { font-size: 15px; color: #555; line-height: 1.5; margin-bottom: 6px; }
+    .voc-desc:last-child { margin-bottom: 0; }
+    .voc-desc b { color: var(--dark); }
+    .voc-muestra { margin-top: 10px; }
+
+    /* DEFINICION */
+    .definicion {
+      background: #FFF6F6; border: 2px solid #F3C9CB; border-left: 6px solid var(--red);
+      border-radius: 8px; padding: 20px 24px; margin: 14px 0; max-width: 940px;
+    }
+    .def-k {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+    }
+    .def-txt { font-size: 22px; line-height: 1.5; color: var(--dark); font-weight: 500; }
+    .def-txt strong { font-weight: 800; }
+    .def-ej { font-size: 17px; line-height: 1.55; color: #666; margin-top: 10px; font-style: italic; }
+
+    /* ACTIVIDAD */
+    .actividad {
+      background: #1A1A1A; border-radius: 8px; padding: 20px 24px;
+      margin: 14px 0; max-width: 960px;
+    }
+    .act-k {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+    }
+    .act-t { font-size: 21px; line-height: 1.45; color: white; font-weight: 600; }
+    .act-d { font-size: 16px; line-height: 1.55; color: rgba(255,255,255,0.55); margin-top: 8px; }
+    .act-list { margin-top: 10px; }
+    .act-li {
+      font-size: 17px; color: rgba(255,255,255,0.85); line-height: 1.65;
+      padding-left: 22px; position: relative;
+    }
+    .act-li::before { content: "\2192"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+
+    /* PASO */
+    .paso {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: #F8F8F8; border: 1px solid #E0E0E0; border-left: 5px solid var(--red);
+      border-radius: 8px; padding: 13px 18px; margin: 9px 0; max-width: 940px;
+    }
+    .paso-num {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 900;
+      color: var(--red); line-height: 1; flex-shrink: 0; width: 30px; padding-top: 2px;
+    }
+    .paso-cont { flex: 1; }
+    .paso-tit { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+    .paso-desc { font-size: 15px; color: #444; line-height: 1.5; }
+
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      background: #EBEBEB; padding: 2px 6px; border-radius: 3px; color: #C0392B;
+    }
+    .code-block { background: #1A1A1A; border-radius: 8px; padding: 16px 20px; margin: 12px 0; max-width: 940px; overflow-x: auto; }
+    .code-block pre { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #EDEDED; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+    .code-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px;
+    }
+    .code-block .hl { color: #FF8A8E; font-weight: 600; }
+
+    /* LINEA DE TIEMPO (etapas del modulo) */
+    .timeline { display: flex; align-items: flex-start; margin-top: 26px; position: relative; max-width: 1000px; }
+    .timeline::before {
+      content: ''; position: absolute; top: 26px; left: 12%; right: 12%; height: 3px;
+      background: var(--border); z-index: 0;
+    }
+    .tl-step { flex: 1; text-align: center; position: relative; z-index: 1; padding: 0 8px; }
+    .tl-dot {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: white; border: 3px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 18px; color: #aaa;
+    }
+    .tl-step.now .tl-dot {
+      width: 56px; height: 56px; margin-top: -5px;
+      border-color: var(--red); background: var(--red); color: white; font-size: 22px;
+      box-shadow: 0 6px 18px rgba(227,30,36,0.4);
+    }
+    .tl-tag {
+      display: inline-block; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: white; background: var(--red); border-radius: 10px; padding: 2px 10px; margin-bottom: 8px;
+    }
+    .tl-title {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 800;
+      text-transform: uppercase; color: var(--dark); margin-bottom: 6px; letter-spacing: 0.01em;
+    }
+    .tl-step.now .tl-title { color: var(--red); }
+    .tl-desc { font-size: 14px; color: #666; line-height: 1.5; max-width: 200px; margin: 0 auto; }
+
+    /* GRILLA DE APPS */
+    .apps {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; max-width: 1080px; margin-top: 14px;
+    }
+    .app-item {
+      background: #F8F8F8; border: 1px solid #E0E0E0; border-left: 3px solid var(--red);
+      border-radius: 6px; padding: 10px 14px;
+    }
+    .app-nom { font-size: 17px; font-weight: 700; color: var(--dark); }
+    .app-nom b { color: var(--red); font-family: 'Barlow Condensed', sans-serif; margin-right: 6px; }
+    .app-ia { font-size: 13px; color: #666; line-height: 1.4; margin-top: 3px; }
+
+    /* CHECKPOINT */
+    .chk { max-width: 940px; margin-top: 16px; }
+    .chk-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: #F8F8F8; border: 1px solid #E0E0E0; border-left: 4px solid var(--red);
+      border-radius: 8px; padding: 16px 20px; margin-bottom: 12px;
+    }
+    .chk-num {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900;
+      color: var(--red); line-height: 1; flex-shrink: 0; width: 38px;
+    }
+    .chk-cont { flex: 1; }
+    .chk-tit { font-size: 19px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .chk-desc { font-size: 16px; color: #555; line-height: 1.5; }
+
+    /* CAPTURA REAL */
+    .captura-real {
+      background: #1A1A1A; border: 1px solid #2C2C2C; border-radius: 10px;
+      padding: 10px; margin: 12px 0; max-width: 720px;
+    }
+    .captura-real img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    .captura-real-cap {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35);
+      text-align: center; margin-top: 8px;
+    }
+
+    /* DOS COLUMNAS: texto + telefono o captura */
+    .duo { display: grid; grid-template-columns: 1fr 290px; gap: 36px; align-items: center; max-width: 1120px; }
+    .duo.cap { grid-template-columns: 1fr 1fr; }
+    .trio-fonos { display: flex; gap: 34px; flex-wrap: wrap; justify-content: flex-start; margin-top: 8px; }
+
+    /* MAQUETA DE TELEFONO */
+    .fono {
+      width: 250px; flex-shrink: 0; background: #FFF;
+      border: 9px solid #1A1A1A; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22); position: relative;
+    }
+    .fono.chico { width: 230px; }
+    .fono-status {
+      background: #1A1A1A; color: rgba(255,255,255,0.45);
+      font-size: 10px; padding: 5px 14px; display: flex; justify-content: space-between;
+    }
+    .fono-screen {
+      background: #FFF; padding: 22px 16px; min-height: 420px;
+      display: flex; flex-direction: column; align-items: center; gap: 11px;
+    }
+    .fono-screen.izq { align-items: stretch; }
+    .fono-logo {
+      width: 62px; height: 62px; border-radius: 12px; background: #3DDC84;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fono-img {
+      width: 100%; height: 110px; border-radius: 8px; background: linear-gradient(135deg,#F3C9CB,#E8E8E8);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; color: #999;
+    }
+    .fono-titulo {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px;
+      color: var(--dark); text-transform: uppercase;
+    }
+    .fono-sub { font-size: 12px; color: #777; text-align: center; }
+    .fono-campo {
+      width: 100%; border-bottom: 2px solid #9E9E9E;
+      padding: 7px 4px; font-size: 12px; color: #9A9A9A;
+    }
+    .fono-check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #444; width: 100%; }
+    .fono-check-box { width: 15px; height: 15px; border: 2px solid #777; border-radius: 3px; flex-shrink: 0; }
+    .fono-check-box.on { background: #6750A4; border-color: #6750A4; }
+    .fono-switch { width: 30px; height: 16px; border-radius: 9px; background: #6750A4; position: relative; flex-shrink: 0; }
+    .fono-switch::after { content: ''; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: white; }
+    .fono-fila { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 12px; color: #333; padding: 6px 0; border-bottom: 1px solid #EEE; }
+    .fono-btn {
+      background: #6750A4; color: #FFF; text-align: center;
+      padding: 9px 22px; border-radius: 20px; font-weight: 600; font-size: 12px;
+    }
+    .fono-btn.ancho { width: 100%; }
+    .fono-link { font-size: 11px; color: #6750A4; }
+    .fono-precio { font-size: 18px; font-weight: 800; color: var(--dark); }
+    .fono-cap {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      text-align: center; margin-top: 10px;
+    }
+    .fono-vacio { color: #CCC; font-size: 11px; text-align: center; margin-top: 150px; }
+
+    /* elementos de la maqueta: nuevo (resaltado) o ya puesto */
+    .nuevo { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+    /* marcas numeradas para la actividad */
+    .mk { position: relative; }
+    .mk::after {
+      content: attr(data-n); position: absolute; left: -26px; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: white;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fono.marcas .fono-screen { padding-left: 34px; }
+
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px; background: var(--red);
+      width: 0%; z-index: 9999; transition: width 0.35s cubic-bezier(0.16,1,0.3,1); pointer-events: none;
+    }
+    .anim {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1);
+    }
+    .slide.visible .anim { opacity: 1; transform: none; }
+    .slide.visible .anim:nth-child(1) { transition-delay:   0ms; }
+    .slide.visible .anim:nth-child(2) { transition-delay: 100ms; }
+    .slide.visible .anim:nth-child(3) { transition-delay: 210ms; }
+    .slide.visible .anim:nth-child(4) { transition-delay: 330ms; }
+    .slide.visible .anim:nth-child(5) { transition-delay: 450ms; }
+    .slide.visible .anim:nth-child(6) { transition-delay: 560ms; }
+
+    /* AGREGADOS S2: piezas de maqueta */
+    .fm-caja { background: #F3C9CB; border-radius: 4px; padding: 8px 14px; font-size: 12px; font-weight: 700; color: var(--dark); text-align: center; }
+    .fm-barra { display: flex; align-items: center; gap: 6px; width: 100%; padding-bottom: 6px; }
+    .fm-h { flex: 1; font-weight: 800; font-size: 15px; color: var(--dark); }
+    .fm-ico { font-size: 15px; color: #6750A4; letter-spacing: 6px; white-space: nowrap; }
+    .fm-fila { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 0; }
+    .fm-car { width: 30px; height: 30px; border-radius: 50%; background: #3DDC84; flex-shrink: 0; }
+    .fm-txt { flex: 1; }
+    .fm-t { font-weight: 700; font-size: 12px; color: var(--dark); }
+    .fm-s { font-size: 10px; color: #777; }
+    .fm-btn { background: #6750A4; color: #FFF; border-radius: 14px; padding: 5px 12px; font-size: 11px; font-weight: 600; }
+    .anida { border: 2px dashed var(--red); border-radius: 8px; padding: 10px 12px 12px; margin: 6px 0; background: #FFF; }
+    .anida .anida { border-color: #6750A4; }
+    .anida-k { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+    .anida .anida .anida-k { color: #6750A4; }
+    .tag { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 9px; border-radius: 12px; background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; }
+  
+    /* AGREGADOS S3 */
+    .fono-radio { display: flex; gap: 10px; font-size: 11px; color: #444; width: 100%; flex-wrap: wrap; }
+    .rb { width: 13px; height: 13px; border: 2px solid #777; border-radius: 50%; display: inline-block; vertical-align: -2px; margin-right: 3px; }
+    .rb.on { border-color: #6750A4; background: radial-gradient(circle, #6750A4 38%, #FFF 44%); }
+    .fono-lbl { font-size: 12px; font-weight: 700; color: var(--dark); width: 100%; }
+    .fono-tarjeta { width: 100%; background: #F3EDF7; border-radius: 4px; padding: 10px; font-size: 11px; color: #333; line-height: 1.5; min-height: 110px; }
+    .fono-multi { width: 100%; border-bottom: 2px solid #9E9E9E; padding: 7px 4px 30px; font-size: 12px; color: #9A9A9A; }
+    .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1120px; }
+    .ba .code-block { margin: 0; }
+    .sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 8px; border: 1px solid #CCC; }
+    .caps { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+    .caps .captura-real { max-width: 230px; margin: 0; }
+    .rub td:first-child { font-weight: 700; width: 28%; }
+
+    </style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="slide slide-cover">
+  <div class="cover-eyebrow anim">Aplicaciones Móviles para IoT &middot; TI3V42 &middot; Unidad 2 &middot; Clase asincrónica 2</div>
+  <div class="cover-title anim">Tu buscador<br><span>de verdad</span></div>
+  <p class="cover-desc anim">Hasta hoy Buscar mostraba tres resultados escritos a mano. En esta clase Buscar le pregunta a iTunes, muestra lo que responde y con un toque guardas la canción en tu colección de Firestore.</p>
+  <div class="cover-chips anim">
+    <span class="cover-chip">Sección <span>114-4A-F2</span></span>
+    <span class="cover-chip">Disponible: Viernes 4 de diciembre, después de clases</span>
+    <span class="cover-chip">Plazo: <span>Jueves 10 de diciembre, 23:59</span></span>
+    <span class="cover-chip">Unas 2 horas &middot; en dupla</span>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Antes de empezar</span>
+  <div class="concept-label anim">Esta clase la haces tú, sin el profe al lado</div>
+  <div class="concept-title anim">Cómo trabajar<br>esta <span>clase</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Primero la ES2</div><div class="paso-desc">Vence el domingo 6 de diciembre, 23:59. Entrégala antes de empezar esta clase: aquí cambia la pantalla Buscar.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Parte desde la sesión 6</div><div class="paso-desc">Tu app ya guarda, lee, suma y elimina en Firestore. Si algo de la sesión 6 no te funciona, arréglalo primero: esta clase lo usa.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Sigue el orden</div><div class="paso-desc">Cuatro piezas. Cada una termina con un recuadro Comprueba antes de seguir.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Todo es sobre Mi Música</div><div class="paso-desc">Lo haces en tu proyecto con tu app. La parte 06 muestra una API para cada app de las duplas: es opcional.</div></div></div><div class="paso"><div class="paso-num">5</div><div class="paso-cont"><div class="paso-tit">Entrega</div><div class="paso-desc">Tres commits con nombre fijo en GitHub antes del plazo: Jueves 10 de diciembre, 23:59.</div></div></div><table class="tbl"><thead><tr><th>Commit</th><th>Cuándo</th></tr></thead><tbody><tr><td>A2 Permiso y modelo</td><td>Al terminar la pieza 1</td></tr><tr><td>A2 Fila y adaptador</td><td>Al terminar la pieza 3</td></tr><tr><td>A2 Buscar en iTunes</td><td>Al terminar la pieza 4 y su prueba</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-separator sep-orange">
+  <span class="slide-badge badge-concepto">Parte 01</span>
+  <div class="sep-num anim">01 &middot; Concepto</div>
+  <div class="sep-title anim">Qué es<br>una <span>API</span></div>
+  <p class="sep-desc anim">Tu app ya habla con Firebase. Ahora va a hablar con otro servicio de internet: el catálogo de iTunes.</p>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">Definición</span>
+  <div class="concept-label anim">Dos palabras nuevas</div>
+  <div class="concept-title anim">API<br>y <span>JSON</span></div>
+  <div class="concept-body ancho anim">
+<div class="definicion anim"><div class="def-k">API</div><div class="def-txt">Una dirección de internet que, en vez de devolver una página para personas, devuelve datos para que una app los use.</div><div class="def-ej">Ejemplo: la API de iTunes recibe lo que buscas (fix you) y responde con las canciones que encontró.</div></div><div class="definicion anim"><div class="def-k">JSON</div><div class="def-txt">El formato de texto en que la API responde. Ordena los datos con llaves { }, corchetes [ ] y pares nombre: valor.</div><div class="def-ej">Ejemplo: "trackName": "Fix You" es el nombre de la canción.</div></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Gratis y sin clave</strong><p>La API de búsqueda de iTunes no pide registro, cuenta ni clave. Basta con la dirección.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-practica">Predice</span>
+  <div class="concept-label anim">Antes de usarla en la app, pruébala en Chrome</div>
+  <div class="concept-title anim">Pregúntale<br>a <span>iTunes</span></div>
+  <div class="concept-body anim">
+<div class="actividad anim"><div class="act-k">Actividad &middot; 5 min &middot; en dupla &middot; en Chrome</div><div class="act-t">Copien esta dirección completa en la barra de Chrome y presionen Enter.</div><div class="act-list"><div class="act-li"><code>https://itunes.apple.com/search?term=tren+al+sur&amp;entity=song&amp;country=CL&amp;limit=20&amp;attribute=songTerm</code></div><div class="act-li">Chrome no muestra una página: descarga un archivo (puede llamarse 1.txt o search). Es normal: iTunes lo envía como archivo.</div><div class="act-li">Ábranlo con doble clic (TextEdit en Mac, Bloc de notas en Windows).</div><div class="act-li">Antes de seguir: ¿cuántas canciones encontró? ¿Dónde aparece el nombre del artista?</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">La dirección</span>
+  <div class="concept-label anim">Una parte fija y seis datos que tú eliges</div>
+  <div class="concept-title anim">La dirección,<br><span>pieza por pieza</span></div>
+  <div class="concept-body ancho anim">
+<div class="voc-grid" style="grid-template-columns:1fr;"><div class="voc-card"><div class="voc-nombre">https://itunes.apple.com/search</div><div class="voc-desc"><strong>Función:</strong> La dirección de la API de búsqueda. Siempre igual.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Lo que va después del ? son los datos de la búsqueda, separados por &amp;.</div></div><div class="voc-card"><div class="voc-nombre">term=tren+al+sur</div><div class="voc-desc"><strong>Función:</strong> Lo que se busca. Los espacios se escriben como +.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> term=fix+you busca Fix You.</div></div><div class="voc-card"><div class="voc-nombre">entity=song</div><div class="voc-desc"><strong>Función:</strong> Qué tipo de resultado quieres.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> song: solo canciones, no discos ni videos.</div></div><div class="voc-card"><div class="voc-nombre">country=CL</div><div class="voc-desc"><strong>Función:</strong> El catálogo de qué país.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> CL: Chile. Cambia qué canciones aparecen y en qué idioma vienen los géneros.</div></div><div class="voc-card"><div class="voc-nombre">limit=20</div><div class="voc-desc"><strong>Función:</strong> Cuántos resultados como máximo.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Con 20 basta para una pantalla.</div></div><div class="voc-card"><div class="voc-nombre">attribute=songTerm</div><div class="voc-desc"><strong>Función:</strong> En qué buscar el término.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> songTerm: en el nombre de la canción. artistTerm: en el nombre del artista. Lo elige el Spinner de Buscar.</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">La respuesta, paso 1 de 2</span>
+  <div class="concept-label anim">Así viene el JSON, por fuera</div>
+  <div class="concept-title anim">Un objeto<br>con <span>dos datos</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">Respuesta de iTunes &middot; para leer, no se copia</div>
+<pre>{
+<span class="hl">  &quot;resultCount&quot;: 2,</span>
+<span class="hl">  &quot;results&quot;: [ ... ]</span>
+}</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">{ }</div><div class="paso-desc">Las llaves encierran un objeto: un grupo de pares nombre: valor.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">"resultCount": 2</div><div class="paso-desc">Cuántas canciones encontró.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">"results": [ ]</div><div class="paso-desc">Los corchetes encierran un arreglo: una lista. Aquí vienen las canciones. Por ahora la mostramos cerrada.</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">La respuesta, paso 2 de 2</span>
+  <div class="concept-label anim">Lo que hay dentro de results</div>
+  <div class="concept-title anim">Una canción,<br>un <span>objeto</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">Respuesta de iTunes &middot; para leer, no se copia</div>
+<pre>{
+  &quot;resultCount&quot;: 2,
+  &quot;results&quot;: [
+<span class="hl">    {</span>
+<span class="hl">      &quot;trackId&quot;: 723798834,</span>
+<span class="hl">      &quot;trackName&quot;: &quot;Tren al Sur&quot;,</span>
+<span class="hl">      &quot;artistName&quot;: &quot;Los Prisioneros&quot;,</span>
+<span class="hl">      &quot;primaryGenreName&quot;: &quot;Pop en español&quot;</span>
+<span class="hl">    },</span>
+<span class="hl">    {</span>
+<span class="hl">      &quot;trackId&quot;: 1855960285,</span>
+<span class="hl">      &quot;trackName&quot;: &quot;Tren al Sur (En Vivo Estadio Chinquihue, Puerto Montt)&quot;,</span>
+<span class="hl">      &quot;artistName&quot;: &quot;Kidd Voodoo&quot;,</span>
+<span class="hl">      &quot;primaryGenreName&quot;: &quot;Urbano latino&quot;</span>
+<span class="hl">    }</span>
+  ]
+}</pre></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Viene mucho más</strong><p>Cada canción trae unos 30 datos (precio, duración, carátula...). Aquí mostramos solo los 4 que usamos. El resto se ignora.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">De JSON a Kotlin</span>
+  <div class="concept-label anim">Qué dato del JSON va a qué dato de la app</div>
+  <div class="concept-title anim">Los cuatro<br><span>datos</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>En el JSON</th><th>Ejemplo</th><th>En la app</th><th>Para qué</th></tr></thead><tbody><tr><td><code>trackId</code></td><td>723798834</td><td><code>trackId: Long</code></td><td>Un número único por canción en iTunes. Será el ID del documento en Firestore.</td></tr><tr><td><code>trackName</code></td><td>Tren al Sur</td><td><code>titulo: String</code></td><td>El título de la fila.</td></tr><tr><td><code>artistName</code></td><td>Los Prisioneros</td><td><code>artista: String</code></td><td>La segunda línea de la fila.</td></tr><tr><td><code>primaryGenreName</code></td><td>Pop en español</td><td><code>genero: String</code></td><td>Al lado del artista.</td></tr></tbody></table><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Los nombres del JSON son exactos</strong><p>trackName con N mayúscula. Si escribes trackname, la app no lo encuentra y se cae la búsqueda.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">El plan</span>
+  <div class="concept-label anim">Cuatro piezas, en este orden</div>
+  <div class="concept-title anim">Lo que vas<br>a <span>construir</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>Pieza</th><th>Archivos</th><th>Qué hace</th></tr></thead><tbody><tr><td>1</td><td>AndroidManifest.xml y Resultado.kt</td><td>El permiso de internet y los 4 datos de un resultado</td></tr><tr><td>2</td><td>item_resultado.xml</td><td>El diseño de una fila de resultado, con un botón +</td></tr><tr><td>3</td><td>ResultadoAdapter.kt</td><td>Llena las filas, y el + guarda la canción en Firestore</td></tr><tr><td>4</td><td>activity_buscar.xml y BuscarActivity.kt</td><td>Las 3 filas fijas se van; Buscar pregunta a iTunes y muestra la respuesta</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-separator sep-blue">
+  <span class="slide-badge badge-concepto">Parte 02</span>
+  <div class="sep-num anim">02 &middot; Pieza 1</div>
+  <div class="sep-title anim">Permiso<br>y <span>modelo</span></div>
+  <p class="sep-desc anim">Android no deja que una app use internet si no lo declara. Y cada resultado necesita su data class.</p>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 1 de 3 &middot; AndroidManifest.xml</span>
+  <div class="concept-label anim">app, manifests, AndroidManifest.xml</div>
+  <div class="concept-title anim">El permiso<br>de <span>internet</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">AndroidManifest.xml &middot; el comienzo del archivo</div>
+<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
+
+<span class="hl">    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; /&gt;</span>
+
+    &lt;application
+        android:allowBackup=&quot;true&quot;
+        android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot;
+        android:fullBackupContent=&quot;@xml/backup_rules&quot;
+        android:icon=&quot;@mipmap/ic_launcher&quot;
+        android:label=&quot;@string/app_name&quot;
+        android:roundIcon=&quot;@mipmap/ic_launcher_round&quot;
+        android:supportsRtl=&quot;true&quot;
+        android:theme=&quot;@style/Theme.MiMusica&quot;&gt;</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Abre AndroidManifest.xml</div><div class="paso-desc">Panel izquierdo, vista Android: app, manifests.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Busca la línea uses-permission</div><div class="paso-desc">Si ya está (algunos la agregaron en la sesión 5), no la repitas.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Si no está, escríbela</div><div class="paso-desc">Después de la línea que empieza con &lt;manifest y antes de &lt;application.</div></div></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>&lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; /&gt;</code></td><td>Declara que la app usa internet. Sin esto, la búsqueda falla con Permission denied (missing INTERNET permission).</td></tr></tbody></table><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Por qué Firebase funcionaba sin escribirla</strong><p>Las librerías de Firebase traen este permiso y Android lo suma solo. Igual lo escribimos: tu app lo usa directamente desde hoy.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 2 de 3 &middot; Resultado.kt</span>
+  <div class="concept-label anim">Igual que Cancion.kt en la clase asincrónica 1</div>
+  <div class="concept-title anim">Crea<br><span>Resultado.kt</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Clic derecho en com.example.mimusica</div><div class="paso-desc">Panel izquierdo, vista Android: app, kotlin+java, com.example.mimusica.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">New, Kotlin Class/File</div><div class="paso-desc">En la ventana que aparece, elige Data class.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Nombre</div><div class="paso-desc">Resultado. Enter.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Borra lo que generó y escribe el archivo de abajo</div><div class="paso-desc"></div></div></div><div class="code-block"><div class="code-title">Resultado.kt</div>
+<pre>package com.example.mimusica
+
+data class Resultado(
+    val trackId: Long,
+    val titulo: String,
+    val artista: String,
+    val genero: String
+)</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val trackId: Long,</code></td><td>El número de iTunes. Es Long (número grande) porque pasa de 2.000 millones: un Int no alcanza.</td></tr><tr><td><code>val titulo: String,</code></td><td>El nombre de la canción.</td></tr><tr><td><code>val artista: String,</code></td><td>El artista.</td></tr><tr><td><code>val genero: String</code></td><td>El género que trae iTunes.</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-concepto">Paso 3 de 3 &middot; Por qué otra data class</span>
+  <div class="concept-label anim">Cancion y Resultado se parecen, pero no son lo mismo</div>
+  <div class="concept-title anim">Resultado<br>no es <span>Cancion</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th></th><th>Cancion (sesión 6)</th><th>Resultado (hoy)</th></tr></thead><tbody><tr><td>Qué es</td><td>Una canción de tu colección, guardada en Firestore</td><td>Una canción que respondió iTunes, todavía no guardada</td></tr><tr><td>id</td><td>id: String, el documento de Firestore</td><td>trackId: Long, el número de iTunes</td></tr><tr><td>veces</td><td>Sí: cuántas veces la escuchaste</td><td>No: nadie la ha escuchado todavía</td></tr></tbody></table><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>Resultado.kt no tiene nada en rojo y AndroidManifest.xml tiene una sola línea uses-permission de INTERNET.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-pasos">Commit</span>
+  <div class="concept-label anim">Cuando esta parte funcione en tu app</div>
+  <div class="concept-title anim">Commit<br><span>A2 Permiso y modelo</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Git, Commit</div><div class="paso-desc">Menú Git, Commit (o Cmd+K en Mac / Ctrl+K en Windows).</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Revisa los archivos marcados</div><div class="paso-desc">AndroidManifest.xml y Resultado.kt.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Mensaje, escrito exactamente así</div><div class="paso-desc">A2 Permiso y modelo</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Commit and Push</div><div class="paso-desc">El botón de la flecha al lado de Commit. Confirma Push. Tu dupla hace Git, Pull.</div></div></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Por qué el nombre fijo</strong><p>El profe revisa la clase asincrónica por estos commits en GitHub. Si el mensaje es otro, no se encuentra.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-separator sep-green">
+  <span class="slide-badge badge-concepto">Parte 03</span>
+  <div class="sep-num anim">03 &middot; Piezas 2 y 3</div>
+  <div class="sep-title anim">La fila<br>y el <span>adaptador</span></div>
+  <p class="sep-desc anim">El mismo camino de la clase asincrónica 1: un XML para una fila y un adaptador que la repite. La diferencia: el botón + guarda en Firestore.</p>
+</div>
+
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-pasos">Pieza 2 &middot; item_resultado.xml</span>
+  <div class="concept-label anim">res, layout, New, Layout Resource File</div>
+  <div class="concept-title anim">Crea<br><span>item_resultado.xml</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Clic derecho en res, layout</div><div class="paso-desc">New, Layout Resource File.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">File name</div><div class="paso-desc">item_resultado</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Root element</div><div class="paso-desc">Bórralo y escribe LinearLayout. Si queda ConstraintLayout, la fila no se arma bien.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">OK, y vista Code</div><div class="paso-desc">Borra todo lo que generó y escribe el archivo de la siguiente diapositiva.</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-pasos">Pieza 2 &middot; El archivo</span>
+  <div class="concept-label anim">La fila de las 3 filas fijas de Buscar, con ids y un botón +</div>
+  <div class="concept-title anim">La fila<br>de <span>resultado</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">item_resultado.xml</div>
+<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:orientation=&quot;horizontal&quot;
+    android:gravity=&quot;center_vertical&quot;
+    android:paddingVertical=&quot;8dp&quot;&gt;
+
+    &lt;ImageView
+        android:layout_width=&quot;56dp&quot;
+        android:layout_height=&quot;56dp&quot;
+        android:src=&quot;@mipmap/ic_launcher&quot;
+        android:contentDescription=&quot;Carátula&quot; /&gt;
+
+    &lt;LinearLayout
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_weight=&quot;1&quot;
+        android:layout_marginStart=&quot;12dp&quot;
+        android:orientation=&quot;vertical&quot;&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/txtTituloResultado&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:text=&quot;Título&quot;
+            android:textSize=&quot;18sp&quot;
+            android:textStyle=&quot;bold&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/txtArtistaResultado&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:text=&quot;Artista · Género&quot;
+            android:textSize=&quot;14sp&quot; /&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btnGuardarResultado&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;+&quot; /&gt;
+&lt;/LinearLayout&gt;</pre></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-pasos">Pieza 2 &middot; Línea por línea</span>
+  <div class="concept-label anim">Lo que importa de la fila</div>
+  <div class="concept-title anim">Qué dice<br>la <span>fila</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>android:layout_height=&quot;wrap_content&quot;</code></td><td>En la raíz: la fila mide lo que su contenido. Con match_parent, cada fila ocuparía toda la pantalla.</td></tr><tr><td><code>android:id=&quot;@+id/txtTituloResultado&quot;</code></td><td>El título. El adaptador lo busca por este id.</td></tr><tr><td><code>android:id=&quot;@+id/txtArtistaResultado&quot;</code></td><td>Artista y género en una línea.</td></tr><tr><td><code>android:id=&quot;@+id/btnGuardarResultado&quot;</code></td><td>El botón + que guarda la canción.</td></tr><tr><td><code>android:text=&quot;+&quot;</code></td><td>El texto del botón.</td></tr></tbody></table><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Sin android:onClick</strong><p>Igual que el +1 de la clase asincrónica 1: en una fila que se repite, el clic se programa en el adaptador con setOnClickListener.</p></div></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>La vista Split muestra una fila: el ícono, Título en negrita, Artista · Género y el botón +.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">Pieza 3 &middot; ResultadoAdapter.kt</span>
+  <div class="concept-label anim">com.example.mimusica, New, Kotlin Class/File, Class</div>
+  <div class="concept-title anim">Crea<br><span>ResultadoAdapter.kt</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Clic derecho en com.example.mimusica</div><div class="paso-desc">New, Kotlin Class/File.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Elige Class</div><div class="paso-desc">No Data class: un adaptador no es un modelo.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Nombre</div><div class="paso-desc">ResultadoAdapter. Enter.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Borra lo que generó</div><div class="paso-desc">Lo escribes en tres partes: A, B y C.</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">Pieza 3 &middot; Parte A</span>
+  <div class="concept-label anim">Los import, la clase, el ViewHolder y dos funciones</div>
+  <div class="concept-title anim">Parte A:<br>el <span>inicio</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">ResultadoAdapter.kt &middot; Parte A</div>
+<pre>package com.example.mimusica
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
+
+class ResultadoAdapter(private val resultados: List&lt;Resultado&gt;) :
+    RecyclerView.Adapter&lt;ResultadoAdapter.FilaViewHolder&gt;() {
+
+    class FilaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val txtTitulo: TextView = view.findViewById(R.id.txtTituloResultado)
+        val txtArtista: TextView = view.findViewById(R.id.txtArtistaResultado)
+        val btnGuardar: Button = view.findViewById(R.id.btnGuardarResultado)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilaViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_resultado, parent, false)
+        return FilaViewHolder(view)
+    }
+
+    override fun getItemCount(): Int {
+        return resultados.size
+    }</pre></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Compáralo con CancionAdapter.kt</strong><p>Es el mismo esqueleto con otros nombres: Resultado en vez de Cancion, item_resultado en vez de item_cancion, y tres componentes en el ViewHolder.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">Pieza 3 &middot; Parte A, línea por línea</span>
+  <div class="concept-label anim">Lo nuevo respecto de CancionAdapter</div>
+  <div class="concept-title anim">Lo que<br><span>cambia</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>import com.google.firebase.firestore.SetOptions</code></td><td>Una opción de Firestore para guardar sin borrar lo que ya había. Se usa en la Parte C.</td></tr><tr><td><code>import android.widget.Toast</code></td><td>El + avisa con un Toast si se guardó.</td></tr><tr><td><code>class ResultadoAdapter(private val resultados: List&lt;Resultado&gt;)</code></td><td>Recibe la lista de resultados de iTunes.</td></tr><tr><td><code>val btnGuardar: Button = view.findViewById(R.id.btnGuardarResultado)</code></td><td>El botón + de cada fila.</td></tr><tr><td><code>R.layout.item_resultado</code></td><td>Cada fila se arma con el XML de la pieza 2.</td></tr><tr><td><code>return resultados.size</code></td><td>Hay tantas filas como resultados.</td></tr></tbody></table><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>En rojo hasta la Parte C</strong><p>La clase sale subrayada en rojo porque todavía le falta onBindViewHolder. Es esperado.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">Pieza 3 &middot; Parte B</span>
+  <div class="concept-label anim">Después de getItemCount, antes de la última llave</div>
+  <div class="concept-title anim">Parte B:<br>llenar la <span>fila</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">ResultadoAdapter.kt &middot; Parte B (inicio de onBindViewHolder)</div>
+<pre>    override fun onBindViewHolder(holder: FilaViewHolder, position: Int) {
+        val resultado = resultados[position]
+        holder.txtTitulo.text = resultado.titulo
+        holder.txtArtista.text = &quot;${resultado.artista} · ${resultado.genero}&quot;</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val resultado = resultados[position]</code></td><td>El resultado que va en esta fila.</td></tr><tr><td><code>holder.txtTitulo.text = resultado.titulo</code></td><td>Escribe el título.</td></tr><tr><td><code>holder.txtArtista.text = &quot;${resultado.artista} · ${resultado.genero}&quot;</code></td><td>Escribe artista y género en una línea, separados por un punto medio.</td></tr></tbody></table><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>La función queda abierta</strong><p>La llave de onBindViewHolder se cierra al final de la Parte C.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">Antes de la Parte C</span>
+  <div class="concept-label anim">Cómo guardar sin duplicar</div>
+  <div class="concept-title anim">El trackId<br>como <span>ID</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">En la sesión 6, add() inventaba el ID</div><div class="paso-desc">Si guardas Fix You dos veces con add(), quedan dos documentos: la canción aparece repetida en la Lista.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Hoy el ID lo ponemos nosotros</div><div class="paso-desc">.document("723798834") usa el trackId de iTunes como ID. Una canción de iTunes es siempre el mismo documento.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">.set(datos)</div><div class="paso-desc">Escribe ese documento. Si no existe, lo crea; si existe, lo reemplaza.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">SetOptions.merge()</div><div class="paso-desc">Con merge, si ya existe, solo cambia los campos que envías. Como no enviamos veces, las veces que ya la escuchaste no se pierden.</div></div></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>¿Y veces en una canción nueva?</strong><p>No se envía. La Lista de la sesión 6 lo lee con getLong("veces") ?: 0L: si no existe, muestra 0. Al tocar +1 por primera vez, update lo crea.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">Pieza 3 &middot; Parte C</span>
+  <div class="concept-label anim">Debajo de la Parte B: el botón + y el cierre</div>
+  <div class="concept-title anim">Parte C:<br>el <span>+ guarda</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">ResultadoAdapter.kt &middot; Parte C (final de onBindViewHolder y de la clase)</div>
+<pre>        holder.btnGuardar.setOnClickListener {
+            val contexto = holder.itemView.context
+            val uid = FirebaseAuth.getInstance().currentUser!!.uid
+            val datos = hashMapOf(
+                &quot;titulo&quot; to resultado.titulo,
+                &quot;artista&quot; to resultado.artista,
+                &quot;genero&quot; to resultado.genero
+            )
+
+            val db = FirebaseFirestore.getInstance()
+            db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)
+                .document(resultado.trackId.toString())
+                .set(datos, SetOptions.merge())
+                .addOnCompleteListener { tarea -&gt;
+                    if (tarea.isSuccessful) {
+                        Toast.makeText(contexto, &quot;Guardada: ${resultado.titulo}&quot;, Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(contexto, &quot;No se pudo guardar: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()
+                    }
+                }
+        }
+    }
+}</pre></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">Pieza 3 &middot; Parte C, línea por línea</span>
+  <div class="concept-label anim">Casi igual que Guardar de la sesión 6</div>
+  <div class="concept-title anim">Qué pasa<br>al <span>tocar +</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>holder.btnGuardar.setOnClickListener {</code></td><td>Lo de las llaves corre al tocar el + de esta fila.</td></tr><tr><td><code>val contexto = holder.itemView.context</code></td><td>El adaptador no es una pantalla: el Toast necesita el contexto de la fila.</td></tr><tr><td><code>val uid = FirebaseAuth.getInstance().currentUser!!.uid</code></td><td>La cuenta con sesión abierta.</td></tr><tr><td><code>val datos = hashMapOf(</code></td><td>titulo, artista y genero. Sin veces, a propósito.</td></tr><tr><td><code>.document(resultado.trackId.toString())</code></td><td>El ID del documento es el trackId. toString() lo convierte a texto: los ID de Firestore son texto.</td></tr><tr><td><code>.set(datos, SetOptions.merge())</code></td><td>Crea la canción, o actualiza sus datos sin tocar veces si ya estaba.</td></tr><tr><td><code>.addOnCompleteListener { tarea -&gt;</code></td><td>Sin this entre paréntesis: el adaptador no es una pantalla.</td></tr><tr><td><code>Toast.makeText(contexto, &quot;Guardada: ${resultado.titulo}&quot;, Toast.LENGTH_SHORT).show()</code></td><td>Avisa qué canción se guardó.</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">El archivo completo</span>
+  <div class="concept-label anim">Así queda ResultadoAdapter.kt</div>
+  <div class="concept-title anim">Adaptador<br><span>completo</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">ResultadoAdapter.kt</div>
+<pre>package com.example.mimusica
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
+
+class ResultadoAdapter(private val resultados: List&lt;Resultado&gt;) :
+    RecyclerView.Adapter&lt;ResultadoAdapter.FilaViewHolder&gt;() {
+
+    class FilaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val txtTitulo: TextView = view.findViewById(R.id.txtTituloResultado)
+        val txtArtista: TextView = view.findViewById(R.id.txtArtistaResultado)
+        val btnGuardar: Button = view.findViewById(R.id.btnGuardarResultado)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilaViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_resultado, parent, false)
+        return FilaViewHolder(view)
+    }
+
+    override fun getItemCount(): Int {
+        return resultados.size
+    }
+
+    override fun onBindViewHolder(holder: FilaViewHolder, position: Int) {
+        val resultado = resultados[position]
+        holder.txtTitulo.text = resultado.titulo
+        holder.txtArtista.text = &quot;${resultado.artista} · ${resultado.genero}&quot;
+
+        holder.btnGuardar.setOnClickListener {
+            val contexto = holder.itemView.context
+            val uid = FirebaseAuth.getInstance().currentUser!!.uid
+            val datos = hashMapOf(
+                &quot;titulo&quot; to resultado.titulo,
+                &quot;artista&quot; to resultado.artista,
+                &quot;genero&quot; to resultado.genero
+            )
+
+            val db = FirebaseFirestore.getInstance()
+            db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)
+                .document(resultado.trackId.toString())
+                .set(datos, SetOptions.merge())
+                .addOnCompleteListener { tarea -&gt;
+                    if (tarea.isSuccessful) {
+                        Toast.makeText(contexto, &quot;Guardada: ${resultado.titulo}&quot;, Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(contexto, &quot;No se pudo guardar: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()
+                    }
+                }
+        }
+    }
+}</pre></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>ResultadoAdapter.kt no tiene nada en rojo. Si SetOptions sale en rojo, falta su import.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-pasos">Commit</span>
+  <div class="concept-label anim">Cuando esta parte funcione en tu app</div>
+  <div class="concept-title anim">Commit<br><span>A2 Fila y adaptador</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Git, Commit</div><div class="paso-desc">Menú Git, Commit (o Cmd+K en Mac / Ctrl+K en Windows).</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Revisa los archivos marcados</div><div class="paso-desc">item_resultado.xml y ResultadoAdapter.kt.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Mensaje, escrito exactamente así</div><div class="paso-desc">A2 Fila y adaptador</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Commit and Push</div><div class="paso-desc">El botón de la flecha al lado de Commit. Confirma Push. Tu dupla hace Git, Pull.</div></div></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Por qué el nombre fijo</strong><p>El profe revisa la clase asincrónica por estos commits en GitHub. Si el mensaje es otro, no se encuentra.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-separator sep-blue">
+  <span class="slide-badge badge-concepto">Parte 04</span>
+  <div class="sep-num anim">04 &middot; Pieza 4</div>
+  <div class="sep-title anim">Buscar<br>en <span>iTunes</span></div>
+  <p class="sep-desc anim">Las tres filas fijas se van. Buscar arma la dirección, la consulta en segundo plano y pone el adaptador con lo que llegó.</p>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 1 de 6 &middot; activity_buscar.xml</span>
+  <div class="concept-label anim">Vista Code: lo resaltado reemplaza al ScrollView con sus 3 filas</div>
+  <div class="concept-title anim">La lista<br>de <span>resultados</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">activity_buscar.xml</div>
+<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:orientation=&quot;vertical&quot;
+    tools:context=&quot;.BuscarActivity&quot;&gt;
+
+    &lt;LinearLayout
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:orientation=&quot;vertical&quot;
+        android:padding=&quot;16dp&quot;&gt;
+
+        &lt;TextView
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:text=&quot;Buscar canción&quot;
+            android:textSize=&quot;24sp&quot;
+            android:textStyle=&quot;bold&quot; /&gt;
+
+        &lt;EditText
+            android:id=&quot;@+id/edtBusqueda&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;16dp&quot;
+            android:hint=&quot;Ejemplo: fix you&quot;
+            android:inputType=&quot;text&quot; /&gt;
+
+        &lt;LinearLayout
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;8dp&quot;
+            android:orientation=&quot;horizontal&quot;
+            android:gravity=&quot;center_vertical&quot;&gt;
+
+            &lt;Spinner
+                android:id=&quot;@+id/spnTipo&quot;
+                android:layout_width=&quot;0dp&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_weight=&quot;1&quot;
+                android:entries=&quot;@array/tipos_busqueda&quot; /&gt;
+
+            &lt;Button
+                android:id=&quot;@+id/btnBuscar&quot;
+                android:layout_width=&quot;wrap_content&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:text=&quot;Buscar&quot;
+                android:onClick=&quot;btnBuscarOnClick&quot; /&gt;
+        &lt;/LinearLayout&gt;
+
+        &lt;Button
+            android:id=&quot;@+id/btnNueva&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;8dp&quot;
+            android:text=&quot;¿No la encuentras? Agrégala a mano&quot;
+            android:onClick=&quot;btnNuevaOnClick&quot; /&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;TextView
+<span class="hl">        android:id=&quot;@+id/txtResultados&quot;</span>
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;16dp&quot;
+        android:text=&quot;Resultados&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+
+<span class="hl">    &lt;androidx.recyclerview.widget.RecyclerView</span>
+<span class="hl">        android:id=&quot;@+id/rvResultados&quot;</span>
+<span class="hl">        android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">        android:layout_height=&quot;0dp&quot;</span>
+<span class="hl">        android:layout_weight=&quot;1&quot;</span>
+<span class="hl">        android:paddingHorizontal=&quot;16dp&quot;</span>
+<span class="hl">        tools:listitem=&quot;@layout/item_resultado&quot; /&gt;</span>
+
+&lt;/LinearLayout&gt;</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Al TextView Resultados</div><div class="paso-desc">Agrégale android:id="@+id/txtResultados": el código le cambia el texto.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Borra el ScrollView completo</div><div class="paso-desc">Desde &lt;ScrollView hasta &lt;/ScrollView&gt;, con las 3 filas de Fix You adentro.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">En su lugar, el RecyclerView</div><div class="paso-desc">Las 7 líneas resaltadas, antes del &lt;/LinearLayout&gt; final.</div></div></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>La vista Split muestra el buscador, el botón Agrégala a mano, Resultados y filas de ejemplo con el botón + (las dibuja tools:listitem).</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 2 de 6 &middot; BuscarActivity.kt</span>
+  <div class="concept-label anim">Al final de onCreate</div>
+  <div class="concept-title anim">Preparar<br>la <span>lista</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">BuscarActivity.kt &middot; onCreate</div>
+<pre>    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_buscar)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets -&gt;
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+<span class="hl">        val rvResultados = findViewById&lt;RecyclerView&gt;(R.id.rvResultados)</span>
+<span class="hl">        rvResultados.layoutManager = LinearLayoutManager(this)</span>
+    }</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val rvResultados = findViewById&lt;RecyclerView&gt;(R.id.rvResultados)</code></td><td>Trae el RecyclerView.</td></tr><tr><td><code>rvResultados.layoutManager = LinearLayoutManager(this)</code></td><td>Una fila debajo de otra. El adapter se pone cuando lleguen los resultados.</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-concepto">Definición</span>
+  <div class="concept-label anim">Por qué el código de la búsqueda va dentro de Thread</div>
+  <div class="concept-title anim">El hilo<br><span>principal</span></div>
+  <div class="concept-body ancho anim">
+<div class="voc-grid" style="grid-template-columns:1fr;"><div class="voc-card"><div class="voc-nombre">Hilo principal</div><div class="voc-desc"><strong>Función:</strong> La parte de la app que dibuja la pantalla y responde a los toques. Si se queda esperando, la app se congela.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Mientras iTunes responde (medio segundo o varios), la pantalla no podría ni mostrar el teclado.</div></div><div class="voc-card"><div class="voc-nombre">Thread { ... }.start()</div><div class="voc-desc"><strong>Función:</strong> Crea otro hilo y ejecuta lo de las llaves ahí, en segundo plano.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> La consulta a iTunes corre en ese hilo; la pantalla sigue respondiendo.</div></div><div class="voc-card"><div class="voc-nombre">runOnUiThread { ... }</div><div class="voc-desc"><strong>Función:</strong> Vuelve al hilo principal para tocar la pantalla. Solo el hilo principal puede cambiar un TextView o un RecyclerView.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Poner el adaptador y los Toast van dentro de runOnUiThread.</div></div><div class="voc-card"><div class="voc-nombre">try { ... } catch (e: Exception) { ... }</div><div class="voc-desc"><strong>Función:</strong> Intenta lo del try; si algo falla (sin internet, respuesta rara), en vez de cerrar la app ejecuta el catch.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> El catch muestra un Toast con el error.</div></div></div><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Si consultas sin Thread</strong><p>Android cierra la app con NetworkOnMainThreadException: no deja usar internet en el hilo principal. Con Firebase no lo veías porque Firebase usa su propio hilo por dentro.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 3 de 6 &middot; btnBuscarOnClick</span>
+  <div class="concept-label anim">Se reemplaza el Toast del final</div>
+  <div class="concept-title anim">Antes y<br><span>después</span></div>
+  <div class="concept-body ancho anim">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:1120px;"><div class="code-block"><div class="code-title">Antes (sesión 4) &middot; final de btnBuscarOnClick</div>
+<pre>        if (busqueda.isEmpty()) {
+            edtBusqueda.error = &quot;Escribe qué quieres buscar&quot;
+            edtBusqueda.requestFocus()
+            return
+        }
+
+        Toast.makeText(this, &quot;$tipo: $busqueda&quot;, Toast.LENGTH_SHORT).show()
+    }</pre></div><div class="code-block"><div class="code-title">Después &middot; btnBuscarOnClick completa</div>
+<pre>    fun btnBuscarOnClick(view: View) {
+        val edtBusqueda = findViewById&lt;EditText&gt;(R.id.edtBusqueda)
+        val spnTipo = findViewById&lt;Spinner&gt;(R.id.spnTipo)
+        val busqueda = edtBusqueda.text.toString().trim()
+        val tipo = spnTipo.selectedItem.toString()
+
+        if (busqueda.isEmpty()) {
+            edtBusqueda.error = &quot;Escribe qué quieres buscar&quot;
+            edtBusqueda.requestFocus()
+            return
+        }
+
+<span class="hl">        val atributo = if (tipo == &quot;Por artista&quot;) &quot;artistTerm&quot; else &quot;songTerm&quot;</span>
+<span class="hl">        val termino = URLEncoder.encode(busqueda, &quot;UTF-8&quot;)</span>
+<span class="hl">        val direccion = &quot;https://itunes.apple.com/search?term=$termino&amp;entity=song&amp;country=CL&amp;limit=20&amp;attribute=$atributo&quot;</span>
+<span class="hl"></span>
+<span class="hl">        Thread {</span>
+<span class="hl">            try {</span>
+<span class="hl">                val texto = URL(direccion).readText()</span>
+<span class="hl">                val resultados = leerResultados(texto)</span>
+<span class="hl">                runOnUiThread {</span>
+<span class="hl">                    mostrarResultados(resultados)</span>
+<span class="hl">                }</span>
+<span class="hl">            } catch (e: Exception) {</span>
+<span class="hl">                runOnUiThread {</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo buscar: ${e.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                }</span>
+<span class="hl">            }</span>
+<span class="hl">        }.start()</span>
+    }</pre></div></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Las validaciones no cambian</div><div class="paso-desc">Leer los campos y el if de busqueda vacía se quedan.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Borra el Toast de "$tipo: $busqueda"</div><div class="paso-desc">Ya no hace falta: ahora se busca de verdad.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Escribe las líneas resaltadas</div><div class="paso-desc">En su lugar, antes de la llave que cierra la función. leerResultados y mostrarResultados salen en rojo hasta los pasos 4 y 5.</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 3 de 6 &middot; Línea por línea</span>
+  <div class="concept-label anim">Armar la dirección y consultar</div>
+  <div class="concept-title anim">La<br><span>consulta</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val atributo = if (tipo == &quot;Por artista&quot;) &quot;artistTerm&quot; else &quot;songTerm&quot;</code></td><td>Si en el Spinner se eligió Por artista, busca en artistas; si no, en canciones. if también puede devolver un valor.</td></tr><tr><td><code>val termino = URLEncoder.encode(busqueda, &quot;UTF-8&quot;)</code></td><td>Prepara el texto para ir en una dirección: los espacios pasan a +, la ñ y las tildes a códigos.</td></tr><tr><td><code>val direccion = &quot;https://itunes.apple.com/search?term=$termino&amp;entity=song&amp;country=CL&amp;limit=20&amp;attribute=$atributo&quot;</code></td><td>La dirección de la parte 01, con lo que escribió la persona y el atributo del Spinner.</td></tr><tr><td><code>Thread {</code></td><td>Todo lo que sigue corre en segundo plano.</td></tr><tr><td><code>val texto = URL(direccion).readText()</code></td><td>Va a internet, consulta la dirección y trae la respuesta completa como texto: el JSON.</td></tr><tr><td><code>val resultados = leerResultados(texto)</code></td><td>Convierte el JSON en una lista de Resultado. Paso 4.</td></tr><tr><td><code>runOnUiThread {</code></td><td>Vuelve al hilo principal...</td></tr><tr><td><code>mostrarResultados(resultados)</code></td><td>...y los muestra. Paso 5.</td></tr><tr><td><code>} catch (e: Exception) {</code></td><td>Si algo falló: Toast con el error, también desde el hilo principal.</td></tr><tr><td><code>}.start()</code></td><td>Arranca el hilo. Sin start(), lo de las llaves nunca corre.</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 4 de 6 &middot; leerResultados</span>
+  <div class="concept-label anim">Una función nueva, debajo de btnBuscarOnClick</div>
+  <div class="concept-title anim">Del JSON<br>a una <span>lista</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">BuscarActivity.kt &middot; función nueva</div>
+<pre>    fun leerResultados(texto: String): List&lt;Resultado&gt; {
+        val resultados = mutableListOf&lt;Resultado&gt;()
+        val json = JSONObject(texto)
+        val lista = json.getJSONArray(&quot;results&quot;)
+
+        for (i in 0 until lista.length()) {
+            val item = lista.getJSONObject(i)
+            val resultado = Resultado(
+                item.getLong(&quot;trackId&quot;),
+                item.getString(&quot;trackName&quot;),
+                item.getString(&quot;artistName&quot;),
+                item.optString(&quot;primaryGenreName&quot;, &quot;&quot;)
+            )
+            resultados.add(resultado)
+        }
+        return resultados
+    }</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val json = JSONObject(texto)</code></td><td>Convierte el texto en un objeto JSON: las llaves de afuera.</td></tr><tr><td><code>val lista = json.getJSONArray(&quot;results&quot;)</code></td><td>Saca el arreglo results: los corchetes con las canciones.</td></tr><tr><td><code>for (i in 0 until lista.length()) {</code></td><td>Repite con i = 0, 1, 2... hasta uno menos que el largo. until deja afuera el último número porque los arreglos parten en 0.</td></tr><tr><td><code>val item = lista.getJSONObject(i)</code></td><td>La canción número i: un objeto entre llaves.</td></tr><tr><td><code>item.getLong(&quot;trackId&quot;)</code></td><td>Lee trackId como número Long.</td></tr><tr><td><code>item.getString(&quot;trackName&quot;)</code></td><td>Lee trackName como texto.</td></tr><tr><td><code>item.optString(&quot;primaryGenreName&quot;, &quot;&quot;)</code></td><td>opt: si el dato no viene, usa "" en vez de fallar. Algunas canciones no traen género.</td></tr><tr><td><code>return resultados</code></td><td>Entrega la lista armada a quien llamó la función.</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 5 de 6 &middot; mostrarResultados</span>
+  <div class="concept-label anim">Otra función nueva, debajo de leerResultados</div>
+  <div class="concept-title anim">Poner los<br><span>resultados</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">BuscarActivity.kt &middot; función nueva</div>
+<pre>    fun mostrarResultados(resultados: List&lt;Resultado&gt;) {
+        val txtResultados = findViewById&lt;TextView&gt;(R.id.txtResultados)
+        val rvResultados = findViewById&lt;RecyclerView&gt;(R.id.rvResultados)
+
+        txtResultados.text = &quot;Resultados (${resultados.size})&quot;
+        rvResultados.adapter = ResultadoAdapter(resultados)
+
+        if (resultados.isEmpty()) {
+            Toast.makeText(this, &quot;No hay canciones con ese nombre&quot;, Toast.LENGTH_SHORT).show()
+        }
+    }</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>txtResultados.text = &quot;Resultados (${resultados.size})&quot;</code></td><td>Muestra cuántos llegaron: Resultados (20).</td></tr><tr><td><code>rvResultados.adapter = ResultadoAdapter(resultados)</code></td><td>Pone el adaptador de la pieza 3 con la lista nueva. Cada búsqueda reemplaza a la anterior.</td></tr><tr><td><code>if (resultados.isEmpty()) {</code></td><td>Si iTunes no encontró nada, avisa.</td></tr></tbody></table><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Los import</strong><p>Al final del paso 6 está el archivo completo con los import nuevos: TextView, LinearLayoutManager, RecyclerView, JSONObject, URL y URLEncoder.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 6 de 6 &middot; El archivo completo</span>
+  <div class="concept-label anim">Así queda BuscarActivity.kt</div>
+  <div class="concept-title anim">Buscar<br><span>completo</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">BuscarActivity.kt</div>
+<pre>package com.example.mimusica
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.widget.EditText
+import android.widget.Spinner
+<span class="hl">import android.widget.TextView</span>
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+<span class="hl">import androidx.recyclerview.widget.LinearLayoutManager</span>
+<span class="hl">import androidx.recyclerview.widget.RecyclerView</span>
+<span class="hl">import org.json.JSONObject</span>
+<span class="hl">import java.net.URL</span>
+<span class="hl">import java.net.URLEncoder</span>
+
+class BuscarActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_buscar)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets -&gt;
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+<span class="hl">        val rvResultados = findViewById&lt;RecyclerView&gt;(R.id.rvResultados)</span>
+<span class="hl">        rvResultados.layoutManager = LinearLayoutManager(this)</span>
+    }
+
+    fun btnBuscarOnClick(view: View) {
+        val edtBusqueda = findViewById&lt;EditText&gt;(R.id.edtBusqueda)
+        val spnTipo = findViewById&lt;Spinner&gt;(R.id.spnTipo)
+        val busqueda = edtBusqueda.text.toString().trim()
+        val tipo = spnTipo.selectedItem.toString()
+
+        if (busqueda.isEmpty()) {
+            edtBusqueda.error = &quot;Escribe qué quieres buscar&quot;
+            edtBusqueda.requestFocus()
+            return
+        }
+
+<span class="hl">        val atributo = if (tipo == &quot;Por artista&quot;) &quot;artistTerm&quot; else &quot;songTerm&quot;</span>
+<span class="hl">        val termino = URLEncoder.encode(busqueda, &quot;UTF-8&quot;)</span>
+<span class="hl">        val direccion = &quot;https://itunes.apple.com/search?term=$termino&amp;entity=song&amp;country=CL&amp;limit=20&amp;attribute=$atributo&quot;</span>
+<span class="hl"></span>
+<span class="hl">        Thread {</span>
+<span class="hl">            try {</span>
+<span class="hl">                val texto = URL(direccion).readText()</span>
+<span class="hl">                val resultados = leerResultados(texto)</span>
+<span class="hl">                runOnUiThread {</span>
+<span class="hl">                    mostrarResultados(resultados)</span>
+<span class="hl">                }</span>
+<span class="hl">            } catch (e: Exception) {</span>
+<span class="hl">                runOnUiThread {</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo buscar: ${e.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                }</span>
+<span class="hl">            }</span>
+<span class="hl">        }.start()</span>
+    }
+
+<span class="hl">    fun leerResultados(texto: String): List&lt;Resultado&gt; {</span>
+<span class="hl">        val resultados = mutableListOf&lt;Resultado&gt;()</span>
+<span class="hl">        val json = JSONObject(texto)</span>
+<span class="hl">        val lista = json.getJSONArray(&quot;results&quot;)</span>
+<span class="hl"></span>
+<span class="hl">        for (i in 0 until lista.length()) {</span>
+<span class="hl">            val item = lista.getJSONObject(i)</span>
+<span class="hl">            val resultado = Resultado(</span>
+<span class="hl">                item.getLong(&quot;trackId&quot;),</span>
+<span class="hl">                item.getString(&quot;trackName&quot;),</span>
+<span class="hl">                item.getString(&quot;artistName&quot;),</span>
+<span class="hl">                item.optString(&quot;primaryGenreName&quot;, &quot;&quot;)</span>
+<span class="hl">            )</span>
+<span class="hl">            resultados.add(resultado)</span>
+<span class="hl">        }</span>
+<span class="hl">        return resultados</span>
+<span class="hl">    }</span>
+
+<span class="hl">    fun mostrarResultados(resultados: List&lt;Resultado&gt;) {</span>
+<span class="hl">        val txtResultados = findViewById&lt;TextView&gt;(R.id.txtResultados)</span>
+<span class="hl">        val rvResultados = findViewById&lt;RecyclerView&gt;(R.id.rvResultados)</span>
+<span class="hl"></span>
+<span class="hl">        txtResultados.text = &quot;Resultados (${resultados.size})&quot;</span>
+<span class="hl">        rvResultados.adapter = ResultadoAdapter(resultados)</span>
+<span class="hl"></span>
+<span class="hl">        if (resultados.isEmpty()) {</span>
+<span class="hl">            Toast.makeText(this, &quot;No hay canciones con ese nombre&quot;, Toast.LENGTH_SHORT).show()</span>
+<span class="hl">        }</span>
+<span class="hl">    }</span>
+
+    fun btnNuevaOnClick(view: View) {
+        val intent = Intent(this, NuevaCancionActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
+}</pre></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>BuscarActivity.kt no tiene nada en rojo. Si URL o JSONObject salen en rojo, revisa que el import sea java.net.URL y org.json.JSONObject (Android Studio a veces ofrece otros).</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-practica">Predice</span>
+  <div class="concept-label anim">Antes de correr la app</div>
+  <div class="concept-title anim">¿Qué va a<br><span>pasar</span>?</div>
+  <div class="concept-body anim">
+<div class="actividad anim"><div class="act-k">Actividad &middot; 3 min &middot; en dupla</div><div class="act-t">Respondan antes de probar.</div><div class="act-list"><div class="act-li">Buscan cuando pase el temblor y guardan con el + la de Soda Stereo. En la Lista tocan 3 veces su +1. Vuelven a Buscar y la guardan otra vez.</div><div class="act-li">¿Cuántas veces aparece Cuando Pase el Temblor en la Lista?</div><div class="act-li">¿Cuántas veces dice que se escuchó: 0 o 3?</div><div class="act-li">¿Qué línea de la Parte C lo decide?</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Prueba</span>
+  <div class="concept-label anim">Corre la app, ingresa y abre Buscar</div>
+  <div class="concept-title anim">Tu buscador,<br><span>funcionando</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Busca cuando pase el temblor, Por canción</div><div class="paso-desc">Resultados (20): la de Soda Stereo primero, y después versiones en vivo y de otros artistas.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Busca soda stereo, Por artista</div><div class="paso-desc">Solo canciones de Soda Stereo: Trátame Suavemente, En la Ciudad de la Furia...</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Busca con el campo vacío</div><div class="paso-desc">Escribe qué quieres buscar, en el campo. No consulta.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Busca qwzxjkvpp</div><div class="paso-desc">Resultados (0) y el Toast No hay canciones con ese nombre.</div></div></div><div class="paso"><div class="paso-num">5</div><div class="paso-cont"><div class="paso-tit">Toca + en Cuando Pase el Temblor de Soda Stereo</div><div class="paso-desc">Toast Guardada: Cuando Pase el Temblor. Vuelve con el botón atrás: aparece en la Lista con 0 veces.</div></div></div><div class="paso"><div class="paso-num">6</div><div class="paso-cont"><div class="paso-tit">Haz la prueba del Predice</div><div class="paso-desc">Aparece una sola vez y conserva sus 3 veces. En la consola, su documento tiene como ID el trackId (un número), no un código inventado.</div></div></div><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Las que agregaste a mano en la sesión 6</strong><p>Tienen un ID inventado por add(). Si guardas la misma canción desde iTunes, quedan dos. Elimina la manual desde el Detalle.</p></div></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>Buscar trae resultados reales, el + guarda en Firestore y guardar dos veces la misma canción no la duplica.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-pasos">Commit</span>
+  <div class="concept-label anim">Cuando esta parte funcione en tu app</div>
+  <div class="concept-title anim">Commit<br><span>A2 Buscar en iTunes</span></div>
+  <div class="concept-body ancho anim">
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Git, Commit</div><div class="paso-desc">Menú Git, Commit (o Cmd+K en Mac / Ctrl+K en Windows).</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Revisa los archivos marcados</div><div class="paso-desc">activity_buscar.xml y BuscarActivity.kt.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Mensaje, escrito exactamente así</div><div class="paso-desc">A2 Buscar en iTunes</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Commit and Push</div><div class="paso-desc">El botón de la flecha al lado de Commit. Confirma Push. Tu dupla hace Git, Pull.</div></div></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Por qué el nombre fijo</strong><p>El profe revisa la clase asincrónica por estos commits en GitHub. Si el mensaje es otro, no se encuentra.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Si algo falla</span>
+  <div class="concept-label anim">Busca el mensaje exacto antes de cambiar código</div>
+  <div class="concept-title anim">Si algo<br><span>falla</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>Mensaje o síntoma</th><th>Dónde</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No se pudo buscar: Unable to resolve host "itunes.apple.com"</td><td>Toast al buscar</td><td>El emulador no tiene internet. Abre Chrome en el emulador; si no carga, Device Manager, Cold Boot Now.</td></tr><tr><td>Permission denied (missing INTERNET permission?)</td><td>Toast al buscar</td><td>Falta la línea uses-permission en AndroidManifest.xml (pieza 1).</td></tr><tr><td>La app se cierra: NetworkOnMainThreadException</td><td>Logcat</td><td>URL(direccion).readText() quedó fuera del Thread { }.</td></tr><tr><td>La app se cierra: CalledFromWrongThreadException</td><td>Logcat</td><td>mostrarResultados o un Toast quedó fuera de runOnUiThread { }.</td></tr><tr><td>No se pudo buscar: No value for trackname</td><td>Toast al buscar</td><td>Un nombre del JSON mal escrito. Son exactos: trackId, trackName, artistName.</td></tr><tr><td>No pasa nada al tocar Buscar</td><td>Al buscar</td><td>Falta .start() al final del Thread.</td></tr><tr><td>No se pudo guardar: PERMISSION_DENIED</td><td>Toast al tocar +</td><td>La ruta no es usuarios / UID / canciones, o las reglas de la sesión 6 no están publicadas.</td></tr><tr><td>La canción aparece repetida en la Lista</td><td>Lista</td><td>Usaste add() en el + en vez de .document(trackId.toString()).set(...).</td></tr><tr><td>Unresolved reference 'SetOptions'</td><td>En el código</td><td>Falta import com.google.firebase.firestore.SetOptions.</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-separator">
+  <span class="slide-badge badge-concepto">Parte 05</span>
+  <div class="sep-num anim">05 &middot; Opcional &middot; Tu app</div>
+  <div class="sep-title anim">Una API<br>para <span>tu app</span></div>
+  <p class="sep-desc anim">Opcional y sin nota. Cada app tiene una API gratis y sin clave, probada el 29 de noviembre. Se usa con el mismo patrón: Thread, readText, JSONObject y runOnUiThread.</p>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Tu app</span>
+  <div class="concept-label anim">Pruébala primero en Chrome, como iTunes en la parte 01</div>
+  <div class="concept-title anim">Una API<br>por <span>app</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>App</th><th>API</th><th>Dirección de ejemplo</th><th>Qué leer</th><th>Cómo se usa</th></tr></thead><tbody><tr><td>Recetario</td><td>TheMealDB</td><td><code style="word-break:break-all">https://www.themealdb.com/api/json/v1/1/search.php?s=chicken</code></td><td>meals[]: idMeal, strMeal, strCategory</td><td>Buscar y guardar</td></tr><tr><td>Control de gastos</td><td>mindicador.cl</td><td><code style="word-break:break-all">https://mindicador.cl/api/dolar</code></td><td>serie[0].valor</td><td>Un dato</td></tr><tr><td>Generador de quiz</td><td>Open Trivia DB</td><td><code style="word-break:break-all">https://opentdb.com/api.php?amount=5&amp;type=multiple</code></td><td>results[]: category, question, correct_answer</td><td>Traer y guardar</td></tr><tr><td>Rutinas de gimnasio</td><td>wger</td><td><code style="word-break:break-all">https://wger.de/api/v2/exerciseinfo/?limit=20&amp;language=2</code></td><td>results[]: id, category.name, translations[]: name</td><td>Traer y guardar</td></tr><tr><td>Diario de lectura</td><td>Open Library</td><td><code style="word-break:break-all">https://openlibrary.org/search.json?q=rayuela&amp;limit=20&amp;fields=key,title,author_name</code></td><td>docs[]: key, title, author_name[0]</td><td>Buscar y guardar</td></tr><tr><td>Itinerario de viaje</td><td>Open-Meteo Geocoding</td><td><code style="word-break:break-all">https://geocoding-api.open-meteo.com/v1/search?name=Valparaiso&amp;count=10&amp;language=es</code></td><td>results[]: id, name, country, latitude, longitude</td><td>Buscar y guardar</td></tr><tr><td>Inventario de almacén</td><td>Open Food Facts</td><td><code style="word-break:break-all">https://world.openfoodfacts.org/api/v2/product/7802920777542.json?fields=product_name,brands</code></td><td>status, product.product_name, product.brands</td><td>Buscar por código y guardar</td></tr><tr><td>Vocabulario de inglés</td><td>Free Dictionary</td><td><code style="word-break:break-all">https://api.dictionaryapi.dev/api/v2/entries/en/house</code></td><td>[0].word, [0].phonetic, [0].meanings[0].definitions[0].definition</td><td>Un dato</td></tr><tr><td>Planificador de estudio</td><td>Nager.Date</td><td><code style="word-break:break-all">https://date.nager.at/api/v3/PublicHolidays/2026/CL</code></td><td>[]: date, localName</td><td>Una lista para mostrar</td></tr><tr><td>Tareas del hogar</td><td>Open-Meteo</td><td><code style="word-break:break-all">https://api.open-meteo.com/v1/forecast?latitude=-33.45&amp;longitude=-70.66&amp;current=temperature_2m,precipitation</code></td><td>current.temperature_2m, current.precipitation</td><td>Un dato</td></tr><tr><td>Cuidado de plantas</td><td>Open-Meteo</td><td><code style="word-break:break-all">https://api.open-meteo.com/v1/forecast?latitude=-33.45&amp;longitude=-70.66&amp;current=temperature_2m,precipitation</code></td><td>current.temperature_2m, current.precipitation</td><td>Un dato</td></tr><tr><td>Reseñas de restaurantes</td><td>Nominatim (OpenStreetMap)</td><td><code style="word-break:break-all">https://nominatim.openstreetmap.org/search?q=restaurante+providencia+santiago&amp;format=json&amp;limit=10</code></td><td>[]: place_id, name, display_name</td><td>Buscar y guardar</td></tr></tbody></table>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Tu app</span>
+  <div class="concept-label anim">Lo que hay que saber de cada una</div>
+  <div class="concept-title anim">Detalles<br>por <span>API</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>App</th><th>Ojo con</th></tr></thead><tbody><tr><td>Recetario</td><td>En inglés. Si no hay resultados, meals viene null: revisa con json.isNull("meals").</td></tr><tr><td>Control de gastos</td><td>El ejemplo de la diapositiva anterior. También sirve /api/uf.</td></tr><tr><td>Generador de quiz</td><td>En inglés. Las preguntas pueden traer &amp;quot; en vez de comillas.</td></tr><tr><td>Rutinas de gimnasio</td><td>En inglés. El nombre está dentro de translations; usa el que tenga language 2.</td></tr><tr><td>Diario de lectura</td><td>author_name es un arreglo: getJSONArray("author_name").getString(0).</td></tr><tr><td>Itinerario de viaje</td><td>Con latitude y longitude puedes pedir el clima a Open-Meteo.</td></tr><tr><td>Inventario de almacén</td><td>Se busca por código de barras. status 0 = no existe. La búsqueda por nombre falla a ratos: no la uses.</td></tr><tr><td>Vocabulario de inglés</td><td>La respuesta parte con [ : se lee con JSONArray(texto), no con JSONObject.</td></tr><tr><td>Planificador de estudio</td><td>Feriados de Chile. Parte con [ : JSONArray(texto).</td></tr><tr><td>Tareas del hogar</td><td>Por ejemplo: si precipitation es 0, buen día para tender ropa.</td></tr><tr><td>Cuidado de plantas</td><td>Las APIs de plantas piden clave. Con la lluvia y la temperatura se decide si regar.</td></tr><tr><td>Reseñas de restaurantes</td><td>Parte con [ : JSONArray(texto). Pide identificar la app y máximo 1 consulta por segundo: ver la última diapositiva de esta parte.</td></tr></tbody></table><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>[ ] o { } al principio</strong><p>Si la respuesta parte con { se lee con JSONObject(texto), como iTunes. Si parte con [ es un arreglo: se lee con JSONArray(texto). Las dos se importan de org.json.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Tu app &middot; Buscar y guardar</span>
+  <div class="concept-label anim">Recetario, quiz, gimnasio, lectura, viaje, inventario y reseñas</div>
+  <div class="concept-title anim">El patrón<br>de <span>Mi Música</span></div>
+  <div class="concept-body ancho anim">
+<table class="tbl"><thead><tr><th>Mi Música</th><th>En tu app</th></tr></thead><tbody><tr><td>Resultado(trackId, titulo, artista, genero)</td><td>Una data class con los datos de la columna Qué leer</td></tr><tr><td>item_resultado.xml + ResultadoAdapter</td><td>Su fila y su adaptador, con el botón que guarda</td></tr><tr><td>leerResultados: getJSONArray("results")</td><td>El nombre del arreglo de su API: meals, docs, results...</td></tr><tr><td>.document(trackId.toString()).set(datos, SetOptions.merge())</td><td>El id de su API como ID del documento, en la colección de la sesión 6</td></tr></tbody></table><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Si su API parte con [</strong><p>Cambia las dos primeras líneas de leerResultados por la de abajo.</p></div></div><div class="code-block"><div class="code-title">Arreglo de afuera &middot; ejemplo con Nager.Date</div>
+<pre>                val lista = JSONArray(texto)
+                for (i in 0 until lista.length()) {
+                    val item = lista.getJSONObject(i)
+                    val nombre = item.getString(&quot;localName&quot;)
+                }</pre></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Tu app &middot; Un dato</span>
+  <div class="concept-label anim">Gastos, vocabulario, tareas y plantas</div>
+  <div class="concept-title anim">Consultar<br>y <span>mostrar</span></div>
+  <div class="concept-body ancho anim">
+<div class="duo cap"><div><div class="code-block"><div class="code-title">activity_... .xml &middot; un botón y un texto</div>
+<pre>        &lt;Button
+            android:id=&quot;@+id/btnDolar&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;16dp&quot;
+            android:text=&quot;Ver dólar de hoy&quot;
+            android:onClick=&quot;btnDolarOnClick&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/txtDolar&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;8dp&quot;
+            android:text=&quot;Dólar hoy: sin consultar&quot;
+            android:textSize=&quot;16sp&quot; /&gt;</pre></div></div><div><div class="code-block"><div class="code-title">...Activity.kt &middot; función nueva (ejemplo con mindicador)</div>
+<pre>    fun btnDolarOnClick(view: View) {
+        val txtDolar = findViewById&lt;TextView&gt;(R.id.txtDolar)
+
+        Thread {
+            try {
+                val texto = URL(&quot;https://mindicador.cl/api/dolar&quot;).readText()
+                val json = JSONObject(texto)
+                val serie = json.getJSONArray(&quot;serie&quot;)
+                val hoy = serie.getJSONObject(0)
+                val valor = hoy.getDouble(&quot;valor&quot;)
+                runOnUiThread {
+                    txtDolar.text = &quot;Dólar hoy: $valor pesos&quot;
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    Toast.makeText(this, &quot;No se pudo consultar: ${e.message}&quot;, Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
+    }</pre></div></div></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>serie.getJSONObject(0)</code></td><td>El primer elemento de la serie: el valor más reciente.</td></tr><tr><td><code>hoy.getDouble(&quot;valor&quot;)</code></td><td>Un número con decimales: getDouble, no getLong.</td></tr><tr><td><code>txtDolar.text = &quot;Dólar hoy: $valor pesos&quot;</code></td><td>Se muestra en la pantalla, dentro de runOnUiThread.</td></tr></tbody></table><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Los import</strong><p>android.widget.TextView, android.widget.Toast, android.view.View, org.json.JSONObject y java.net.URL.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Tu app &middot; Reseñas de restaurantes</span>
+  <div class="concept-label anim">Nominatim pide identificar la app</div>
+  <div class="concept-title anim">Con<br><span>User-Agent</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">En vez de URL(direccion).readText(), dentro del Thread</div>
+<pre>                val conexion = URL(direccion).openConnection()
+                conexion.setRequestProperty(&quot;User-Agent&quot;, &quot;ResenasInacap/1.0&quot;)
+                val texto = conexion.getInputStream().bufferedReader().readText()</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>URL(direccion).openConnection()</code></td><td>Abre la conexión sin leer todavía.</td></tr><tr><td><code>setRequestProperty(&quot;User-Agent&quot;, &quot;ResenasInacap/1.0&quot;)</code></td><td>Le dice a Nominatim qué app pregunta. Sin esto puede rechazar la consulta.</td></tr><tr><td><code>getInputStream().bufferedReader().readText()</code></td><td>Lee la respuesta completa como texto, igual que readText().</td></tr></tbody></table><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Máximo una consulta por segundo</strong><p>Busquen solo al tocar el botón, nunca mientras se escribe. Si el curso entero consulta a la vez desde el laboratorio, Nominatim puede bloquear la conexión.</p></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-practica">Tu app</span>
+  <div class="concept-label anim">Opcional, en dupla, en el proyecto de su app</div>
+  <div class="concept-title anim">Su<br><span>API</span></div>
+  <div class="concept-body anim">
+<div class="actividad anim"><div class="act-k">Actividad opcional &middot; sin nota &middot; en dupla &middot; en Android Studio</div><div class="act-t">Si quieren, conecten su app con su API.</div><div class="act-list"><div class="act-li">Prueben la dirección en Chrome y abran el archivo para ver los nombres exactos</div><div class="act-li">uses-permission de INTERNET en AndroidManifest.xml</div><div class="act-li">Buscar y guardar: data class, fila, adaptador y su pantalla de búsqueda</div><div class="act-li">Un dato: un botón y un TextView</div><div class="act-li">Commit and Push: "API de la app"</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-cierre">Checkpoint</span>
+  <div class="concept-label anim">Sin nota: revísalo antes del plazo</div>
+  <div class="concept-title anim">Checkpoint<br>de <span>entrega</span></div>
+  <div class="concept-body anim">
+<div class="chk"><div class="chk-item"><div class="chk-num">1</div><div class="chk-cont"><div class="chk-tit">Buscar consulta iTunes</div><div class="chk-desc">Por canción y por artista, con resultados reales y el conteo en Resultados (N).</div></div></div><div class="chk-item"><div class="chk-num">2</div><div class="chk-cont"><div class="chk-tit">El + guarda en Firestore</div><div class="chk-desc">La canción aparece en la Lista y en la consola, con el trackId como ID.</div></div></div><div class="chk-item"><div class="chk-num">3</div><div class="chk-cont"><div class="chk-tit">Guardar dos veces no duplica</div><div class="chk-desc">Y no borra las veces que ya la escuchaste.</div></div></div><div class="chk-item"><div class="chk-num">4</div><div class="chk-cont"><div class="chk-tit">Los tres commits en GitHub</div><div class="chk-desc">A2 Permiso y modelo, A2 Fila y adaptador, A2 Buscar en iTunes, antes del Jueves 10 de diciembre, 23:59.</div></div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-separator">
+  <span class="slide-badge badge-cierre">Cierre</span>
+  <div class="sep-num anim">Resumen de la clase</div>
+  <div class="sep-title anim">Lo que te<br><span>llevas</span></div>
+  <div class="resumen-grid anim"><div class="resumen-item"><div class="resumen-cmd">API</div><div class="resumen-desc">Una dirección que responde datos en vez de una página</div></div><div class="resumen-item"><div class="resumen-cmd">JSON</div><div class="resumen-desc">{ } objeto, [ ] arreglo, "nombre": valor</div></div><div class="resumen-item"><div class="resumen-cmd">Thread + runOnUiThread</div><div class="resumen-desc">Internet en segundo plano, la pantalla en el hilo principal</div></div><div class="resumen-item"><div class="resumen-cmd">URL(...).readText()</div><div class="resumen-desc">Consultar la API y traer la respuesta como texto</div></div><div class="resumen-item"><div class="resumen-cmd">JSONObject / getJSONArray</div><div class="resumen-desc">Recorrer la respuesta y armar una lista de Resultado</div></div><div class="resumen-item"><div class="resumen-cmd">set + SetOptions.merge()</div><div class="resumen-desc">Guardar con tu propio ID, sin duplicar y sin borrar lo que ya estaba</div></div>
+  </div>
+  <div style="margin-top:36px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1);">
+    <div style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--red); margin-bottom:12px;">Próxima clase sincrónica (viernes 11/12 &middot; 18:30 a 22:30)</div>
+    <div style="font-size:18px; color:rgba(255,255,255,0.6); line-height:1.6;">
+      Inteligencia artificial en tu app con Firebase AI Logic
+    </div>
+  </div>
+</div>
+
+<script>
+  const slides   = document.querySelectorAll('.slide');
+  const total    = slides.length;
+  const progress = document.getElementById('progress');
+  let current    = 0;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      // Una diapositiva mas alta que la pantalla nunca llega al 40 % de si misma:
+      // se activa tambien cuando cubre el 40 % de la pantalla.
+      const alto = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
+      if (e.intersectionRatio < 0.4 && e.intersectionRect.height / alto < 0.4) return;
+      e.target.classList.add('visible');
+      current = [...slides].indexOf(e.target);
+      progress.style.width = ((current + 1) / total * 100) + '%';
+    });
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+
+  slides.forEach(s => obs.observe(s));
+  slides[0].classList.add('visible');
+  progress.style.width = (1 / total * 100) + '%';
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      // Si la diapositiva actual es mas alta que la pantalla, primero se recorre hacia abajo
+      const r = slides[current].getBoundingClientRect();
+      if (r.bottom > window.innerHeight + 4) {
+        window.scrollBy({ top: Math.min(window.innerHeight * 0.85, r.bottom - window.innerHeight), behavior: 'smooth' });
+      } else { goTo(Math.min(current + 1, total - 1)); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const r = slides[current].getBoundingClientRect();
+      if (r.top < -4) {
+        window.scrollBy({ top: Math.max(-window.innerHeight * 0.85, r.top), behavior: 'smooth' });
+      } else { goTo(Math.max(current - 1, 0)); }
+    } else if (e.key === 'Home') { goTo(0); }
+      else if (e.key === 'End')  { goTo(total - 1); }
+      else if (e.key === 'f' || e.key === 'F') { toggleFS(); }
+  });
+
+  function goTo(idx) { slides[idx].scrollIntoView({ behavior: 'smooth' }); }
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+</script>
+</body>
+</html>
