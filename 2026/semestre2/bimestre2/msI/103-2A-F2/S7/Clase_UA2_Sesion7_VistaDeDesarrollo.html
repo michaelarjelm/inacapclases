@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UA2 Sesión 7 - Vista de Desarrollo: diagrama de componentes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #E31E24;
+      --blue:   #C0392B;
+      --green:  #4A4A4A;
+      --orange: #8E1A1F;
+      --purple: #8E1A1F;
+      --dark:   #1A1A1A;
+      --gray:   #F4F4F4;
+      --border: #E0E0E0;
+      --text:   #1A1A1A;
+      --muted:  #666;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: #F0F0F0; color: var(--text);
+      scroll-snap-type: y mandatory; overflow-y: scroll; height: 100vh;
+    }
+
+    .slide {
+      min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always;
+      display: flex; flex-direction: column; position: relative;
+    }
+
+    /* PORTADA */
+    .slide-cover {
+      background: linear-gradient(135deg, #1A1A1A 0%, #2C2C2C 100%);
+      color: white; justify-content: center; padding: 80px;
+      border-bottom: 6px solid var(--red);
+    }
+    .cover-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 24px;
+    }
+    .cover-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 80px; font-weight: 900; text-transform: uppercase;
+      line-height: 0.92; letter-spacing: -0.01em; margin-bottom: 32px;
+    }
+    .cover-title span { color: var(--red); }
+    .cover-desc {
+      font-size: 22px; color: rgba(255,255,255,0.5);
+      max-width: 620px; line-height: 1.65; margin-bottom: 56px;
+    }
+    .cover-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cover-chip {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 600;
+      padding: 8px 16px; border-radius: 20px;
+    }
+    .cover-chip span { color: white; }
+
+    /* SEPARADOR */
+    .slide-separator {
+      background: var(--dark); color: white;
+      justify-content: center; padding: 80px; border-bottom: 6px solid var(--red);
+    }
+    .slide-separator.sep-green  { border-color: var(--green); }
+    .slide-separator.sep-orange { border-color: var(--orange); }
+    .slide-separator.sep-blue   { border-color: var(--blue); }
+    .sep-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+    }
+    .sep-green .sep-num { color: #AFAFAF; }
+    .sep-orange .sep-num { color: #D98A8E; }
+    .sep-blue .sep-num { color: #E08B80; }
+    .sep-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 72px; font-weight: 900; text-transform: uppercase;
+      line-height: 0.92; letter-spacing: -0.01em; margin-bottom: 24px;
+    }
+    .sep-title span { color: var(--red); }
+    .cover-title span, .sep-title span, .concept-title span { color: var(--red) !important; }
+    .sep-desc { font-size: 22px; color: rgba(255,255,255,0.45); max-width: 620px; line-height: 1.65; }
+
+    /* CONCEPTO */
+    .slide-concept {
+      background: white; padding: 60px 80px;
+      border-bottom: 3px solid var(--border); justify-content: center;
+    }
+    .slide-concept.blue-accent   { border-top: 6px solid var(--blue); }
+    .slide-concept.green-accent  { border-top: 6px solid var(--green); }
+    .slide-concept.orange-accent { border-top: 6px solid var(--orange); }
+    .slide-concept.red-accent    { border-top: 6px solid var(--red); }
+    .concept-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
+    }
+    .concept-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px; font-weight: 900; text-transform: uppercase;
+      line-height: 0.95; letter-spacing: -0.01em; color: var(--dark); margin-bottom: 30px;
+    }
+    .concept-body { max-width: 920px; }
+    .concept-body p { font-size: 21px; line-height: 1.7; color: #333; margin-bottom: 18px; }
+    .concept-body p:last-child { margin-bottom: 0; }
+    .concept-body strong { color: var(--dark); }
+
+    /* CALLOUTS */
+    .callout {
+      border-radius: 6px; padding: 18px 22px; margin: 20px 0;
+      max-width: 920px; display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout-icon { font-size: 20px; flex-shrink: 0; }
+    .callout-content { flex: 1; }
+    .callout-content > strong {
+      display: block; font-size: 14px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .callout-content p { font-size: 18px; line-height: 1.6; margin: 0; }
+    .callout-important { background: #FFF1F2; border: 1px solid #FECDD3; }
+    .callout-important strong { color: var(--red); }
+    .callout-important p { color: #881337; }
+    .callout-tip { background: #F2F2F2; border: 1px solid #DADADA; }
+    .callout-tip strong { color: var(--green); }
+    .callout-tip p { color: #333333; }
+    .callout-info { background: #FBEEEC; border: 1px solid #ECCFCB; }
+    .callout-info strong { color: var(--blue); }
+    .callout-info p { color: #7A1E16; }
+    .callout-warn { background: #F7EFEF; border: 1px solid #E2CACA; }
+    .callout-warn strong { color: var(--orange); }
+    .callout-warn p { color: #5A1418; }
+
+    /* INDICE */
+    .index-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; max-width: 720px; }
+    .index-item {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 18px 20px;
+    }
+    .index-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 8px;
+    }
+    .index-name { font-size: 16px; font-weight: 600; color: white; line-height: 1.4; }
+    .index-type { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* BADGE */
+    .slide-badge {
+      position: absolute; top: 24px; right: 32px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px;
+    }
+    .badge-concepto { background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; }
+    .badge-pasos    { background: #F2F2F2; color: var(--green); border: 1px solid #DADADA; }
+    .badge-practica { background: #F7E3E3; color: #8E1A1F; border: 1px solid #E2CACA; }
+    .badge-cierre   { background: rgba(227,30,36,0.10); color: var(--red); border: 1px solid rgba(227,30,36,0.3); }
+
+    /* RESUMEN */
+    .resumen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; max-width: 880px; }
+    .resumen-item {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 16px 18px;
+    }
+    .resumen-cmd { font-size: 16px; color: white; margin-bottom: 6px; font-weight: 700; }
+    .resumen-desc { font-size: 15px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+    /* TWO COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 920px; margin-top: 20px; }
+    .col-card { background: #F8F8F8; border: 1px solid #E0E0E0; border-radius: 8px; padding: 20px 22px; }
+    .col-card.bad  { border-left: 4px solid var(--red); }
+    .col-card.good { border-left: 4px solid var(--green); }
+    .col-card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 900; text-transform: uppercase;
+      color: var(--dark); margin-bottom: 12px;
+    }
+    .col-card p { font-size: 17px; line-height: 1.6; color: #444; }
+    .col-card p + p { margin-top: 8px; }
+    .col-card ul { margin-left: 18px; }
+    .col-card li { font-size: 17px; line-height: 1.7; color: #444; margin-bottom: 4px; }
+
+    /* TABLA */
+    .tbl { width: 100%; max-width: 920px; border-collapse: collapse; margin-top: 18px; font-size: 17px; }
+    .tbl th {
+      background: var(--dark); color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 10px 16px; text-align: left;
+    }
+    .tbl td { padding: 12px 16px; border-bottom: 1px solid #E0E0E0; vertical-align: middle; line-height: 1.45; }
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tr:nth-child(even) td { background: #F8F8F8; }
+
+    /* VOCABULARIO */
+    .voc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 920px; margin-top: 22px; }
+    .voc-card {
+      background: #F8F8F8; border: 1px solid #E0E0E0; border-left: 4px solid var(--red);
+      border-radius: 8px; padding: 18px 22px;
+    }
+    .voc-nombre {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 900; text-transform: uppercase;
+      color: var(--dark); margin-bottom: 4px;
+    }
+    .voc-desc { font-size: 16px; color: #555; line-height: 1.55; }
+
+    /* DEFINICION */
+    .definicion {
+      background: #FFF6F6; border: 2px solid #F3C9CB; border-left: 6px solid var(--red);
+      border-radius: 8px; padding: 22px 26px; margin: 16px 0; max-width: 920px;
+    }
+    .def-k {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+    }
+    .def-txt { font-size: 23px; line-height: 1.55; color: var(--dark); font-weight: 500; }
+    .def-txt strong { font-weight: 800; }
+    .def-ej { font-size: 18px; line-height: 1.55; color: #666; margin-top: 12px; font-style: italic; }
+
+    /* DIAGRAMA */
+    .diagrama {
+      background: white; border: 1px solid #E0E0E0; border-radius: 8px;
+      padding: 16px; margin: 18px 0; max-width: 920px;
+    }
+    .diagrama-cap {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 8px; text-align: center;
+    }
+
+    /* ACTIVIDAD */
+    .actividad {
+      background: #1A1A1A; border-radius: 8px; padding: 22px 26px;
+      margin: 16px 0; max-width: 950px;
+    }
+    .act-k {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+    }
+    .act-t { font-size: 22px; line-height: 1.5; color: white; font-weight: 600; }
+    .act-d { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,0.55); margin-top: 8px; }
+    .act-list { margin-top: 12px; }
+    .act-li {
+      font-size: 18px; color: rgba(255,255,255,0.85); line-height: 1.7;
+      padding-left: 22px; position: relative;
+    }
+    .act-li::before { content: "\2192"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+
+    /* CHECKPOINT */
+    .chk { max-width: 920px; margin-top: 18px; }
+    .chk-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: #F8F8F8; border: 1px solid #E0E0E0; border-left: 4px solid var(--red);
+      border-radius: 8px; padding: 18px 22px; margin-bottom: 14px;
+    }
+    .chk-num {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 900;
+      color: var(--red); line-height: 1; flex-shrink: 0; width: 40px;
+    }
+    .chk-cont { flex: 1; }
+    .chk-tit { font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .chk-desc { font-size: 17px; color: #555; line-height: 1.5; }
+
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px;
+      background: #EBEBEB; padding: 2px 7px; border-radius: 3px; color: #C0392B;
+    }
+
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px; background: var(--red);
+      width: 0%; z-index: 9999; transition: width 0.35s cubic-bezier(0.16,1,0.3,1); pointer-events: none;
+    }
+    .anim {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1);
+    }
+    .slide.visible .anim { opacity: 1; transform: none; }
+    .slide.visible .anim:nth-child(1) { transition-delay:   0ms; }
+    .slide.visible .anim:nth-child(2) { transition-delay: 100ms; }
+    .slide.visible .anim:nth-child(3) { transition-delay: 210ms; }
+    .slide.visible .anim:nth-child(4) { transition-delay: 330ms; }
+    .slide.visible .anim:nth-child(5) { transition-delay: 450ms; }
+    .slide.visible .anim:nth-child(6) { transition-delay: 560ms; }
+
+    /* AGREGADOS S2 */
+    .voc-grid.tres { grid-template-columns: repeat(3, 1fr); }
+    .pasos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 920px; margin-top: 18px; }
+    .paso {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: #F8F8F8; border: 1px solid #E0E0E0; border-radius: 8px; padding: 14px 18px;
+    }
+    .paso-n {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 900;
+      color: var(--red); line-height: 1; flex-shrink: 0; width: 34px;
+    }
+    .paso-t { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+    .paso-d { font-size: 15px; color: #555; line-height: 1.5; }
+    .tag {
+      display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 9px; border-radius: 12px;
+      background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; white-space: nowrap;
+    }
+    .tag.gris { background: #F2F2F2; color: #4A4A4A; border-color: #DADADA; }
+  
+    /* AGREGADOS S3 */
+    .datos { border-collapse: collapse; margin-top: 14px; font-size: 16px; max-width: 920px; }
+    .datos th { background: #1A1A1A; color: white; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 8px 14px; text-align: left; }
+    .datos td { font-family: 'JetBrains Mono', monospace; font-size: 14px; padding: 8px 14px; border: 1px solid #E0E0E0; }
+    .datos tr.marca td { background: #FFF6F6; }
+  
+    /* AGREGADOS S5 */
+    .formula { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 800; color: var(--dark); line-height: 1.25; margin: 10px 0 6px; }
+    .formula span { color: var(--red); }
+    .guion { max-width: 920px; margin-top: 14px; }
+    .guion-item { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E0E0E0; font-size: 18px; line-height: 1.5; color: #333; }
+    .guion-item:last-child { border-bottom: none; }
+    .guion-n { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; color: var(--red); width: 30px; flex-shrink: 0; }
+    /* AGREGADOS S7: codigo Python */
+    .concept-body.ancho { max-width: 1280px; }
+    .code-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1280px; margin-top: 18px; }
+    .code-grid.dos { grid-template-columns: repeat(2, 1fr); }
+    .code-wrap { min-width: 0; }
+    .code-cap { font-size: 14px; color: #555; margin-bottom: 6px; line-height: 1.4; }
+    .code-cap strong { font-family: 'JetBrains Mono', monospace; color: var(--dark); }
+    .code-block {
+      background: #1A1A1A; color: #EDEDED; border-radius: 8px; padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6;
+      white-space: pre; overflow-x: auto; margin: 0;
+    }
+    .code-grid:not(.dos) .code-block { font-size: 12px; padding: 14px 12px; }
+    .code-block .ck { color: #FF7A7E; font-weight: 600; }
+    .code-block .cs { color: #B5D99C; }
+    .code-block .cn { color: #F2C66D; }
+  </style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="slide slide-cover">
+  <div class="cover-eyebrow anim">Modelamiento de Soluciones Informáticas &middot; TI3V25 &middot; Unidad 2 &middot; Sesión 7</div>
+  <div class="cover-title anim">Vista de<br><span>Desarrollo</span></div>
+  <p class="cover-desc anim">
+    La segunda vista del 4+1. Las piezas de la Vista Lógica se agrupan en partes del software
+    que se programan y se cambian por separado: los componentes.
+  </p>
+  <div class="cover-chips anim">
+    <span class="cover-chip">Sección <span>103-2A-F2</span></span>
+    <span class="cover-chip">Miércoles 2 de diciembre 2026</span>
+    <span class="cover-chip">19:50 a 22:30 &middot; 160 minutos</span>
+    <span class="cover-chip">INACAP Puente Alto</span>
+  </div>
+</div>
+
+<div class="slide slide-separator">
+  <span class="slide-badge badge-concepto">Agenda</span>
+  <div class="sep-num anim">Antes de empezar</div>
+  <div class="sep-title anim">Lo que vemos<br><span>hoy</span></div>
+  <div class="index-grid anim">
+    <div class="index-item">
+      <div class="index-num">00</div>
+      <div class="index-name">De dónde venimos: la Vista Lógica</div>
+      <div class="index-type">Repaso &middot; 10 min</div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">01</div>
+      <div class="index-name">Vista de Desarrollo: componente e interfaz</div>
+      <div class="index-type">Concepto + actividad &middot; 35 min</div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">02</div>
+      <div class="index-name">El diagrama de componentes del taller</div>
+      <div class="index-type">Concepto + demo + actividad &middot; 40 min</div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">03</div>
+      <div class="index-name">Reglas y errores típicos</div>
+      <div class="index-type">Concepto + actividad &middot; 20 min</div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">04</div>
+      <div class="index-name">Taller en draw.io: tu segunda vista</div>
+      <div class="index-type">Práctica guiada &middot; 45 min</div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">05</div>
+      <div class="index-name">Checkpoint y cierre</div>
+      <div class="index-type">Salida &middot; 10 min</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-separator sep-orange">
+  <span class="slide-badge badge-concepto">Bloque 00</span>
+  <div class="sep-num anim">00 &middot; Repaso &middot; 10 min</div>
+  <div class="sep-title anim">De dónde<br><span>venimos</span></div>
+  <p class="sep-desc anim">
+    Las dos sesiones pasadas completaste la Vista Lógica. Hoy el mismo sistema se mira desde otro ángulo.
+  </p>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">Repaso &middot; sesiones 5 y 6</span>
+  <div class="concept-label anim">La Vista Lógica: comunicación (sesión 5) y clases (sesión 6)</div>
+  <div class="concept-title anim">La Vista Lógica<br>del <span>taller</span></div>
+  <div class="concept-body anim">
+    <div class="diagrama">
+      <div class="diagrama-cap">Diagrama de clases &middot; sesión 6</div>
+      <svg viewBox="0 15 1090 470" style="width:100%; height:auto; display:block;"><rect x="400" y="30" width="300" height="142" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="550" y="49" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#1A1A1A">OrdenTrabajo</text><line x1="400" y1="58" x2="700" y2="58" stroke="#1A1A1A" stroke-width="1.5"/><text x="408" y="77" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- numero : Entero</text><text x="408" y="95" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- fecha : Fecha</text><text x="408" y="113" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- horas : Decimal</text><line x1="400" y1="124" x2="700" y2="124" stroke="#1A1A1A" stroke-width="1.5"/><text x="408" y="143" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">+ agregarHoras(horas : Decimal)</text><text x="408" y="161" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">+ calcularTotal() : Decimal</text><rect x="30" y="30" width="250" height="106" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="155" y="49" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#1A1A1A">Vehiculo</text><line x1="30" y1="58" x2="280" y2="58" stroke="#1A1A1A" stroke-width="1.5"/><text x="38" y="77" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- patente : Texto</text><text x="38" y="95" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- marca : Texto</text><line x1="30" y1="106" x2="280" y2="106" stroke="#1A1A1A" stroke-width="1.5"/><text x="38" y="125" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">+ obtenerTipo() : Texto</text><polyline points="280,75 400,75" fill="none" stroke="#1A1A1A" stroke-width="2"/><text x="288" y="67" text-anchor="start" font-family="'Barlow Condensed',sans-serif" font-size="17" font-weight="800" fill="#1A1A1A">1</text><text x="392" y="76" text-anchor="end" font-family="'Barlow Condensed',sans-serif" font-size="26" font-weight="800" fill="#1A1A1A">*</text><rect x="630" y="230" width="450" height="106" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="855" y="249" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#1A1A1A">Tarifa</text><line x1="630" y1="258" x2="1080" y2="258" stroke="#1A1A1A" stroke-width="1.5"/><text x="638" y="277" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- tipoVehiculo : Texto</text><text x="638" y="295" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- valorHora : Decimal</text><line x1="630" y1="306" x2="1080" y2="306" stroke="#1A1A1A" stroke-width="1.5"/><text x="638" y="325" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">+ calcularManoObra(tipo : Texto, horas : Decimal) : Decimal</text><polyline points="700,75 850,75 850,230" fill="none" stroke="#1A1A1A" stroke-width="2"/><text x="708" y="76" text-anchor="start" font-family="'Barlow Condensed',sans-serif" font-size="26" font-weight="800" fill="#1A1A1A">*</text><text x="858" y="222" text-anchor="start" font-family="'Barlow Condensed',sans-serif" font-size="17" font-weight="800" fill="#1A1A1A">1</text><rect x="400" y="330" width="220" height="106" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="510" y="349" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#1A1A1A">LineaRepuesto</text><line x1="400" y1="358" x2="620" y2="358" stroke="#1A1A1A" stroke-width="1.5"/><text x="408" y="377" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- codigo : Texto</text><text x="408" y="395" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- cantidad : Entero</text><line x1="400" y1="406" x2="620" y2="406" stroke="#1A1A1A" stroke-width="1.5"/><text x="408" y="425" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">+ subtotal() : Decimal</text><polygon points="510,172 518,184 510,196 502,184" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/><polyline points="510,196 510,330" fill="none" stroke="#1A1A1A" stroke-width="2"/><text x="520" y="212" text-anchor="start" font-family="'Barlow Condensed',sans-serif" font-size="17" font-weight="800" fill="#1A1A1A">1</text><text x="520" y="331" text-anchor="start" font-family="'Barlow Condensed',sans-serif" font-size="26" font-weight="800" fill="#1A1A1A">*</text><rect x="10" y="330" width="150" height="88" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="85" y="349" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#1A1A1A">Auto</text><line x1="10" y1="358" x2="160" y2="358" stroke="#1A1A1A" stroke-width="1.5"/><text x="18" y="377" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- puertas : Entero</text><line x1="10" y1="388" x2="160" y2="388" stroke="#1A1A1A" stroke-width="1.5"/><rect x="180" y="330" width="150" height="88" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="255" y="349" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#1A1A1A">Camion</text><line x1="180" y1="358" x2="330" y2="358" stroke="#1A1A1A" stroke-width="1.5"/><text x="188" y="377" font-family="'JetBrains Mono',monospace" font-size="12" fill="#1A1A1A">- ejes : Entero</text><line x1="180" y1="388" x2="330" y2="388" stroke="#1A1A1A" stroke-width="1.5"/><polygon points="155,136 166,154 144,154" fill="white" stroke="#1A1A1A" stroke-width="2"/><polyline points="155,154 155,280" fill="none" stroke="#1A1A1A" stroke-width="2"/><polyline points="85,280 255,280" fill="none" stroke="#1A1A1A" stroke-width="2"/><polyline points="85,280 85,330" fill="none" stroke="#1A1A1A" stroke-width="2"/><polyline points="255,280 255,330" fill="none" stroke="#1A1A1A" stroke-width="2"/></svg>
+    </div>
+    <div class="callout callout-info anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>La pregunta de hoy</strong>
+        <p>La Vista Lógica dice qué piezas tiene el sistema, qué saben y cómo colaboran. No dice cómo se reparte el trabajo de programarlas: qué parte hace un equipo, qué parte se puede cambiar sin tocar las demás. Eso lo responde la Vista de Desarrollo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">El mapa del 4+1</span>
+  <div class="concept-label anim">Dónde estamos</div>
+  <div class="concept-title anim">Las <span>cinco</span><br>vistas</div>
+  <div class="concept-body anim">
+    <table class="tbl">
+      <thead><tr><th>Vista</th><th>Pregunta</th><th>Diagrama</th><th>Estado</th></tr></thead>
+      <tbody><tr><td>Lógica</td><td>¿Qué piezas tiene el sistema y cómo colaboran?</td><td>Comunicación y clases</td><td>Sesiones 5 y 6</td></tr><tr><td><strong>Desarrollo</strong></td><td><strong>¿En qué partes se divide el software?</strong></td><td><strong>Componentes</strong></td><td><span class='tag'>Hoy</span></td></tr><tr><td>Procesos</td><td>¿En qué orden ocurren las cosas?</td><td>Secuencia</td><td>Próxima sesión</td></tr><tr><td>Física</td><td>¿En qué computadores queda instalado?</td><td>Despliegue</td><td>Más adelante</td></tr><tr><td>Escenarios (+1)</td><td>¿Cómo funciona todo junto en un caso?</td><td>Recorrido por las cuatro</td><td>Al final</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide slide-separator ">
+  <span class="slide-badge badge-concepto">Bloque 01</span>
+  <div class="sep-num anim">01 &middot; Concepto + actividad &middot; 35 min</div>
+  <div class="sep-title anim">Vista de<br><span>Desarrollo</span></div>
+  <p class="sep-desc anim">
+    Cómo se divide el software en partes, para que cada una se programe, se pruebe y se cambie sin romper las otras.
+  </p>
+</div>
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Definición</span>
+  <div class="concept-label anim">La segunda vista</div>
+  <div class="concept-title anim">Vista de<br><span>Desarrollo</span></div>
+  <div class="concept-body anim">
+    <div class="definicion">
+      <div class="def-k">Vista de Desarrollo</div>
+      <div class="def-txt">La vista que muestra <strong>en qué partes se divide el software</strong> y qué necesita cada parte de las otras.</div>
+      <div class="def-ej">La usan los programadores: dice qué parte construye cada equipo y qué se toca cuando hay que cambiar algo. Se dibuja con el diagrama de componentes.</div>
+    </div>
+    <div class="callout callout-tip anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>Una comparación</strong>
+        <p>En un auto, el motor, la radio y las luces son piezas distintas, conectadas por enchufes estándar. Si cambias la radio por otra, el motor ni se entera. Un sistema bien dividido funciona igual.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Definición</span>
+  <div class="concept-label anim">Las dos piezas nuevas de hoy</div>
+  <div class="concept-title anim">Componente<br>e <span>interfaz</span></div>
+  <div class="concept-body anim">
+    <div class="voc-grid" style="grid-template-columns:1fr;">
+      <div class="voc-card">
+        <div class="voc-nombre">Componente</div>
+        <div class="voc-desc"><strong>Función:</strong> una parte del software que se programa y se puede reemplazar por separado. Agrupa varias piezas de la Vista Lógica que trabajan juntas.</div>
+        <div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> GestionOrdenes: todo lo que sabe de órdenes, vehículos y tarifas. Las clases OrdenTrabajo, Vehiculo, Tarifa y LineaRepuesto de la sesión 6 viven aquí adentro.</div>
+      </div>
+      <div class="voc-card">
+        <div class="voc-nombre">Interfaz</div>
+        <div class="voc-desc"><strong>Función:</strong> el enchufe de un componente: la lista de servicios que ofrece a los demás. Los otros lo usan solo a través de ella, sin saber cómo está programado por dentro.</div>
+        <div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> IOrdenes: "registrar horas", "generar orden". La pantalla los pide sin saber cómo se calcula la mano de obra.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Explicación</span>
+  <div class="concept-label anim">Python no tiene la palabra "interface", pero sí tiene interfaces</div>
+  <div class="concept-title anim">La interfaz<br>en <span>Python</span></div>
+  <div class="concept-body anim">
+    <div class="definicion">
+      <div class="def-k">Interfaz, dicho en Python</div>
+      <div class="def-txt">La interfaz de un archivo son <strong>las funciones que deja usar a los otros archivos</strong>: su nombre y sus parámetros.</div>
+      <div class="def-ej">Quien la usa hace import y llama esas funciones, sin mirar qué hay escrito adentro de ellas.</div>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>En el diagrama</th><th>En Python</th><th>En el taller</th></tr></thead>
+      <tbody><tr><td>Componente</td><td>Un archivo .py (o una carpeta con varios)</td><td><code>ordenes.py</code></td></tr><tr><td>Interfaz provista (círculo)</td><td>Las funciones que ese archivo ofrece</td><td><code>registrar_horas(numero, horas)</code></td></tr><tr><td>Interfaz requerida (flecha punteada)</td><td>El <code>import</code> y las llamadas a funciones de otro archivo</td><td><code>import datos</code> y <code>datos.buscar_orden(numero)</code></td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Explicación</span>
+  <div class="concept-label anim">Los tres componentes del taller, escritos como tres archivos</div>
+  <div class="concept-title anim">Tres archivos,<br>tres <span>componentes</span></div>
+  <div class="concept-body ancho anim">
+    <div class="code-grid">
+      <div class="code-wrap"><div class="code-cap"><strong>pantalla.py</strong> &middot; InterfazUsuario. Requiere IOrdenes</div><pre class="code-block"><span class="ck">import</span> ordenes
+
+numero = <span class="ck">int</span>(<span class="ck">input</span>(<span class="cs">"Número de orden: "</span>))
+horas = <span class="ck">float</span>(<span class="ck">input</span>(<span class="cs">"Horas trabajadas: "</span>))
+ordenes.registrar_horas(numero, horas)
+<span class="ck">print</span>(<span class="cs">"Horas registradas"</span>)</pre></div>
+      <div class="code-wrap"><div class="code-cap"><strong>ordenes.py</strong> &middot; GestionOrdenes. Ofrece IOrdenes y requiere IAlmacenamiento</div><pre class="code-block"><span class="ck">import</span> datos
+
+<span class="ck">def</span> registrar_horas(numero, horas):
+    orden = datos.buscar_orden(numero)
+    orden[<span class="cs">"horas"</span>] = orden[<span class="cs">"horas"</span>] + horas
+    datos.guardar_orden(orden)</pre></div>
+      <div class="code-wrap"><div class="code-cap"><strong>datos.py</strong> &middot; AccesoDatos. Ofrece IAlmacenamiento</div><pre class="code-block">ordenes_guardadas = {
+    <span class="cn">1</span>: {<span class="cs">"numero"</span>: <span class="cn">1</span>, <span class="cs">"horas"</span>: <span class="cn">0.0</span>}
+}
+
+<span class="ck">def</span> buscar_orden(numero):
+    <span class="ck">return</span> ordenes_guardadas[numero]
+
+<span class="ck">def</span> guardar_orden(orden):
+    ordenes_guardadas[orden[<span class="cs">"numero"</span>]] = orden</pre></div>
+    </div>
+    <div class="callout callout-info anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>Cómo se lee</strong>
+        <p>pantalla.py solo conoce registrar_horas. ordenes.py solo conoce buscar_orden y guardar_orden. Ninguno sabe cómo está escrito el archivo que usa: solo los nombres de sus funciones y sus parámetros.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Explicación</span>
+  <div class="concept-label anim">Pedro quiere que las órdenes queden guardadas en un archivo, no en memoria</div>
+  <div class="concept-title anim">Se cambia por dentro,<br>el <span>enchufe</span> no</div>
+  <div class="concept-body ancho anim">
+    <div class="code-grid dos">
+      <div class="code-wrap"><div class="code-cap"><strong>datos.py, versión 1</strong> &middot; guarda en memoria</div><pre class="code-block">ordenes_guardadas = {
+    <span class="cn">1</span>: {<span class="cs">"numero"</span>: <span class="cn">1</span>, <span class="cs">"horas"</span>: <span class="cn">0.0</span>}
+}
+
+<span class="ck">def</span> buscar_orden(numero):
+    <span class="ck">return</span> ordenes_guardadas[numero]
+
+<span class="ck">def</span> guardar_orden(orden):
+    ordenes_guardadas[orden[<span class="cs">"numero"</span>]] = orden</pre></div>
+      <div class="code-wrap"><div class="code-cap"><strong>datos.py, versión 2</strong> &middot; guarda en el archivo ordenes.json</div><pre class="code-block"><span class="ck">import</span> json
+
+<span class="ck">def</span> buscar_orden(numero):
+    <span class="ck">with</span> <span class="ck">open</span>(<span class="cs">"ordenes.json"</span>) <span class="ck">as</span> archivo:
+        ordenes_guardadas = json.load(archivo)
+    <span class="ck">return</span> ordenes_guardadas[<span class="ck">str</span>(numero)]
+
+<span class="ck">def</span> guardar_orden(orden):
+    <span class="ck">with</span> <span class="ck">open</span>(<span class="cs">"ordenes.json"</span>) <span class="ck">as</span> archivo:
+        ordenes_guardadas = json.load(archivo)
+    ordenes_guardadas[<span class="ck">str</span>(orden[<span class="cs">"numero"</span>])] = orden
+    <span class="ck">with</span> <span class="ck">open</span>(<span class="cs">"ordenes.json"</span>, <span class="cs">"w"</span>) <span class="ck">as</span> archivo:
+        json.dump(ordenes_guardadas, archivo)</pre></div>
+    </div>
+    <div class="callout callout-important anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>ordenes.py no cambia ni una línea</strong>
+        <p>Las dos versiones de datos.py tienen las mismas funciones, buscar_orden(numero) y guardar_orden(orden), con los mismos parámetros. Esa es la interfaz IAlmacenamiento. Mientras se mantenga, lo de adentro se puede reescribir entero. (En un archivo JSON las claves se guardan como texto; por eso aparece str(numero).)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-concepto">Definición</span>
+  <div class="concept-label anim">Un patrón muy usado para repartir el trabajo</div>
+  <div class="concept-title anim">Tres <span>capas</span></div>
+  <div class="concept-body anim">
+    <table class="tbl">
+      <thead><tr><th>Capa</th><th>Qué hace</th><th>En el taller</th></tr></thead>
+      <tbody><tr><td>Presentación</td><td>Lo que ve y toca el usuario</td><td>Las pantallas del recepcionista y del mecánico</td></tr><tr><td>Lógica de negocio</td><td>Las reglas del negocio</td><td>Calcular la mano de obra, avisar falta de stock</td></tr><tr><td>Datos</td><td>Guardar y leer la información</td><td>Guardar vehículos, órdenes y repuestos</td></tr></tbody>
+    </table>    <div class="callout callout-info anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>Cada capa, un componente</strong>
+        <p>Para empezar tu diagrama, una capa = un componente. Si una capa crece mucho, se divide en más componentes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-practica">Actividad</span>
+  <div class="concept-label anim">Predecir antes de aprender</div>
+  <div class="concept-title anim">¿En qué <span>capa</span><br>va?</div>
+  <div class="concept-body anim">
+    <div class="actividad anim">
+      <div class="act-k">Actividad &middot; 5 min &middot; en parejas &middot; en un archivo de texto</div>
+      <div class="act-t">Clasifiquen cada pieza del taller en presentación, lógica de negocio o datos.</div>
+      <div class="act-list">
+        <div class="act-li">La pantalla donde el mecánico escribe sus horas</div>
+        <div class="act-li">La regla "la hora de un camión cuesta más que la de un auto"</div>
+        <div class="act-li">La tabla de vehículos con su patente</div>
+        <div class="act-li">El aviso de que un repuesto no tiene stock (qué decide que falta)</div>
+        <div class="act-li">El mensaje en pantalla "Repuesto sin stock"</div>
+      </div>
+      <div class="act-d">En 5 minutos revisamos.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">Resolución</span>
+  <div class="concept-label anim">Mostrar, decidir y guardar son trabajos distintos</div>
+  <div class="concept-title anim">Las <span>respuestas</span></div>
+  <div class="concept-body anim">
+    <table class="tbl">
+      <thead><tr><th>Pieza</th><th>Capa</th><th>Por qué</th></tr></thead>
+      <tbody><tr><td>Pantalla de horas</td><td>Presentación</td><td>Es lo que ve y toca el mecánico</td></tr><tr><td>Regla del camión</td><td>Lógica de negocio</td><td>Es una regla de Pedro, no tiene que ver con cómo se ve</td></tr><tr><td>Tabla de vehículos</td><td>Datos</td><td>Guarda información</td></tr><tr><td>Decidir que falta stock</td><td>Lógica de negocio</td><td>Compara el stock con lo que pide la orden</td></tr><tr><td>Mensaje "Repuesto sin stock"</td><td>Presentación</td><td>Solo muestra lo que la lógica decidió</td></tr></tbody>
+    </table>    <div class="callout callout-important anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>Los dos últimos son la clave</strong>
+        <p>Decidir y mostrar el mismo aviso van en capas distintas. Si mañana el aviso llega por WhatsApp en vez de pantalla, la regla no se toca.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-separator sep-blue">
+  <span class="slide-badge badge-concepto">Bloque 02</span>
+  <div class="sep-num anim">02 &middot; Concepto + demo + actividad &middot; 40 min</div>
+  <div class="sep-title anim">El diagrama de<br><span>componentes</span></div>
+  <p class="sep-desc anim">
+    Un solo diagrama para todo el sistema, no uno por historia. Lo armamos pieza por pieza.
+  </p>
+</div>
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-concepto">Definición</span>
+  <div class="concept-label anim">El diagrama de hoy</div>
+  <div class="concept-title anim">Diagrama de<br><span>componentes</span></div>
+  <div class="concept-body anim">
+    <div class="definicion">
+      <div class="def-k">Diagrama de componentes (UML)</div>
+      <div class="def-txt">Un diagrama que muestra <strong>los componentes del sistema y qué interfaces ofrece y necesita cada uno</strong>.</div>
+      <div class="def-ej">A diferencia del de comunicación, no sigue una historia: muestra el sistema completo, de una vez.</div>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Pieza de la Vista Lógica</th><th>Componente donde vive</th><th>Capa</th></tr></thead>
+      <tbody><tr><td>La pantalla del mecánico (lo que toca para registrar horas)</td><td>InterfazUsuario</td><td>Presentación</td></tr><tr><td>Las clases OrdenTrabajo, Vehiculo, Tarifa y LineaRepuesto</td><td>GestionOrdenes</td><td>Lógica de negocio</td></tr><tr><td>Guardar las horas y las órdenes</td><td>AccesoDatos</td><td>Datos</td></tr><tr><td>El valor del dólar del día (otro sistema, del correo de Pedro)</td><td>ServicioDolar</td><td>Externo</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Construcción &middot; 1 de 5</span>
+  <div class="concept-label anim">No partimos del diagrama terminado: lo armamos pieza por pieza</div>
+  <div class="concept-title anim">El primer<br><span>componente</span></div>
+  <div class="concept-body anim">
+    <div class="diagrama">
+      <div class="diagrama-cap">Diagrama de componentes &middot; Sistema del taller &middot; paso 1 de 5</div>
+      <svg viewBox="0 125 1060 115" style="width:100%; height:auto; display:block;"><defs><marker id="c6f1d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1A1A1A" stroke-width="1.8"/></marker><marker id="c6f1r" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#E31E24" stroke-width="1.8"/></marker></defs><rect x="30" y="140" width="220" height="80" rx="3" fill="white" stroke="#E31E24" stroke-width="2"/><rect x="220" y="150" width="16" height="20" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="215" y="154" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="215" y="162" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><text x="132" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="132" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#E31E24">InterfazUsuario</text></svg>
+    </div>
+    <div class="voc-grid" style="grid-template-columns:1fr;">
+      <div class="voc-card">
+        <div class="voc-nombre">Elemento agregado: Componente</div>
+        <div class="voc-desc"><strong>Función:</strong> una parte del software. Rectángulo con el nombre, la etiqueta &#171;component&#187; y un ícono de pieza con dos patitas arriba a la derecha.</div>
+        <div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> InterfazUsuario, la capa de presentación: las pantallas del recepcionista y del mecánico.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Construcción &middot; 2 de 5</span>
+  <div class="concept-label anim">La lógica de negocio y lo que ofrece</div>
+  <div class="concept-title anim">Se agrega una<br><span>interfaz provista</span></div>
+  <div class="concept-body anim">
+    <div class="diagrama">
+      <div class="diagrama-cap">Diagrama de componentes &middot; Sistema del taller &middot; paso 2 de 5</div>
+      <svg viewBox="0 125 1060 115" style="width:100%; height:auto; display:block;"><defs><marker id="c6f2d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1A1A1A" stroke-width="1.8"/></marker><marker id="c6f2r" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#E31E24" stroke-width="1.8"/></marker></defs><rect x="30" y="140" width="220" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="220" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="132" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="132" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">InterfazUsuario</text><rect x="430" y="140" width="240" height="80" rx="3" fill="white" stroke="#E31E24" stroke-width="2"/><rect x="640" y="150" width="16" height="20" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="635" y="154" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="635" y="162" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><text x="542" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="542" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#E31E24">GestionOrdenes</text><line x1="430" y1="180" x2="382" y2="180" stroke="#E31E24" stroke-width="2"/><circle cx="382" cy="180" r="10" fill="white" stroke="#E31E24" stroke-width="2"/><text x="372" y="160" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#E31E24">IOrdenes</text></svg>
+    </div>
+    <div class="voc-grid" style="grid-template-columns:1fr;">
+      <div class="voc-card">
+        <div class="voc-nombre">Elemento agregado: Interfaz provista</div>
+        <div class="voc-desc"><strong>Función:</strong> un círculo unido al componente con una línea. Dice "este componente ofrece estos servicios". Su nombre empieza con I.</div>
+        <div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> GestionOrdenes ofrece IOrdenes: registrar horas, generar órdenes, calcular la mano de obra.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Construcción &middot; 3 de 5</span>
+  <div class="concept-label anim">La pantalla necesita a la lógica</div>
+  <div class="concept-title anim">Se agrega una<br><span>interfaz requerida</span></div>
+  <div class="concept-body anim">
+    <div class="diagrama">
+      <div class="diagrama-cap">Diagrama de componentes &middot; Sistema del taller &middot; paso 3 de 5</div>
+      <svg viewBox="0 125 1060 115" style="width:100%; height:auto; display:block;"><defs><marker id="c6f3d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1A1A1A" stroke-width="1.8"/></marker><marker id="c6f3r" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#E31E24" stroke-width="1.8"/></marker></defs><rect x="30" y="140" width="220" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="220" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="132" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="132" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">InterfazUsuario</text><rect x="430" y="140" width="240" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="640" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="542" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="542" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">GestionOrdenes</text><line x1="430" y1="180" x2="382" y2="180" stroke="#1A1A1A" stroke-width="2"/><circle cx="382" cy="180" r="10" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="372" y="160" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#1A1A1A">IOrdenes</text><polyline points="250,180 360,180" fill="none" stroke="#E31E24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c6f3r)"/></svg>
+    </div>
+    <div class="voc-grid" style="grid-template-columns:1fr;">
+      <div class="voc-card">
+        <div class="voc-nombre">Elemento agregado: Interfaz requerida</div>
+        <div class="voc-desc"><strong>Función:</strong> una flecha punteada que sale del componente que necesita algo y llega al círculo del que lo ofrece.</div>
+        <div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> InterfazUsuario necesita IOrdenes: cuando el mecánico toca "Registrar", la pantalla le pide el trabajo a GestionOrdenes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Construcción &middot; 4 de 5</span>
+  <div class="concept-label anim">La lógica necesita guardar</div>
+  <div class="concept-title anim">La capa<br>de <span>datos</span></div>
+  <div class="concept-body anim">
+    <div class="diagrama">
+      <div class="diagrama-cap">Diagrama de componentes &middot; Sistema del taller &middot; paso 4 de 5</div>
+      <svg viewBox="0 125 1060 115" style="width:100%; height:auto; display:block;"><defs><marker id="c6f4d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1A1A1A" stroke-width="1.8"/></marker><marker id="c6f4r" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#E31E24" stroke-width="1.8"/></marker></defs><rect x="30" y="140" width="220" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="220" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="132" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="132" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">InterfazUsuario</text><rect x="430" y="140" width="240" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="640" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="542" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="542" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">GestionOrdenes</text><line x1="430" y1="180" x2="382" y2="180" stroke="#1A1A1A" stroke-width="2"/><circle cx="382" cy="180" r="10" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="372" y="160" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#1A1A1A">IOrdenes</text><polyline points="250,180 360,180" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c6f4d)"/><rect x="820" y="140" width="220" height="80" rx="3" fill="white" stroke="#E31E24" stroke-width="2"/><rect x="1010" y="150" width="16" height="20" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="1005" y="154" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="1005" y="162" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><text x="922" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="922" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#E31E24">AccesoDatos</text><line x1="820" y1="180" x2="772" y2="180" stroke="#E31E24" stroke-width="2"/><circle cx="772" cy="180" r="10" fill="white" stroke="#E31E24" stroke-width="2"/><text x="806" y="160" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#E31E24">IAlmacenamiento</text><polyline points="670,180 750,180" fill="none" stroke="#E31E24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c6f4r)"/></svg>
+    </div>
+    <div class="voc-grid" style="grid-template-columns:1fr;">
+      <div class="voc-card">
+        <div class="voc-nombre">Elemento agregado: un componente que ofrece y otro que pide</div>
+        <div class="voc-desc"><strong>Función:</strong> el mismo par de piezas, ahora entre la lógica y los datos. Un componente puede ofrecer una interfaz y pedir otra al mismo tiempo.</div>
+        <div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> AccesoDatos ofrece IAlmacenamiento, y GestionOrdenes la necesita para guardar las horas.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Construcción &middot; 5 de 5</span>
+  <div class="concept-label anim">El dólar del día viene de afuera</div>
+  <div class="concept-title anim">Diagrama<br><span>completo</span></div>
+  <div class="concept-body anim">
+    <div class="diagrama">
+      <div class="diagrama-cap">Diagrama de componentes &middot; Sistema del taller &middot; paso 5 de 5</div>
+      <svg viewBox="0 125 1060 310" style="width:100%; height:auto; display:block;"><defs><marker id="c6f5d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1A1A1A" stroke-width="1.8"/></marker><marker id="c6f5r" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#E31E24" stroke-width="1.8"/></marker></defs><rect x="30" y="140" width="220" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="220" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="132" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="132" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">InterfazUsuario</text><rect x="430" y="140" width="240" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="640" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="542" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="542" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">GestionOrdenes</text><line x1="430" y1="180" x2="382" y2="180" stroke="#1A1A1A" stroke-width="2"/><circle cx="382" cy="180" r="10" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="372" y="160" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#1A1A1A">IOrdenes</text><polyline points="250,180 360,180" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c6f5d)"/><rect x="820" y="140" width="220" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="1010" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="1005" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="1005" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="922" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="922" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">AccesoDatos</text><line x1="820" y1="180" x2="772" y2="180" stroke="#1A1A1A" stroke-width="2"/><circle cx="772" cy="180" r="10" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="806" y="160" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#1A1A1A">IAlmacenamiento</text><polyline points="670,180 750,180" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c6f5d)"/><rect x="430" y="320" width="240" height="80" rx="3" fill="#F4F4F4" stroke="#E31E24" stroke-width="2" stroke-dasharray="6 4"/><rect x="640" y="330" width="16" height="20" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="635" y="334" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><rect x="635" y="342" width="10" height="4" fill="white" stroke="#E31E24" stroke-width="1.5"/><text x="542" y="350" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="542" y="374" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#E31E24">ServicioDolar</text><text x="550" y="418" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" font-style="italic" fill="#888888">sistema externo</text><line x1="550" y1="320" x2="550" y2="282" stroke="#E31E24" stroke-width="2"/><circle cx="550" cy="282" r="10" fill="white" stroke="#E31E24" stroke-width="2"/><text x="568" y="277" text-anchor="start" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#E31E24">ITipoCambio</text><polyline points="550,220 550,260" fill="none" stroke="#E31E24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#c6f5r)"/></svg>
+    </div>
+    <div class="voc-grid" style="grid-template-columns:1fr;">
+      <div class="voc-card">
+        <div class="voc-nombre">Elemento agregado: componente externo</div>
+        <div class="voc-desc"><strong>Función:</strong> un sistema que no programamos nosotros, pero del que dependemos. Se dibuja igual, marcado como externo.</div>
+        <div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> ServicioDolar ofrece ITipoCambio. GestionOrdenes lo usa para el precio de los repuestos importados.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-concepto">Lectura</span>
+  <div class="concept-label anim">Así se lee, de izquierda a derecha</div>
+  <div class="concept-title anim">Cómo se <span>lee</span></div>
+  <div class="concept-body anim">
+    <div class="guion">
+      <div class="guion-item"><div class="guion-n">1</div><div><strong>InterfazUsuario necesita IOrdenes</strong>: las pantallas le piden a la lógica que registre horas o genere órdenes.</div></div>
+      <div class="guion-item"><div class="guion-n">2</div><div><strong>GestionOrdenes ofrece IOrdenes</strong>: ahí viven las reglas del taller.</div></div>
+      <div class="guion-item"><div class="guion-n">3</div><div><strong>GestionOrdenes necesita IAlmacenamiento</strong>: para guardar y leer, se lo pide a AccesoDatos.</div></div>
+      <div class="guion-item"><div class="guion-n">4</div><div><strong>GestionOrdenes necesita ITipoCambio</strong>: el dólar del día lo entrega ServicioDolar, un sistema externo.</div></div>
+    </div>
+    <div class="callout callout-tip anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>Las flechas siempre van hacia la lógica o desde ella</strong>
+        <p>La pantalla nunca llega directo a los datos ni al servicio externo: todo pasa por GestionOrdenes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-practica">Actividad</span>
+  <div class="concept-label anim">Para qué sirve dividir así</div>
+  <div class="concept-title anim">¿Qué se<br><span>toca</span>?</div>
+  <div class="concept-body anim">
+    <div class="actividad anim">
+      <div class="act-k">Actividad &middot; 5 min &middot; en parejas</div>
+      <div class="act-t">Con el diagrama completo a la vista, digan qué componente hay que reprogramar en cada caso. Si es más de uno, digan cuáles.</div>
+      <div class="act-list">
+        <div class="act-li">Pedro quiere que el mecánico registre las horas desde el celular, no desde el computador</div>
+        <div class="act-li">Desde enero, la hora de trabajo en camiones sube de precio</div>
+        <div class="act-li">El sitio que entregaba el dólar del día cierra y hay que usar otro</div>
+        <div class="act-li">Pedro cambia la base de datos por una en la nube</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-concepto">Resolución</span>
+  <div class="concept-label anim">Cada cambio queda encerrado en un componente</div>
+  <div class="concept-title anim">Las <span>respuestas</span></div>
+  <div class="concept-body anim">
+    <table class="tbl">
+      <thead><tr><th>Cambio</th><th>Se reprograma</th><th>Por qué el resto no se toca</th></tr></thead>
+      <tbody><tr><td>Registrar horas desde el celular</td><td>InterfazUsuario</td><td>Sigue pidiendo lo mismo a IOrdenes</td></tr><tr><td>La hora de camión sube</td><td>GestionOrdenes</td><td>La regla vive solo ahí</td></tr><tr><td>Otro proveedor del dólar</td><td>ServicioDolar (o el conector hacia él)</td><td>Mientras ofrezca ITipoCambio, GestionOrdenes no nota el cambio</td></tr><tr><td>Base de datos en la nube</td><td>AccesoDatos</td><td>Sigue ofreciendo IAlmacenamiento</td></tr></tbody>
+    </table>    <div class="callout callout-important anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>Para eso existen las interfaces</strong>
+        <p>Mientras el enchufe no cambie, lo que hay detrás se puede cambiar entero. Es el argumento que vas a usar para justificar tu diagrama en el informe.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-separator sep-green">
+  <span class="slide-badge badge-concepto">Bloque 03</span>
+  <div class="sep-num anim">03 &middot; Concepto + actividad &middot; 20 min</div>
+  <div class="sep-title anim">Reglas y<br><span>errores</span></div>
+  <p class="sep-desc anim">
+    Cuatro reglas para revisar tu diagrama antes de entregarlo.
+  </p>
+</div>
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-concepto">Reglas</span>
+  <div class="concept-label anim">Lo que se revisa en todo diagrama de componentes</div>
+  <div class="concept-title anim">Las reglas<br>del <span>diagrama</span></div>
+  <div class="concept-body anim">
+    <div class="pasos">
+      <div class="paso"><div class="paso-n">1</div><div><div class="paso-t">El componente es un sustantivo</div><div class="paso-d">Dice qué parte es, no qué acción hace: AccesoDatos, no GuardarDatos. Sin espacios, cada palabra con mayúscula.</div></div></div>
+      <div class="paso"><div class="paso-n">2</div><div><div class="paso-t">Toda interfaz tiene nombre</div><div class="paso-d">I + el servicio que ofrece: IOrdenes, IAlmacenamiento. Un círculo sin nombre no dice nada.</div></div></div>
+      <div class="paso"><div class="paso-n">3</div><div><div class="paso-t">La flecha punteada va del que pide al que ofrece</div><div class="paso-d">Sale del componente que necesita y termina en el círculo de la interfaz. Nunca al revés.</div></div></div>
+      <div class="paso"><div class="paso-n">4</div><div><div class="paso-t">Nadie se salta una capa</div><div class="paso-d">La presentación habla con la lógica, y la lógica con los datos. La pantalla no llega directo a los datos.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-practica">Actividad</span>
+  <div class="concept-label anim">Un compañero dibujó el sistema del taller</div>
+  <div class="concept-title anim">Encuentra los<br><span>errores</span></div>
+  <div class="concept-body anim">
+    <div class="diagrama">
+      <div class="diagrama-cap">Diagrama con errores &middot; no copiar</div>
+      <svg viewBox="0 125 1060 165" style="width:100%; height:auto; display:block;"><defs><marker id="errd" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1A1A1A" stroke-width="1.8"/></marker><marker id="errr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#E31E24" stroke-width="1.8"/></marker></defs><rect x="30" y="140" width="220" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="220" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="215" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="132" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="132" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">InterfazUsuario</text><rect x="430" y="140" width="240" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="640" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="635" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="542" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="542" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">GestionOrdenes</text><rect x="820" y="140" width="220" height="80" rx="3" fill="white" stroke="#1A1A1A" stroke-width="2"/><rect x="1010" y="150" width="16" height="20" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="1005" y="154" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><rect x="1005" y="162" width="10" height="4" fill="white" stroke="#1A1A1A" stroke-width="1.5"/><text x="922" y="170" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888888">&#171;component&#187;</text><text x="922" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="700" fill="#1A1A1A">GuardarDatos</text><line x1="430" y1="180" x2="382" y2="180" stroke="#1A1A1A" stroke-width="2"/><circle cx="382" cy="180" r="10" fill="white" stroke="#1A1A1A" stroke-width="2"/><text x="372" y="160" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#1A1A1A">IOrdenes</text><polyline points="360,180 252,180" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#errd)"/><line x1="820" y1="180" x2="772" y2="180" stroke="#1A1A1A" stroke-width="2"/><circle cx="772" cy="180" r="10" fill="white" stroke="#1A1A1A" stroke-width="2"/><polyline points="670,180 750,180" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#errd)"/><polyline points="140,220 140,270 930,270 930,222" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#errd)"/></svg>
+    </div>
+    <div class="actividad anim">
+      <div class="act-k">Actividad &middot; 5 min &middot; en parejas</div>
+      <div class="act-t">Hay cuatro errores, uno por regla. Para cada uno, digan qué regla rompe y cómo se corrige.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-concepto">Resolución</span>
+  <div class="concept-label anim">Los cuatro errores, uno por regla</div>
+  <div class="concept-title anim">Error y<br><span>corrección</span></div>
+  <div class="concept-body anim">
+    <table class="tbl">
+      <thead><tr><th>Error</th><th>Regla que rompe</th><th>Corrección</th></tr></thead>
+      <tbody><tr><td>GuardarDatos</td><td>1: es una acción, no una parte</td><td>AccesoDatos</td></tr><tr><td>El círculo junto a GuardarDatos no tiene nombre</td><td>2: toda interfaz tiene nombre</td><td>IAlmacenamiento</td></tr><tr><td>La flecha sale de IOrdenes hacia InterfazUsuario</td><td>3: va del que pide al que ofrece</td><td>Desde InterfazUsuario hasta el círculo IOrdenes</td></tr><tr><td>Flecha de InterfazUsuario a GuardarDatos, por abajo</td><td>4: se salta la capa de lógica</td><td>Borrarla: la pantalla pide todo a GestionOrdenes</td></tr></tbody>
+    </table>    <div class="callout callout-important anim">
+      <div class="callout-icon">&#9679;</div>
+      <div class="callout-content">
+        <strong>Guarda esta tabla</strong>
+        <p>Antes de exportar tu diagrama, revísalo con estas cuatro reglas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-separator sep-orange">
+  <span class="slide-badge badge-concepto">Bloque 04</span>
+  <div class="sep-num anim">04 &middot; Práctica guiada &middot; 45 min</div>
+  <div class="sep-title anim">Tu segunda<br><span>vista</span></div>
+  <p class="sep-desc anim">
+    En draw.io, en el mismo archivo, con tu diagrama de comunicación al lado.
+  </p>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-pasos">Paso a paso &middot; draw.io</span>
+  <div class="concept-label anim">10 min &middot; el profe lo hace en vivo y tú lo sigues en tu computador</div>
+  <div class="concept-title anim">Las piezas<br>en <span>draw.io</span></div>
+  <div class="concept-body anim">
+    <div class="pasos">
+      <div class="paso"><div class="paso-n">1</div><div><div class="paso-t">Agrega una página</div><div class="paso-d">Junto a las pestañas de página, "+". Nómbrala "Vista de Desarrollo".</div></div></div>
+      <div class="paso"><div class="paso-n">2</div><div><div class="paso-t">Agrega un componente</div><div class="paso-d">Escribe "component" en el buscador de formas y arrastra el rectángulo que trae el ícono de pieza. Doble clic para el nombre.</div></div></div>
+      <div class="paso"><div class="paso-n">3</div><div><div class="paso-t">Repite por cada componente</div><div class="paso-d">Una capa, un componente. Ordénalos de izquierda a derecha: presentación, lógica, datos.</div></div></div>
+      <div class="paso"><div class="paso-n">4</div><div><div class="paso-t">Dibuja la interfaz provista</div><div class="paso-d">Un círculo chico (forma Elipse, con Shift para que quede redondo) unido al componente con una línea sin punta. Escribe su nombre encima.</div></div></div>
+      <div class="paso"><div class="paso-n">5</div><div><div class="paso-t">Dibuja la interfaz requerida</div><div class="paso-d">Une el componente que pide con el círculo. Panel derecho: patrón punteado y punta abierta solo del lado del círculo.</div></div></div>
+      <div class="paso"><div class="paso-n">6</div><div><div class="paso-t">Marca lo externo</div><div class="paso-d">Si tu negocio usa otro sistema (pagos, mapas, correo), agrégalo como componente con borde punteado y la nota "sistema externo".</div></div></div>
+      <div class="paso"><div class="paso-n">7</div><div><div class="paso-t">Revisa con las cuatro reglas</div><div class="paso-d">Nombres, interfaces con nombre, sentido de las flechas y ninguna capa saltada.</div></div></div>
+      <div class="paso"><div class="paso-n">8</div><div><div class="paso-t">Guarda y exporta</div><div class="paso-d">Archivo, Guardar. Exportar como, PNG, solo la página "Vista de Desarrollo".</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept orange-accent">
+  <span class="slide-badge badge-practica">Taller</span>
+  <div class="concept-label anim">Solo o en dupla, sobre tu propio negocio</div>
+  <div class="concept-title anim">De tu Vista Lógica<br>a tus <span>componentes</span></div>
+  <div class="concept-body anim">
+    <div class="actividad anim">
+      <div class="act-k">Actividad &middot; 25 min &middot; solo o en dupla &middot; en draw.io</div>
+      <div class="act-t">Dibuja el diagrama de componentes de tu negocio.</div>
+      <div class="act-list">
+        <div class="act-li">Toma las clases de tu diagrama de clases y decide en qué componente vive cada una</div>
+        <div class="act-li">Al menos tres componentes: presentación, lógica de negocio y datos</div>
+        <div class="act-li">Al menos dos interfaces provistas, cada una con nombre</div>
+        <div class="act-li">Al menos dos interfaces requeridas, con la flecha en el sentido correcto</div>
+        <div class="act-li">Si tu negocio usa un sistema externo, agrégalo</div>
+        <div class="act-li">Escribe en un cuadro de texto qué cambio de tu cliente quedaría encerrado en un solo componente</div>
+      </div>
+      <div class="act-d">Después viene una revisión cruzada con otro equipo.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept green-accent">
+  <span class="slide-badge badge-practica">Revisión cruzada</span>
+  <div class="concept-label anim">Otro equipo revisa tu diagrama</div>
+  <div class="concept-title anim">Ojos<br><span>nuevos</span></div>
+  <div class="concept-body anim">
+    <div class="actividad anim">
+      <div class="act-k">Actividad &middot; 10 min &middot; entre dos equipos</div>
+      <div class="act-t">Intercambia el computador con el equipo de al lado. Revisa su diagrama con esta lista y deja tus observaciones en un cuadro de texto.</div>
+      <div class="act-list">
+        <div class="act-li">¿Cada componente es un sustantivo y corresponde a una capa?</div>
+        <div class="act-li">¿Cada interfaz tiene nombre que empieza con I?</div>
+        <div class="act-li">¿Cada flecha punteada sale del que pide y llega al círculo del que ofrece?</div>
+        <div class="act-li">¿Alguna flecha se salta la capa de lógica?</div>
+      </div>
+      <div class="act-d">Después vuelve a tu diagrama y corrige lo que te marcaron.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide slide-concept red-accent">
+  <span class="slide-badge badge-cierre">Checkpoint</span>
+  <div class="concept-label anim">Sin nota: revisa que te llevas esto antes de irte</div>
+  <div class="concept-title anim">Checkpoint<br>de <span>salida</span></div>
+  <div class="concept-body anim">
+    <div class="chk">
+      <div class="chk-item">
+        <div class="chk-num">1</div>
+        <div class="chk-cont">
+          <div class="chk-tit">Puedes explicar qué es un componente y qué es una interfaz</div>
+          <div class="chk-desc">"Una parte del software que se cambia por separado, y el enchufe por donde los demás la usan."</div>
+        </div>
+      </div>
+      <div class="chk-item">
+        <div class="chk-num">2</div>
+        <div class="chk-cont">
+          <div class="chk-tit">Tu diagrama de componentes guardado en .drawio</div>
+          <div class="chk-desc">En la página "Vista de Desarrollo", con tres capas e interfaces con nombre. Si no lo terminaste, lo terminas en casa: es tu segunda vista del 4+1.</div>
+        </div>
+      </div>
+      <div class="chk-item">
+        <div class="chk-num">3</div>
+        <div class="chk-cont">
+          <div class="chk-tit">Puedes justificarlo con un cambio</div>
+          <div class="chk-desc">"Si el cliente cambia X, solo se reprograma el componente Y."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CIERRE -->
+<div class="slide slide-separator">
+  <span class="slide-badge badge-cierre">Cierre</span>
+  <div class="sep-num anim">Resumen de la sesión</div>
+  <div class="sep-title anim">Lo que te<br><span>llevas</span> hoy</div>
+  <div class="resumen-grid anim">
+    <div class="resumen-item">
+      <div class="resumen-cmd">Vista de Desarrollo</div>
+      <div class="resumen-desc">En qué partes se divide el software y qué necesita cada parte de las otras</div>
+    </div>
+    <div class="resumen-item">
+      <div class="resumen-cmd">Componente</div>
+      <div class="resumen-desc">Una parte que se programa y se reemplaza por separado. Nombre: un sustantivo</div>
+    </div>
+    <div class="resumen-item">
+      <div class="resumen-cmd">Interfaz provista</div>
+      <div class="resumen-desc">Círculo con nombre I...: los servicios que el componente ofrece</div>
+    </div>
+    <div class="resumen-item">
+      <div class="resumen-cmd">Interfaz requerida</div>
+      <div class="resumen-desc">Flecha punteada desde el que pide hasta el círculo del que ofrece</div>
+    </div>
+    <div class="resumen-item">
+      <div class="resumen-cmd">Tres capas</div>
+      <div class="resumen-desc">Presentación, lógica de negocio y datos. Nadie se salta una capa</div>
+    </div>
+    <div class="resumen-item">
+      <div class="resumen-cmd">Para qué sirve</div>
+      <div class="resumen-desc">Si el cliente cambia algo, se reprograma un solo componente y el resto no se toca</div>
+    </div>
+  </div>
+  <div style="margin-top:36px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1);">
+    <div style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--red); margin-bottom:12px;">Próxima sesión (miércoles 09/12 &middot; 120 min)</div>
+    <div style="font-size:18px; color:rgba(255,255,255,0.6); line-height:1.6;">
+      Vista de Procesos: diagrama de secuencia &middot;
+      Taller sobre tu propio negocio
+    </div>
+  </div>
+</div>
+
+<script>
+  const slides   = document.querySelectorAll('.slide');
+  const total    = slides.length;
+  const progress = document.getElementById('progress');
+  let current    = 0;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || e.intersectionRatio < 0.4) return;
+      e.target.classList.add('visible');
+      current = [...slides].indexOf(e.target);
+      progress.style.width = ((current + 1) / total * 100) + '%';
+    });
+  }, { threshold: 0.4 });
+
+  slides.forEach(s => obs.observe(s));
+  slides[0].classList.add('visible');
+  progress.style.width = (1 / total * 100) + '%';
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault(); goTo(Math.min(current + 1, total - 1));
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault(); goTo(Math.max(current - 1, 0));
+    } else if (e.key === 'Home') { goTo(0); }
+      else if (e.key === 'End')  { goTo(total - 1); }
+      else if (e.key === 'f' || e.key === 'F') { toggleFS(); }
+  });
+
+  function goTo(idx) { slides[idx].scrollIntoView({ behavior: 'smooth' }); }
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+</script>
+
+</body>
+</html>
