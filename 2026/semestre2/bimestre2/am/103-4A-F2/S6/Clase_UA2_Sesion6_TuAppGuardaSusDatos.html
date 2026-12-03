@@ -258,6 +258,10 @@
       text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px;
     }
     .code-block .hl { color: #FF8A8E; font-weight: 600; }
+    .code-block .del { color: rgba(255,255,255,0.38); text-decoration: line-through; text-decoration-color: #FF8A8E; text-decoration-thickness: 2px; }
+    .leyenda-codigo { display: flex; gap: 28px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #1A1A1A; color: #EDEDED; border-radius: 8px; padding: 14px 20px; margin: 12px 0; max-width: 940px; }
+    .leyenda-codigo .hl { color: #FF8A8E; font-weight: 600; }
+    .leyenda-codigo .del { color: rgba(255,255,255,0.38); text-decoration: line-through; text-decoration-color: #FF8A8E; text-decoration-thickness: 2px; }
 
     /* LINEA DE TIEMPO (etapas del modulo) */
     .timeline { display: flex; align-items: flex-start; margin-top: 26px; position: relative; max-width: 1000px; }
@@ -595,7 +599,7 @@
   <div class="concept-label anim">Qué se toca y dónde</div>
   <div class="concept-title anim">Nueve cambios,<br>en <span>orden</span></div>
   <div class="concept-body ancho anim">
-<table class="tbl"><thead><tr><th>Bloque</th><th>Dónde</th><th>Qué cambia</th></tr></thead><tbody><tr><td>01</td><td>Consola de Firebase</td><td>Se crea la base de datos Firestore</td></tr><tr><td>02</td><td>libs.versions.toml y build.gradle.kts (Module :app)</td><td>Se agrega la librería de Firestore</td></tr><tr><td>03</td><td>arrays.xml, activity_buscar.xml, BuscarActivity.kt</td><td>Botón Agrégala a mano</td></tr><tr><td>03</td><td>NuevaCancionActivity (pantalla nueva)</td><td>Formulario con validaciones</td></tr><tr><td>04</td><td>NuevaCancionActivity.kt</td><td>Guardar envía la canción a Firestore</td></tr><tr><td>05</td><td>Consola de Firebase, pestaña Reglas</td><td>Cada usuario solo ve lo suyo</td></tr><tr><td>06</td><td>Cancion.kt y ListaActivity.kt</td><td>La Lista lee de Firestore</td></tr><tr><td>07</td><td>CancionAdapter.kt</td><td>El +1 guarda el número</td></tr><tr><td>07</td><td>CancionAdapter.kt y DetalleActivity.kt</td><td>Eliminar borra de verdad</td></tr></tbody></table><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>No te saltes pasos</strong><p>Cada paso termina con un recuadro Comprueba antes de seguir. Si no se cumple, no avances.</p></div></div>
+<table class="tbl"><thead><tr><th>Bloque</th><th>Dónde</th><th>Qué cambia</th></tr></thead><tbody><tr><td>01</td><td>Consola de Firebase</td><td>Se crea la base de datos Firestore</td></tr><tr><td>02</td><td>libs.versions.toml y build.gradle.kts (Module :app)</td><td>Se agrega la librería de Firestore</td></tr><tr><td>03</td><td>arrays.xml, strings.xml, activity_buscar.xml, BuscarActivity.kt</td><td>Botón Agrégala a mano</td></tr><tr><td>03</td><td>NuevaCancionActivity (pantalla nueva)</td><td>Formulario con validaciones</td></tr><tr><td>04</td><td>NuevaCancionActivity.kt</td><td>Guardar envía la canción a Firestore</td></tr><tr><td>05</td><td>Consola de Firebase, pestaña Reglas</td><td>Cada usuario solo ve lo suyo</td></tr><tr><td>06</td><td>Cancion.kt y ListaActivity.kt</td><td>La Lista lee de Firestore</td></tr><tr><td>07</td><td>CancionAdapter.kt</td><td>El +1 guarda el número</td></tr><tr><td>07</td><td>CancionAdapter.kt y DetalleActivity.kt</td><td>Eliminar borra de verdad</td></tr></tbody></table><div class="leyenda-codigo"><span>Lo que ya tenías: blanco</span><span class="hl">Lo que escribes hoy: rojo</span><span class="del">Lo que borras: tachado</span></div><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>No te saltes pasos</strong><p>Cada paso termina con un recuadro Comprueba antes de seguir. Si no se cumple, no avances.</p></div></div>
   </div>
 </div>
 
@@ -728,13 +732,13 @@ google-services = { id = &quot;com.google.gms.google-services&quot;, version.ref
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth)
-<span class="hl">    implementation(libs.firebase.firestore)</span>
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-}</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Abre build.gradle.kts (Module :app)</div><div class="paso-desc">El que dice Module :app, no el de Project.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Busca dependencies</div><div class="paso-desc">Al final del archivo.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Escribe la línea en rojo</div><div class="paso-desc">Debajo de implementation(libs.firebase.auth).</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">No toques nada más</div><div class="paso-desc">Lo de arriba del archivo (plugins, android) queda igual.</div></div></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>implementation(libs.firebase.firestore)</code></td><td>Suma Firestore a tu app.</td></tr></tbody></table>
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+<span class="hl">    implementation(libs.firebase.firestore)</span>
+}</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Abre build.gradle.kts (Module :app)</div><div class="paso-desc">El que dice Module :app, no el de Project.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Busca dependencies</div><div class="paso-desc">Al final del archivo.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Escribe la línea en rojo</div><div class="paso-desc">Debajo de implementation(libs.firebase.auth), que es la última línea antes de la llave }.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">No toques nada más</div><div class="paso-desc">Lo de arriba del archivo (plugins, android) queda igual.</div></div></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>implementation(libs.firebase.firestore)</code></td><td>Suma Firestore a tu app.</td></tr></tbody></table>
   </div>
 </div>
 
@@ -772,7 +776,7 @@ google-services = { id = &quot;com.google.gms.google-services&quot;, version.ref
   <div class="concept-label anim">Cómo se llega a la pantalla nueva</div>
   <div class="concept-title anim">De la Lista<br>al <span>formulario</span></div>
   <div class="concept-body ancho anim">
-<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Lista: botón +</div><div class="paso-desc">Abre Buscar, como siempre.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Buscar: botón nuevo ¿No la encuentras? Agrégala a mano</div><div class="paso-desc">Abre Nueva canción y cierra Buscar con finish().</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Nueva canción: Guardar</div><div class="paso-desc">Guarda y cierra con finish(). Como Buscar ya se cerró, vuelves directo a la Lista.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Nueva canción: Cancelar</div><div class="paso-desc">Cierra sin guardar. También vuelves a la Lista.</div></div></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Por qué Buscar se cierra</strong><p>Si Buscar quedara abierta debajo, al guardar volverías a Buscar y tendrías que tocar atrás otra vez para ver tu canción en la Lista.</p></div></div>
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Lista: botón +</div><div class="paso-desc">Abre Buscar, como siempre.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Buscar: botón nuevo ¿No la encuentras? Agrégala a mano</div><div class="paso-desc">Abre Nueva canción y cierra Buscar con finish().</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Nueva canción: Guardar</div><div class="paso-desc">Guarda y cierra con finish(). Como Buscar ya se cerró, vuelves directo a la Lista.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Nueva canción: Cancelar</div><div class="paso-desc">Cierra sin guardar. También vuelves a la Lista.</div></div></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Por qué Buscar se cierra</strong><p>Si Buscar quedara abierta debajo, al guardar volverías a Buscar y tendrías que tocar atrás otra vez para ver tu canción en la Lista.</p></div></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Más adelante, las canciones llegan de internet</strong><p>En la clase asincrónica 2, Buscar le pregunta a iTunes y el + de cada resultado guarda en esta misma colección, con los mismos campos. Este formulario se queda para las canciones que iTunes no tenga.</p></div></div>
   </div>
 </div>
 
@@ -844,80 +848,108 @@ class NuevaCancionActivity : AppCompatActivity() {
 
 
 <div class="slide slide-concept blue-accent">
+  <span class="slide-badge badge-pasos">Paso 2 de 6 &middot; res/values/strings.xml</span>
+  <div class="concept-label anim">Los textos de la pantalla nueva, igual que en la sesión 3</div>
+  <div class="concept-title anim">Los textos<br>en <span>strings</span></div>
+  <div class="concept-body ancho anim">
+<div class="code-block"><div class="code-title">res/values/strings.xml &middot; el final del archivo</div>
+<pre>    &lt;!-- IA --&gt;
+    &lt;string name=&quot;ia_titulo&quot;&gt;Playlist con IA&lt;/string&gt;
+    &lt;string name=&quot;ia_volver&quot;&gt;Volver a la lista&lt;/string&gt;
+    &lt;string name=&quot;ia_pregunta&quot;&gt;¿Cómo te sientes hoy?&lt;/string&gt;
+    &lt;string name=&quot;ia_hint_animo&quot;&gt;Ej: cansado, quiero algo tranquilo para estudiar&lt;/string&gt;
+    &lt;string name=&quot;ia_boton&quot;&gt;Generar playlist&lt;/string&gt;
+    &lt;string name=&quot;ia_tu_playlist&quot;&gt;Tu playlist&lt;/string&gt;
+    &lt;string name=&quot;ia_respuesta_ejemplo&quot;&gt;Para estudiar tranquilo:\n\n1. Fix You, Coldplay\n2. Gracias a la Vida, Violeta Parra\n3. Tren al Sur, Los Prisioneros&lt;/string&gt;
+
+<span class="hl">    &lt;!-- Nueva canción --&gt;</span>
+<span class="hl">    &lt;string name=&quot;buscar_nueva&quot;&gt;¿No la encuentras? Agrégala a mano&lt;/string&gt;</span>
+<span class="hl">    &lt;string name=&quot;nueva_titulo&quot;&gt;Nueva canción&lt;/string&gt;</span>
+<span class="hl">    &lt;string name=&quot;nueva_hint_titulo&quot;&gt;Título&lt;/string&gt;</span>
+<span class="hl">    &lt;string name=&quot;nueva_hint_artista&quot;&gt;Artista&lt;/string&gt;</span>
+<span class="hl">    &lt;string name=&quot;nueva_genero&quot;&gt;Género&lt;/string&gt;</span>
+<span class="hl">    &lt;string name=&quot;nueva_guardar&quot;&gt;Guardar&lt;/string&gt;</span>
+<span class="hl">    &lt;string name=&quot;nueva_cancelar&quot;&gt;Cancelar&lt;/string&gt;</span>
+&lt;/resources&gt;</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Abre res, values, strings.xml</div><div class="paso-desc">Baja hasta el final, después del bloque &lt;!-- IA --&gt;.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Escribe las líneas en rojo</div><div class="paso-desc">Antes de &lt;/resources&gt;. Lo de arriba del archivo no cambia.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Para qué</div><div class="paso-desc">El formulario y el botón nuevo de Buscar usan estos textos con @string/...</div></div></div>
+  </div>
+</div>
+
+
+<div class="slide slide-concept blue-accent">
   <span class="slide-badge badge-pasos">Paso 3 de 6 &middot; activity_nueva_cancion.xml</span>
   <div class="concept-label anim">Vista Code: borra todo y escribe esto</div>
   <div class="concept-title anim">El<br><span>formulario</span></div>
   <div class="concept-body ancho anim">
-<div class="code-block"><div class="code-title">activity_nueva_cancion.xml</div>
-<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
-&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
-    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
-    android:id=&quot;@+id/main&quot;
-    android:layout_width=&quot;match_parent&quot;
-    android:layout_height=&quot;match_parent&quot;
-    android:orientation=&quot;vertical&quot;
-    tools:context=&quot;.NuevaCancionActivity&quot;&gt;
-
-    &lt;LinearLayout
-        android:layout_width=&quot;match_parent&quot;
-        android:layout_height=&quot;wrap_content&quot;
-        android:orientation=&quot;vertical&quot;
-        android:padding=&quot;16dp&quot;&gt;
-
-        &lt;TextView
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:text=&quot;Nueva canción&quot;
-            android:textSize=&quot;24sp&quot;
-            android:textStyle=&quot;bold&quot; /&gt;
-
-        &lt;EditText
-            android:id=&quot;@+id/edtTitulo&quot;
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;16dp&quot;
-            android:hint=&quot;Título&quot;
-            android:inputType=&quot;text&quot; /&gt;
-
-        &lt;EditText
-            android:id=&quot;@+id/edtArtista&quot;
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;12dp&quot;
-            android:hint=&quot;Artista&quot;
-            android:inputType=&quot;text&quot; /&gt;
-
-        &lt;TextView
-            android:layout_width=&quot;wrap_content&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;16dp&quot;
-            android:text=&quot;Género&quot;
-            android:textStyle=&quot;bold&quot; /&gt;
-
-        &lt;Spinner
-            android:id=&quot;@+id/spnGenero&quot;
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;4dp&quot;
-            android:entries=&quot;@array/generos&quot; /&gt;
-
-        &lt;Button
-            android:id=&quot;@+id/btnGuardar&quot;
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;24dp&quot;
-            android:text=&quot;Guardar&quot;
-            android:onClick=&quot;btnGuardarOnClick&quot; /&gt;
-
-        &lt;Button
-            android:id=&quot;@+id/btnCancelar&quot;
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;8dp&quot;
-            android:text=&quot;Cancelar&quot;
-            android:onClick=&quot;btnCancelarOnClick&quot; /&gt;
-    &lt;/LinearLayout&gt;
-&lt;/LinearLayout&gt;</pre></div>
+<div class="code-block"><div class="code-title">activity_nueva_cancion.xml &middot; todo en rojo: el archivo completo es nuevo</div>
+<pre><span class="hl">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
+<span class="hl">&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+<span class="hl">    xmlns:tools=&quot;http://schemas.android.com/tools&quot;</span>
+<span class="hl">    android:id=&quot;@+id/main&quot;</span>
+<span class="hl">    android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">    android:layout_height=&quot;match_parent&quot;</span>
+<span class="hl">    android:orientation=&quot;vertical&quot;</span>
+<span class="hl">    tools:context=&quot;.NuevaCancionActivity&quot;&gt;</span>
+<span class="hl"></span>
+<span class="hl">    &lt;LinearLayout</span>
+<span class="hl">        android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">        android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">        android:orientation=&quot;vertical&quot;</span>
+<span class="hl">        android:padding=&quot;16dp&quot;&gt;</span>
+<span class="hl"></span>
+<span class="hl">        &lt;TextView</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:text=&quot;@string/nueva_titulo&quot;</span>
+<span class="hl">            android:textSize=&quot;24sp&quot;</span>
+<span class="hl">            android:textStyle=&quot;bold&quot; /&gt;</span>
+<span class="hl"></span>
+<span class="hl">        &lt;EditText</span>
+<span class="hl">            android:id=&quot;@+id/edtTituloNueva&quot;</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;16dp&quot;</span>
+<span class="hl">            android:hint=&quot;@string/nueva_hint_titulo&quot;</span>
+<span class="hl">            android:inputType=&quot;text&quot; /&gt;</span>
+<span class="hl"></span>
+<span class="hl">        &lt;EditText</span>
+<span class="hl">            android:id=&quot;@+id/edtArtistaNueva&quot;</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;12dp&quot;</span>
+<span class="hl">            android:hint=&quot;@string/nueva_hint_artista&quot;</span>
+<span class="hl">            android:inputType=&quot;text&quot; /&gt;</span>
+<span class="hl"></span>
+<span class="hl">        &lt;TextView</span>
+<span class="hl">            android:layout_width=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;16dp&quot;</span>
+<span class="hl">            android:text=&quot;@string/nueva_genero&quot;</span>
+<span class="hl">            android:textStyle=&quot;bold&quot; /&gt;</span>
+<span class="hl"></span>
+<span class="hl">        &lt;Spinner</span>
+<span class="hl">            android:id=&quot;@+id/spnGeneroNueva&quot;</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;4dp&quot;</span>
+<span class="hl">            android:entries=&quot;@array/generos&quot; /&gt;</span>
+<span class="hl"></span>
+<span class="hl">        &lt;Button</span>
+<span class="hl">            android:id=&quot;@+id/btnGuardarNueva&quot;</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;24dp&quot;</span>
+<span class="hl">            android:onClick=&quot;btnGuardarOnClick&quot;</span>
+<span class="hl">            android:text=&quot;@string/nueva_guardar&quot; /&gt;</span>
+<span class="hl"></span>
+<span class="hl">        &lt;Button</span>
+<span class="hl">            android:id=&quot;@+id/btnCancelarNueva&quot;</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;8dp&quot;</span>
+<span class="hl">            android:onClick=&quot;btnCancelarOnClick&quot;</span>
+<span class="hl">            android:text=&quot;@string/nueva_cancelar&quot; /&gt;</span>
+<span class="hl">    &lt;/LinearLayout&gt;</span>
+<span class="hl">&lt;/LinearLayout&gt;</span></pre></div>
   </div>
 </div>
 
@@ -927,7 +959,7 @@ class NuevaCancionActivity : AppCompatActivity() {
   <div class="concept-label anim">Lo que importa del formulario</div>
   <div class="concept-title anim">Las piezas<br>del <span>formulario</span></div>
   <div class="concept-body ancho anim">
-<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>android:id=&quot;@+id/main&quot;</code></td><td>La raíz conserva el id main: el código de la plantilla lo usa para los márgenes del sistema.</td></tr><tr><td><code>android:id=&quot;@+id/edtTitulo&quot;</code></td><td>El campo del título. Lo lee el código con findViewById.</td></tr><tr><td><code>android:id=&quot;@+id/edtArtista&quot;</code></td><td>El campo del artista.</td></tr><tr><td><code>android:entries=&quot;@array/generos&quot;</code></td><td>El Spinner muestra la lista del paso 2.</td></tr><tr><td><code>android:onClick=&quot;btnGuardarOnClick&quot;</code></td><td>Al tocar Guardar se ejecuta la función con ese nombre exacto en NuevaCancionActivity.kt.</td></tr><tr><td><code>android:onClick=&quot;btnCancelarOnClick&quot;</code></td><td>Lo mismo con Cancelar.</td></tr></tbody></table><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>En la vista Split se ve: Nueva canción, Título, Artista, Género con un Spinner que dice Rock, y los botones Guardar y Cancelar.</p></div></div>
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>android:id=&quot;@+id/main&quot;</code></td><td>La raíz conserva el id main: el código de la plantilla lo usa para los márgenes del sistema.</td></tr><tr><td><code>android:id=&quot;@+id/edtTituloNueva&quot;</code></td><td>El campo del título. Lo lee el código con findViewById. Termina en Nueva, como edtCorreoLogin termina en Login.</td></tr><tr><td><code>android:id=&quot;@+id/edtArtistaNueva&quot;</code></td><td>El campo del artista.</td></tr><tr><td><code>android:hint=&quot;@string/nueva_hint_titulo&quot;</code></td><td>El texto gris del campo sale de strings.xml (paso 2).</td></tr><tr><td><code>android:entries=&quot;@array/generos&quot;</code></td><td>El Spinner muestra la lista del paso 2.</td></tr><tr><td><code>android:onClick=&quot;btnGuardarOnClick&quot;</code></td><td>Al tocar Guardar se ejecuta la función con ese nombre exacto en NuevaCancionActivity.kt.</td></tr><tr><td><code>android:onClick=&quot;btnCancelarOnClick&quot;</code></td><td>Lo mismo con Cancelar.</td></tr></tbody></table><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>En la vista Split se ve: Nueva canción, Título, Artista, Género con un Spinner que dice Rock, y los botones Guardar y Cancelar.</p></div></div>
   </div>
 </div>
 
@@ -938,13 +970,13 @@ class NuevaCancionActivity : AppCompatActivity() {
   <div class="concept-title anim">El botón<br>en <span>Buscar</span></div>
   <div class="concept-body ancho anim">
 <div class="code-block"><div class="code-title">activity_buscar.xml &middot; el botón nuevo</div>
-<pre>        &lt;Button
-            android:id=&quot;@+id/btnNueva&quot;
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;8dp&quot;
-            android:text=&quot;¿No la encuentras? Agrégala a mano&quot;
-            android:onClick=&quot;btnNuevaOnClick&quot; /&gt;</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Abre activity_buscar.xml, vista Code</div><div class="paso-desc">Busca el LinearLayout horizontal que tiene spnTipo y btnBuscar.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Ubica dónde cierra</div><div class="paso-desc">Después de su &lt;/LinearLayout&gt;, y antes del &lt;/LinearLayout&gt; que cierra el bloque de arriba (el que tiene padding 16dp).</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Escribe el botón ahí</div><div class="paso-desc">En la siguiente diapositiva está el archivo completo para comparar.</div></div></div>
+<pre><span class="hl">        &lt;Button</span>
+<span class="hl">            android:id=&quot;@+id/btnNuevaBuscar&quot;</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;8dp&quot;</span>
+<span class="hl">            android:onClick=&quot;btnNuevaOnClick&quot;</span>
+<span class="hl">            android:text=&quot;@string/buscar_nueva&quot; /&gt;</span></pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Abre activity_buscar.xml, vista Code</div><div class="paso-desc">Busca el LinearLayout horizontal que tiene spnTipoBusqueda y btnBuscarBusqueda.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Ubica dónde cierra</div><div class="paso-desc">Después de su &lt;/LinearLayout&gt;, y antes del &lt;/LinearLayout&gt; que cierra el bloque de arriba (el que tiene padding 16dp).</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Escribe el botón ahí</div><div class="paso-desc">En la siguiente diapositiva está el archivo completo para comparar.</div></div></div>
   </div>
 </div>
 
@@ -973,54 +1005,56 @@ class NuevaCancionActivity : AppCompatActivity() {
         &lt;TextView
             android:layout_width=&quot;match_parent&quot;
             android:layout_height=&quot;wrap_content&quot;
-            android:text=&quot;Buscar canción&quot;
+            android:text=&quot;@string/buscar_titulo&quot;
             android:textSize=&quot;24sp&quot;
             android:textStyle=&quot;bold&quot; /&gt;
 
         &lt;EditText
-            android:id=&quot;@+id/edtBusqueda&quot;
+            android:id=&quot;@+id/edtBusquedaBuscar&quot;
             android:layout_width=&quot;match_parent&quot;
             android:layout_height=&quot;wrap_content&quot;
             android:layout_marginTop=&quot;16dp&quot;
-            android:hint=&quot;Ejemplo: fix you&quot;
+            android:hint=&quot;@string/buscar_hint&quot;
             android:inputType=&quot;text&quot; /&gt;
 
         &lt;LinearLayout
             android:layout_width=&quot;match_parent&quot;
             android:layout_height=&quot;wrap_content&quot;
             android:layout_marginTop=&quot;8dp&quot;
-            android:orientation=&quot;horizontal&quot;
-            android:gravity=&quot;center_vertical&quot;&gt;
+            android:gravity=&quot;center_vertical&quot;
+            android:orientation=&quot;horizontal&quot;&gt;
 
             &lt;Spinner
-                android:id=&quot;@+id/spnTipo&quot;
+                android:id=&quot;@+id/spnTipoBusqueda&quot;
                 android:layout_width=&quot;0dp&quot;
                 android:layout_height=&quot;wrap_content&quot;
                 android:layout_weight=&quot;1&quot;
                 android:entries=&quot;@array/tipos_busqueda&quot; /&gt;
 
             &lt;Button
-                android:id=&quot;@+id/btnBuscar&quot;
+                android:id=&quot;@+id/btnBuscarBusqueda&quot;
                 android:layout_width=&quot;wrap_content&quot;
                 android:layout_height=&quot;wrap_content&quot;
-                android:text=&quot;Buscar&quot;
-                android:onClick=&quot;btnBuscarOnClick&quot; /&gt;
+                android:onClick=&quot;btnBuscarOnClick&quot;
+                android:text=&quot;@string/buscar_boton&quot; /&gt;
+
         &lt;/LinearLayout&gt;
 
 <span class="hl">        &lt;Button</span>
-<span class="hl">            android:id=&quot;@+id/btnNueva&quot;</span>
+<span class="hl">            android:id=&quot;@+id/btnNuevaBuscar&quot;</span>
 <span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
 <span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
 <span class="hl">            android:layout_marginTop=&quot;8dp&quot;</span>
-<span class="hl">            android:text=&quot;¿No la encuentras? Agrégala a mano&quot;</span>
-<span class="hl">            android:onClick=&quot;btnNuevaOnClick&quot; /&gt;</span>
+<span class="hl">            android:onClick=&quot;btnNuevaOnClick&quot;</span>
+<span class="hl">            android:text=&quot;@string/buscar_nueva&quot; /&gt;</span>
+
     &lt;/LinearLayout&gt;
 
     &lt;TextView
         android:layout_width=&quot;wrap_content&quot;
         android:layout_height=&quot;wrap_content&quot;
         android:layout_marginStart=&quot;16dp&quot;
-        android:text=&quot;Resultados&quot;
+        android:text=&quot;@string/buscar_resultados&quot;
         android:textStyle=&quot;bold&quot; /&gt;
 
     &lt;ScrollView
@@ -1034,133 +1068,139 @@ class NuevaCancionActivity : AppCompatActivity() {
             android:orientation=&quot;vertical&quot;
             android:paddingHorizontal=&quot;16dp&quot;&gt;
 
-        &lt;LinearLayout
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:orientation=&quot;horizontal&quot;
-            android:gravity=&quot;center_vertical&quot;
-            android:paddingVertical=&quot;8dp&quot;&gt;
-
-            &lt;ImageView
-                android:layout_width=&quot;56dp&quot;
-                android:layout_height=&quot;56dp&quot;
-                android:src=&quot;@mipmap/ic_launcher&quot;
-                android:contentDescription=&quot;Carátula&quot; /&gt;
-
             &lt;LinearLayout
-                android:layout_width=&quot;0dp&quot;
+                android:layout_width=&quot;match_parent&quot;
                 android:layout_height=&quot;wrap_content&quot;
-                android:layout_weight=&quot;1&quot;
-                android:layout_marginStart=&quot;12dp&quot;
-                android:orientation=&quot;vertical&quot;&gt;
+                android:gravity=&quot;center_vertical&quot;
+                android:orientation=&quot;horizontal&quot;
+                android:paddingVertical=&quot;8dp&quot;&gt;
 
-                &lt;TextView
-                    android:layout_width=&quot;wrap_content&quot;
-                    android:layout_height=&quot;wrap_content&quot;
-                    android:text=&quot;Fix You&quot;
-                    android:textSize=&quot;18sp&quot;
-                    android:textStyle=&quot;bold&quot; /&gt;
+                &lt;ImageView
+                    android:layout_width=&quot;56dp&quot;
+                    android:layout_height=&quot;56dp&quot;
+                    android:contentDescription=&quot;@string/caratula_desc&quot;
+                    android:src=&quot;@mipmap/ic_launcher&quot; /&gt;
 
-                &lt;TextView
-                    android:layout_width=&quot;wrap_content&quot;
+                &lt;LinearLayout
+                    android:layout_width=&quot;0dp&quot;
                     android:layout_height=&quot;wrap_content&quot;
-                    android:text=&quot;Coldplay · Alternativa&quot;
-                    android:textSize=&quot;14sp&quot; /&gt;
+                    android:layout_marginStart=&quot;12dp&quot;
+                    android:layout_weight=&quot;1&quot;
+                    android:orientation=&quot;vertical&quot;&gt;
+
+                    &lt;TextView
+                        android:layout_width=&quot;wrap_content&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:text=&quot;@string/cancion_ejemplo_titulo&quot;
+                        android:textSize=&quot;18sp&quot;
+                        android:textStyle=&quot;bold&quot; /&gt;
+
+                    &lt;TextView
+                        android:layout_width=&quot;wrap_content&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:text=&quot;@string/buscar_ejemplo_1_artista_genero&quot;
+                        android:textSize=&quot;14sp&quot; /&gt;
+
+                &lt;/LinearLayout&gt;
+
+                &lt;ImageButton
+                    android:layout_width=&quot;48dp&quot;
+                    android:layout_height=&quot;48dp&quot;
+                    android:background=&quot;@android:color/transparent&quot;
+                    android:contentDescription=&quot;@string/escuchar_preview_desc&quot;
+                    android:src=&quot;@android:drawable/ic_media_play&quot; /&gt;
             &lt;/LinearLayout&gt;
 
-            &lt;ImageButton
-                android:layout_width=&quot;48dp&quot;
-                android:layout_height=&quot;48dp&quot;
-                android:src=&quot;@android:drawable/ic_media_play&quot;
-                android:background=&quot;@android:color/transparent&quot;
-                android:contentDescription=&quot;Escuchar 30 segundos&quot; /&gt;
-        &lt;/LinearLayout&gt;
-
-        &lt;LinearLayout
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:orientation=&quot;horizontal&quot;
-            android:gravity=&quot;center_vertical&quot;
-            android:paddingVertical=&quot;8dp&quot;&gt;
-
-            &lt;ImageView
-                android:layout_width=&quot;56dp&quot;
-                android:layout_height=&quot;56dp&quot;
-                android:src=&quot;@mipmap/ic_launcher&quot;
-                android:contentDescription=&quot;Carátula&quot; /&gt;
-
             &lt;LinearLayout
-                android:layout_width=&quot;0dp&quot;
+                android:layout_width=&quot;match_parent&quot;
                 android:layout_height=&quot;wrap_content&quot;
-                android:layout_weight=&quot;1&quot;
-                android:layout_marginStart=&quot;12dp&quot;
-                android:orientation=&quot;vertical&quot;&gt;
+                android:gravity=&quot;center_vertical&quot;
+                android:orientation=&quot;horizontal&quot;
+                android:paddingVertical=&quot;8dp&quot;&gt;
 
-                &lt;TextView
-                    android:layout_width=&quot;wrap_content&quot;
-                    android:layout_height=&quot;wrap_content&quot;
-                    android:text=&quot;Fix You (Live)&quot;
-                    android:textSize=&quot;18sp&quot;
-                    android:textStyle=&quot;bold&quot; /&gt;
+                &lt;ImageView
+                    android:layout_width=&quot;56dp&quot;
+                    android:layout_height=&quot;56dp&quot;
+                    android:contentDescription=&quot;@string/caratula_desc&quot;
+                    android:src=&quot;@mipmap/ic_launcher&quot; /&gt;
 
-                &lt;TextView
-                    android:layout_width=&quot;wrap_content&quot;
+                &lt;LinearLayout
+                    android:layout_width=&quot;0dp&quot;
                     android:layout_height=&quot;wrap_content&quot;
-                    android:text=&quot;Sam Smith · Pop&quot;
-                    android:textSize=&quot;14sp&quot; /&gt;
+                    android:layout_marginStart=&quot;12dp&quot;
+                    android:layout_weight=&quot;1&quot;
+                    android:orientation=&quot;vertical&quot;&gt;
+
+                    &lt;TextView
+                        android:layout_width=&quot;wrap_content&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:text=&quot;@string/buscar_ejemplo_2_titulo&quot;
+                        android:textSize=&quot;18sp&quot;
+                        android:textStyle=&quot;bold&quot; /&gt;
+
+                    &lt;TextView
+                        android:layout_width=&quot;wrap_content&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:text=&quot;@string/buscar_ejemplo_2_artista_genero&quot;
+                        android:textSize=&quot;14sp&quot; /&gt;
+
+                &lt;/LinearLayout&gt;
+
+                &lt;ImageButton
+                    android:layout_width=&quot;48dp&quot;
+                    android:layout_height=&quot;48dp&quot;
+                    android:background=&quot;@android:color/transparent&quot;
+                    android:contentDescription=&quot;@string/escuchar_preview_desc&quot;
+                    android:src=&quot;@android:drawable/ic_media_play&quot; /&gt;
             &lt;/LinearLayout&gt;
 
-            &lt;ImageButton
-                android:layout_width=&quot;48dp&quot;
-                android:layout_height=&quot;48dp&quot;
-                android:src=&quot;@android:drawable/ic_media_play&quot;
-                android:background=&quot;@android:color/transparent&quot;
-                android:contentDescription=&quot;Escuchar 30 segundos&quot; /&gt;
-        &lt;/LinearLayout&gt;
-
-        &lt;LinearLayout
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:orientation=&quot;horizontal&quot;
-            android:gravity=&quot;center_vertical&quot;
-            android:paddingVertical=&quot;8dp&quot;&gt;
-
-            &lt;ImageView
-                android:layout_width=&quot;56dp&quot;
-                android:layout_height=&quot;56dp&quot;
-                android:src=&quot;@mipmap/ic_launcher&quot;
-                android:contentDescription=&quot;Carátula&quot; /&gt;
-
             &lt;LinearLayout
-                android:layout_width=&quot;0dp&quot;
+                android:layout_width=&quot;match_parent&quot;
                 android:layout_height=&quot;wrap_content&quot;
-                android:layout_weight=&quot;1&quot;
-                android:layout_marginStart=&quot;12dp&quot;
-                android:orientation=&quot;vertical&quot;&gt;
+                android:gravity=&quot;center_vertical&quot;
+                android:orientation=&quot;horizontal&quot;
+                android:paddingVertical=&quot;8dp&quot;&gt;
 
-                &lt;TextView
-                    android:layout_width=&quot;wrap_content&quot;
-                    android:layout_height=&quot;wrap_content&quot;
-                    android:text=&quot;Fix You (feat. Tyler Ward)&quot;
-                    android:textSize=&quot;18sp&quot;
-                    android:textStyle=&quot;bold&quot; /&gt;
+                &lt;ImageView
+                    android:layout_width=&quot;56dp&quot;
+                    android:layout_height=&quot;56dp&quot;
+                    android:contentDescription=&quot;@string/caratula_desc&quot;
+                    android:src=&quot;@mipmap/ic_launcher&quot; /&gt;
 
-                &lt;TextView
-                    android:layout_width=&quot;wrap_content&quot;
+                &lt;LinearLayout
+                    android:layout_width=&quot;0dp&quot;
                     android:layout_height=&quot;wrap_content&quot;
-                    android:text=&quot;Boyce Avenue · Cantautores&quot;
-                    android:textSize=&quot;14sp&quot; /&gt;
+                    android:layout_marginStart=&quot;12dp&quot;
+                    android:layout_weight=&quot;1&quot;
+                    android:orientation=&quot;vertical&quot;&gt;
+
+                    &lt;TextView
+                        android:layout_width=&quot;wrap_content&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:text=&quot;@string/buscar_ejemplo_3_titulo&quot;
+                        android:textSize=&quot;18sp&quot;
+                        android:textStyle=&quot;bold&quot; /&gt;
+
+                    &lt;TextView
+                        android:layout_width=&quot;wrap_content&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:text=&quot;@string/buscar_ejemplo_3_artista_genero&quot;
+                        android:textSize=&quot;14sp&quot; /&gt;
+
+                &lt;/LinearLayout&gt;
+
+                &lt;ImageButton
+                    android:layout_width=&quot;48dp&quot;
+                    android:layout_height=&quot;48dp&quot;
+                    android:background=&quot;@android:color/transparent&quot;
+                    android:contentDescription=&quot;@string/escuchar_preview_desc&quot;
+                    android:src=&quot;@android:drawable/ic_media_play&quot; /&gt;
             &lt;/LinearLayout&gt;
 
-            &lt;ImageButton
-                android:layout_width=&quot;48dp&quot;
-                android:layout_height=&quot;48dp&quot;
-                android:src=&quot;@android:drawable/ic_media_play&quot;
-                android:background=&quot;@android:color/transparent&quot;
-                android:contentDescription=&quot;Escuchar 30 segundos&quot; /&gt;
         &lt;/LinearLayout&gt;
-        &lt;/LinearLayout&gt;
+
     &lt;/ScrollView&gt;
+
 &lt;/LinearLayout&gt;</pre></div>
   </div>
 </div>
@@ -1198,8 +1238,8 @@ class BuscarActivity : AppCompatActivity() {
     }
 
     fun btnBuscarOnClick(view: View) {
-        val edtBusqueda = findViewById&lt;EditText&gt;(R.id.edtBusqueda)
-        val spnTipo = findViewById&lt;Spinner&gt;(R.id.spnTipo)
+        val edtBusqueda = findViewById&lt;EditText&gt;(R.id.edtBusquedaBuscar)
+        val spnTipo = findViewById&lt;Spinner&gt;(R.id.spnTipoBusqueda)
         val busqueda = edtBusqueda.text.toString().trim()
         val tipo = spnTipo.selectedItem.toString()
 
@@ -1212,12 +1252,13 @@ class BuscarActivity : AppCompatActivity() {
         Toast.makeText(this, &quot;$tipo: $busqueda&quot;, Toast.LENGTH_SHORT).show()
     }
 
-<span class="hl">    fun btnNuevaOnClick(view: View) {</span>
+<span class="hl">    fun btnNuevaOnClick(view: View)</span>
+<span class="hl">    {</span>
 <span class="hl">        val intent = Intent(this, NuevaCancionActivity::class.java)</span>
 <span class="hl">        startActivity(intent)</span>
 <span class="hl">        finish()</span>
 <span class="hl">    }</span>
-}</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>import android.content.Intent</code></td><td>Buscar todavía no abría otra pantalla: necesita Intent.</td></tr><tr><td><code>fun btnNuevaOnClick(view: View) {</code></td><td>Se ejecuta al tocar el botón nuevo. El nombre es el mismo del android:onClick.</td></tr><tr><td><code>Intent(this, NuevaCancionActivity::class.java)</code></td><td>Prepara abrir Nueva canción.</td></tr><tr><td><code>startActivity(intent)</code></td><td>La abre.</td></tr><tr><td><code>finish()</code></td><td>Cierra Buscar, para que al guardar vuelvas directo a la Lista.</td></tr></tbody></table>
+}</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>import android.content.Intent</code></td><td>Buscar todavía no abría otra pantalla: necesita Intent.</td></tr><tr><td><code>fun btnNuevaOnClick(view: View)</code></td><td>Se ejecuta al tocar el botón nuevo. El nombre es el mismo del android:onClick.</td></tr><tr><td><code>Intent(this, NuevaCancionActivity::class.java)</code></td><td>Prepara abrir Nueva canción.</td></tr><tr><td><code>startActivity(intent)</code></td><td>La abre.</td></tr><tr><td><code>finish()</code></td><td>Cierra Buscar, para que al guardar vuelvas directo a la Lista.</td></tr></tbody></table>
   </div>
 </div>
 
@@ -1228,32 +1269,38 @@ class BuscarActivity : AppCompatActivity() {
   <div class="concept-title anim">Validar<br>el <span>formulario</span></div>
   <div class="concept-body ancho anim">
 <div class="code-block"><div class="code-title">NuevaCancionActivity.kt &middot; debajo de onCreate, antes de la última llave</div>
-<pre>    fun btnGuardarOnClick(view: View) {
-        val edtTitulo = findViewById&lt;EditText&gt;(R.id.edtTitulo)
-        val edtArtista = findViewById&lt;EditText&gt;(R.id.edtArtista)
-        val spnGenero = findViewById&lt;Spinner&gt;(R.id.spnGenero)
-
-        val titulo = edtTitulo.text.toString().trim()
-        val artista = edtArtista.text.toString().trim()
-        val genero = spnGenero.selectedItem.toString()
-
-        if (titulo.isEmpty()) {
-            edtTitulo.error = &quot;Escribe el título&quot;
-            edtTitulo.requestFocus()
-            return
-        }
-        if (artista.isEmpty()) {
-            edtArtista.error = &quot;Escribe el artista&quot;
-            edtArtista.requestFocus()
-            return
-        }
-
-        Toast.makeText(this, &quot;$titulo, $artista ($genero)&quot;, Toast.LENGTH_SHORT).show()
-    }
-
-    fun btnCancelarOnClick(view: View) {
-        finish()
-    }</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Escribe las dos funciones</div><div class="paso-desc">Después de la llave que cierra onCreate y antes de la última llave del archivo.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Los import</div><div class="paso-desc">Cuando escribas EditText, Spinner, Toast y View salen en rojo. Ponte encima y Alt+Enter (Option+Enter en Mac), Import. La lista completa está en el bloque 04.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">El Toast es provisorio</div><div class="paso-desc">Hoy solo comprueba que lee bien los campos. En el bloque 04 lo reemplazamos por Firestore.</div></div></div>
+<pre><span class="hl">    fun btnGuardarOnClick(view: View)</span>
+<span class="hl">    {</span>
+<span class="hl">        //region Variables</span>
+<span class="hl">        val edtTitulo = findViewById&lt;EditText&gt;(R.id.edtTituloNueva)</span>
+<span class="hl">        val edtArtista = findViewById&lt;EditText&gt;(R.id.edtArtistaNueva)</span>
+<span class="hl">        val spnGenero = findViewById&lt;Spinner&gt;(R.id.spnGeneroNueva)</span>
+<span class="hl"></span>
+<span class="hl">        val titulo = edtTitulo.text.toString().trim()</span>
+<span class="hl">        val artista = edtArtista.text.toString().trim()</span>
+<span class="hl">        val genero = spnGenero.selectedItem.toString()</span>
+<span class="hl">        //endregion</span>
+<span class="hl"></span>
+<span class="hl">        //region validaciones locales</span>
+<span class="hl">        if (titulo.isEmpty()) {</span>
+<span class="hl">            edtTitulo.error = &quot;Escribe el título&quot;</span>
+<span class="hl">            edtTitulo.requestFocus()</span>
+<span class="hl">            return</span>
+<span class="hl">        }</span>
+<span class="hl">        if (artista.isEmpty()) {</span>
+<span class="hl">            edtArtista.error = &quot;Escribe el artista&quot;</span>
+<span class="hl">            edtArtista.requestFocus()</span>
+<span class="hl">            return</span>
+<span class="hl">        }</span>
+<span class="hl">        //endregion</span>
+<span class="hl"></span>
+<span class="hl">        Toast.makeText(this, &quot;$titulo, $artista ($genero)&quot;, Toast.LENGTH_SHORT).show()</span>
+<span class="hl">    }</span>
+<span class="hl"></span>
+<span class="hl">    fun btnCancelarOnClick(view: View)</span>
+<span class="hl">    {</span>
+<span class="hl">        finish()</span>
+<span class="hl">    }</span></pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Escribe las dos funciones</div><div class="paso-desc">Después de la llave que cierra onCreate y antes de la última llave del archivo.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Los import</div><div class="paso-desc">Cuando escribas EditText, Spinner, Toast y View salen en rojo. Ponte encima y Alt+Enter (Option+Enter en Mac), Import. La lista completa está en el bloque 04.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">El Toast es provisorio</div><div class="paso-desc">Hoy solo comprueba que lee bien los campos. En el bloque 04 lo reemplazamos por Firestore.</div></div></div>
   </div>
 </div>
 
@@ -1263,7 +1310,7 @@ class BuscarActivity : AppCompatActivity() {
   <div class="concept-label anim">Todo esto ya lo viste en la sesión 4</div>
   <div class="concept-title anim">Leer y<br><span>validar</span></div>
   <div class="concept-body ancho anim">
-<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val genero = spnGenero.selectedItem.toString()</code></td><td>La opción elegida en el Spinner, como texto. Como siempre hay una elegida, no se valida.</td></tr><tr><td><code>if (titulo.isEmpty()) {</code></td><td>Si el título quedó vacío...</td></tr><tr><td><code>edtTitulo.error = &quot;Escribe el título&quot;</code></td><td>...marca el campo con el error...</td></tr><tr><td><code>edtTitulo.requestFocus()</code></td><td>...pone el cursor ahí...</td></tr><tr><td><code>return</code></td><td>...y sale de la función: no sigue.</td></tr><tr><td><code>Toast.makeText(this, &quot;$titulo, $artista ($genero)&quot;, Toast.LENGTH_SHORT).show()</code></td><td>Provisorio: muestra lo que se leyó.</td></tr><tr><td><code>fun btnCancelarOnClick(view: View) {</code></td><td>Se ejecuta al tocar Cancelar...</td></tr><tr><td><code>finish()</code></td><td>...y cierra el formulario sin guardar.</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val genero = spnGenero.selectedItem.toString()</code></td><td>La opción elegida en el Spinner, como texto. Como siempre hay una elegida, no se valida.</td></tr><tr><td><code>if (titulo.isEmpty()) {</code></td><td>Si el título quedó vacío...</td></tr><tr><td><code>edtTitulo.error = &quot;Escribe el título&quot;</code></td><td>...marca el campo con el error...</td></tr><tr><td><code>edtTitulo.requestFocus()</code></td><td>...pone el cursor ahí...</td></tr><tr><td><code>return</code></td><td>...y sale de la función: no sigue.</td></tr><tr><td><code>Toast.makeText(this, &quot;$titulo, $artista ($genero)&quot;, Toast.LENGTH_SHORT).show()</code></td><td>Provisorio: muestra lo que se leyó.</td></tr><tr><td><code>fun btnCancelarOnClick(view: View)</code></td><td>Se ejecuta al tocar Cancelar...</td></tr><tr><td><code>finish()</code></td><td>...y cierra el formulario sin guardar.</td></tr></tbody></table>
   </div>
 </div>
 
@@ -1294,21 +1341,21 @@ class BuscarActivity : AppCompatActivity() {
   <div class="concept-title anim">Un campo<br><span>numérico</span></div>
   <div class="concept-body ancho anim">
 <div class="code-block"><div class="code-title">activity_... .xml &middot; un EditText para el número</div>
-<pre>        &lt;EditText
-            android:id=&quot;@+id/edtMonto&quot;
-            android:layout_width=&quot;match_parent&quot;
-            android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;12dp&quot;
-            android:hint=&quot;Monto&quot;
-            android:inputType=&quot;number&quot; /&gt;</pre></div><div class="code-block"><div class="code-title">...Activity.kt &middot; dentro de la función de Guardar, con las otras validaciones</div>
-<pre>        val edtMonto = findViewById&lt;EditText&gt;(R.id.edtMonto)
-        val monto = edtMonto.text.toString().toIntOrNull()
-
-        if (monto == null) {
-            edtMonto.error = &quot;Escribe un número&quot;
-            edtMonto.requestFocus()
-            return
-        }</pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>android:inputType=&quot;number&quot;</code></td><td>El teclado muestra solo números.</td></tr><tr><td><code>toIntOrNull()</code></td><td>Convierte el texto en número. Si está vacío o no es un número, da null.</td></tr><tr><td><code>if (monto == null) {</code></td><td>Si no se pudo convertir, marca el error y sale.</td></tr></tbody></table><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Si el número parte en 0</strong><p>No pongan campo: al guardar, el número va como 0, igual que veces en Mi Música.</p></div></div>
+<pre><span class="hl">        &lt;EditText</span>
+<span class="hl">            android:id=&quot;@+id/edtMonto&quot;</span>
+<span class="hl">            android:layout_width=&quot;match_parent&quot;</span>
+<span class="hl">            android:layout_height=&quot;wrap_content&quot;</span>
+<span class="hl">            android:layout_marginTop=&quot;12dp&quot;</span>
+<span class="hl">            android:hint=&quot;Monto&quot;</span>
+<span class="hl">            android:inputType=&quot;number&quot; /&gt;</span></pre></div><div class="code-block"><div class="code-title">...Activity.kt &middot; dentro de la función de Guardar, con las otras validaciones</div>
+<pre><span class="hl">        val edtMonto = findViewById&lt;EditText&gt;(R.id.edtMonto)</span>
+<span class="hl">        val monto = edtMonto.text.toString().toIntOrNull()</span>
+<span class="hl"></span>
+<span class="hl">        if (monto == null) {</span>
+<span class="hl">            edtMonto.error = &quot;Escribe un número&quot;</span>
+<span class="hl">            edtMonto.requestFocus()</span>
+<span class="hl">            return</span>
+<span class="hl">        }</span></pre></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>android:inputType=&quot;number&quot;</code></td><td>El teclado muestra solo números.</td></tr><tr><td><code>toIntOrNull()</code></td><td>Convierte el texto en número. Si está vacío o no es un número, da null.</td></tr><tr><td><code>if (monto == null) {</code></td><td>Si no se pudo convertir, marca el error y sale.</td></tr></tbody></table><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Si el número parte en 0</strong><p>No pongan campo: al guardar, el número va como 0, igual que veces en Mi Música.</p></div></div>
   </div>
 </div>
 
@@ -1336,7 +1383,7 @@ class BuscarActivity : AppCompatActivity() {
   <div class="concept-label anim">Las piezas nuevas</div>
   <div class="concept-title anim">Seis piezas<br>de <span>Firestore</span></div>
   <div class="concept-body ancho anim">
-<div class="voc-grid" style="grid-template-columns:1fr;"><div class="voc-card"><div class="voc-nombre">FirebaseFirestore.getInstance()</div><div class="voc-desc"><strong>Función:</strong> Trae al código la base de datos de tu proyecto.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> val db = FirebaseFirestore.getInstance()</div></div><div class="voc-card"><div class="voc-nombre">currentUser!!.uid</div><div class="voc-desc"><strong>Función:</strong> El UID de quien tiene la sesión abierta. !! le dice a Kotlin: aquí siempre hay sesión; si no la hubiera, la app se cierra con error.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Esta pantalla solo se abre desde la Lista, y a la Lista solo se llega con sesión.</div></div><div class="voc-card"><div class="voc-nombre">hashMapOf("titulo" to titulo, ...)</div><div class="voc-desc"><strong>Función:</strong> Arma los campos del documento: cada par es nombre del campo to valor.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> "veces" to 0: el campo veces parte en 0.</div></div><div class="voc-card"><div class="voc-nombre">collection(...).document(...).collection(...)</div><div class="voc-desc"><strong>Función:</strong> Escribe la ruta del bloque 00, de izquierda a derecha.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> usuarios / UID / canciones.</div></div><div class="voc-card"><div class="voc-nombre">.add(datos)</div><div class="voc-desc"><strong>Función:</strong> Crea un documento nuevo en esa colección, con un ID inventado por Firestore.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Cada Guardar crea una canción nueva.</div></div><div class="voc-card"><div class="voc-nombre">.addOnCompleteListener(this) { tarea -> }</div><div class="voc-desc"><strong>Función:</strong> Igual que en la sesión 5: lo de las llaves corre cuando Firestore responde.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> if (tarea.isSuccessful): se guardó.</div></div></div>
+<div class="voc-grid" style="grid-template-columns:1fr;"><div class="voc-card"><div class="voc-nombre">FirebaseFirestore.getInstance()</div><div class="voc-desc"><strong>Función:</strong> Trae al código la base de datos de tu proyecto.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> val db = FirebaseFirestore.getInstance()</div></div><div class="voc-card"><div class="voc-nombre">currentUser!!.uid</div><div class="voc-desc"><strong>Función:</strong> El UID de quien tiene la sesión abierta. !! le dice a Kotlin: aquí siempre hay sesión; si no la hubiera, la app se cierra con error.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Esta pantalla solo se abre desde la Lista, y a la Lista solo se llega con sesión.</div></div><div class="voc-card"><div class="voc-nombre">hashMapOf("titulo" to titulo, ...)</div><div class="voc-desc"><strong>Función:</strong> Arma los campos del documento: cada par es nombre del campo to valor.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> "veces" to 0: el campo veces parte en 0.</div></div><div class="voc-card"><div class="voc-nombre">collection(...).document(...).collection(...)</div><div class="voc-desc"><strong>Función:</strong> Escribe la ruta del bloque 00, de izquierda a derecha.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> usuarios / UID / canciones.</div></div><div class="voc-card"><div class="voc-nombre">.add(datos)</div><div class="voc-desc"><strong>Función:</strong> Crea un documento nuevo en esa colección, con un ID inventado por Firestore.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> Cada Guardar crea una canción nueva.</div></div><div class="voc-card"><div class="voc-nombre">.addOnCompleteListener(this) { entregado -> }</div><div class="voc-desc"><strong>Función:</strong> Igual que en el Login (MainActivity): lo de las llaves corre cuando Firestore responde.</div><div class="voc-desc" style="margin-top:8px;"><strong>Ejemplo:</strong> if (entregado.isSuccessful): se guardó.</div></div></div>
   </div>
 </div>
 
@@ -1352,14 +1399,16 @@ class BuscarActivity : AppCompatActivity() {
             edtArtista.requestFocus()
             return
         }
+        //endregion
 
-        Toast.makeText(this, &quot;$titulo, $artista ($genero)&quot;, Toast.LENGTH_SHORT).show()
+        <span class="del">Toast.makeText(this, &quot;$titulo, $artista ($genero)&quot;, Toast.LENGTH_SHORT).show()</span>
     }</pre></div><div class="code-block"><div class="code-title">Después &middot; final de btnGuardarOnClick</div>
 <pre>        if (artista.isEmpty()) {
             edtArtista.error = &quot;Escribe el artista&quot;
             edtArtista.requestFocus()
             return
         }
+        //endregion
 
 <span class="hl">        val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
 <span class="hl">        val datos = hashMapOf(</span>
@@ -1372,15 +1421,15 @@ class BuscarActivity : AppCompatActivity() {
 <span class="hl">        val db = FirebaseFirestore.getInstance()</span>
 <span class="hl">        db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</span>
 <span class="hl">            .add(datos)</span>
-<span class="hl">            .addOnCompleteListener(this) { tarea -&gt;</span>
-<span class="hl">                if (tarea.isSuccessful) {</span>
+<span class="hl">            .addOnCompleteListener(this) { entregado -&gt;</span>
+<span class="hl">                if (entregado.isSuccessful) {</span>
 <span class="hl">                    Toast.makeText(this, &quot;Canción guardada&quot;, Toast.LENGTH_SHORT).show()</span>
 <span class="hl">                    finish()</span>
 <span class="hl">                } else {</span>
-<span class="hl">                    Toast.makeText(this, &quot;No se pudo guardar: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo guardar: ${entregado.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
 <span class="hl">                }</span>
 <span class="hl">            }</span>
-    }</pre></div></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Borra el Toast provisorio</div><div class="paso-desc">La línea Toast.makeText(... $titulo, $artista ($genero) ...).</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Escribe las líneas en rojo</div><div class="paso-desc">En su lugar, antes de la llave que cierra btnGuardarOnClick.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Los dos import</div><div class="paso-desc">import com.google.firebase.auth.FirebaseAuth y import com.google.firebase.firestore.FirebaseFirestore. Con Alt+Enter o escritos a mano.</div></div></div>
+    }</pre></div></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Borra el Toast provisorio</div><div class="paso-desc">La línea tachada de Antes: Toast.makeText(... $titulo, $artista ($genero) ...).</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Escribe las líneas en rojo</div><div class="paso-desc">En su lugar, antes de la llave que cierra btnGuardarOnClick.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Los dos import</div><div class="paso-desc">import com.google.firebase.auth.FirebaseAuth y import com.google.firebase.firestore.FirebaseFirestore. Con Alt+Enter o escritos a mano.</div></div></div>
   </div>
 </div>
 
@@ -1390,7 +1439,7 @@ class BuscarActivity : AppCompatActivity() {
   <div class="concept-label anim">Qué hace cada línea nueva</div>
   <div class="concept-title anim">Guardar la<br><span>canción</span></div>
   <div class="concept-body ancho anim">
-<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val uid = FirebaseAuth.getInstance().currentUser!!.uid</code></td><td>El UID de la cuenta con sesión abierta.</td></tr><tr><td><code>val datos = hashMapOf(</code></td><td>Empieza a armar los campos del documento...</td></tr><tr><td><code>&quot;titulo&quot; to titulo,</code></td><td>...el campo titulo con lo que se escribió...</td></tr><tr><td><code>&quot;veces&quot; to 0</code></td><td>...y veces parte en 0.</td></tr><tr><td><code>val db = FirebaseFirestore.getInstance()</code></td><td>Trae la base de datos.</td></tr><tr><td><code>db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</code></td><td>La ruta: usuarios / UID / canciones.</td></tr><tr><td><code>.add(datos)</code></td><td>Crea el documento con esos campos.</td></tr><tr><td><code>if (tarea.isSuccessful) {</code></td><td>Si se guardó: Toast Canción guardada y finish().</td></tr><tr><td><code>} else {</code></td><td>Si falló: Toast con el motivo, y se queda en el formulario para no perder lo escrito.</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val uid = FirebaseAuth.getInstance().currentUser!!.uid</code></td><td>El UID de la cuenta con sesión abierta.</td></tr><tr><td><code>val datos = hashMapOf(</code></td><td>Empieza a armar los campos del documento...</td></tr><tr><td><code>&quot;titulo&quot; to titulo,</code></td><td>...el campo titulo con lo que se escribió...</td></tr><tr><td><code>&quot;veces&quot; to 0</code></td><td>...y veces parte en 0.</td></tr><tr><td><code>val db = FirebaseFirestore.getInstance()</code></td><td>Trae la base de datos.</td></tr><tr><td><code>db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</code></td><td>La ruta: usuarios / UID / canciones.</td></tr><tr><td><code>.add(datos)</code></td><td>Crea el documento con esos campos.</td></tr><tr><td><code>if (entregado.isSuccessful) {</code></td><td>Si se guardó: Toast Canción guardada y finish().</td></tr><tr><td><code>} else {</code></td><td>Si falló: Toast con el motivo, y se queda en el formulario para no perder lo escrito.</td></tr></tbody></table>
   </div>
 </div>
 
@@ -1427,15 +1476,19 @@ class NuevaCancionActivity : AppCompatActivity() {
         }
     }
 
-    fun btnGuardarOnClick(view: View) {
-        val edtTitulo = findViewById&lt;EditText&gt;(R.id.edtTitulo)
-        val edtArtista = findViewById&lt;EditText&gt;(R.id.edtArtista)
-        val spnGenero = findViewById&lt;Spinner&gt;(R.id.spnGenero)
+    fun btnGuardarOnClick(view: View)
+    {
+        //region Variables
+        val edtTitulo = findViewById&lt;EditText&gt;(R.id.edtTituloNueva)
+        val edtArtista = findViewById&lt;EditText&gt;(R.id.edtArtistaNueva)
+        val spnGenero = findViewById&lt;Spinner&gt;(R.id.spnGeneroNueva)
 
         val titulo = edtTitulo.text.toString().trim()
         val artista = edtArtista.text.toString().trim()
         val genero = spnGenero.selectedItem.toString()
+        //endregion
 
+        //region validaciones locales
         if (titulo.isEmpty()) {
             edtTitulo.error = &quot;Escribe el título&quot;
             edtTitulo.requestFocus()
@@ -1446,6 +1499,7 @@ class NuevaCancionActivity : AppCompatActivity() {
             edtArtista.requestFocus()
             return
         }
+        //endregion
 
 <span class="hl">        val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
 <span class="hl">        val datos = hashMapOf(</span>
@@ -1458,17 +1512,18 @@ class NuevaCancionActivity : AppCompatActivity() {
 <span class="hl">        val db = FirebaseFirestore.getInstance()</span>
 <span class="hl">        db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</span>
 <span class="hl">            .add(datos)</span>
-<span class="hl">            .addOnCompleteListener(this) { tarea -&gt;</span>
-<span class="hl">                if (tarea.isSuccessful) {</span>
+<span class="hl">            .addOnCompleteListener(this) { entregado -&gt;</span>
+<span class="hl">                if (entregado.isSuccessful) {</span>
 <span class="hl">                    Toast.makeText(this, &quot;Canción guardada&quot;, Toast.LENGTH_SHORT).show()</span>
 <span class="hl">                    finish()</span>
 <span class="hl">                } else {</span>
-<span class="hl">                    Toast.makeText(this, &quot;No se pudo guardar: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo guardar: ${entregado.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
 <span class="hl">                }</span>
 <span class="hl">            }</span>
     }
 
-    fun btnCancelarOnClick(view: View) {
+    fun btnCancelarOnClick(view: View)
+    {
         finish()
     }
 }</pre></div>
@@ -1616,24 +1671,24 @@ data class Cancion(
   <div class="concept-title anim">Se va<br>el <span>listOf</span></div>
   <div class="concept-body ancho anim">
 <div style="display:flex;flex-direction:column;gap:16px;max-width:1120px;"><div class="code-block"><div class="code-title">Antes &middot; final de onCreate</div>
-<pre>        val canciones = listOf(
-            Cancion(&quot;Fix You&quot;, &quot;Coldplay&quot;, &quot;Alternativa&quot;, 12),
-            Cancion(&quot;Tren al Sur&quot;, &quot;Los Prisioneros&quot;, &quot;Rock&quot;, 8),
-            Cancion(&quot;Gracias a la Vida&quot;, &quot;Violeta Parra&quot;, &quot;Folclor&quot;, 5),
-            Cancion(&quot;Cuando Pase el Temblor&quot;, &quot;Soda Stereo&quot;, &quot;Rock&quot;, 7),
-            Cancion(&quot;Ojitos Lindos&quot;, &quot;Bad Bunny&quot;, &quot;Urbano&quot;, 20),
-            Cancion(&quot;Flowers&quot;, &quot;Miley Cyrus&quot;, &quot;Pop&quot;, 3),
-            Cancion(&quot;Déjate Caer&quot;, &quot;Los Tres&quot;, &quot;Rock&quot;, 4),
-            Cancion(&quot;Vivir Mi Vida&quot;, &quot;Marc Anthony&quot;, &quot;Salsa&quot;, 9)
-        )
+<pre>        <span class="del">val canciones= listOf(</span>
+            <span class="del">Cancion(&quot;Fix You&quot;, &quot;Coldplay&quot;, &quot;Alternativa&quot;,12),</span>
+            <span class="del">Cancion(&quot;Tren al Sur&quot;, &quot;Los Prisioneros&quot;, &quot;Rock&quot;, 8),</span>
+            <span class="del">Cancion(&quot;Gracias a la Vida&quot;, &quot;Violeta Parra&quot;, &quot;Folclor&quot;, 5),</span>
+            <span class="del">Cancion(&quot;Cuando Pase el Temblor&quot;, &quot;Soda Stereo&quot;, &quot;Rock&quot;, 7),</span>
+            <span class="del">Cancion(&quot;Ojitos Lindos&quot;, &quot;Bad Bunny&quot;, &quot;Urbano&quot;, 20),</span>
+            <span class="del">Cancion(&quot;Flowers&quot;, &quot;Miley Cyrus&quot;, &quot;Pop&quot;, 3),</span>
+            <span class="del">Cancion(&quot;Déjate Caer&quot;, &quot;Los Tres&quot;, &quot;Rock&quot;, 4),</span>
+            <span class="del">Cancion(&quot;Vivir Mi Vida&quot;, &quot;Marc Anthony&quot;, &quot;Salsa&quot;, 9)</span>
+        <span class="del">)</span>
 
-        val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCanciones)
-        rvCanciones.layoutManager = LinearLayoutManager(this)
-        rvCanciones.adapter = CancionAdapter(canciones)
+        val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCancionesLista)
+        rvCanciones.layoutManager= LinearLayoutManager(this)
+        <span class="del">rvCanciones.adapter= CancionAdapter(canciones)</span>
     }</pre></div><div class="code-block"><div class="code-title">Después &middot; final de onCreate</div>
-<pre>        val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCanciones)
-        rvCanciones.layoutManager = LinearLayoutManager(this)
-    }</pre></div></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Borra todo el val canciones = listOf(...)</div><div class="paso-desc">Desde val canciones hasta el paréntesis que cierra, las 8 canciones incluidas.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Borra la línea rvCanciones.adapter = ...</div><div class="paso-desc">El adaptador se va a poner cuando lleguen las canciones de Firestore.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Quedan dos líneas</div><div class="paso-desc">findViewById del RecyclerView y su layoutManager.</div></div></div>
+<pre>        val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCancionesLista)
+        rvCanciones.layoutManager= LinearLayoutManager(this)
+    }</pre></div></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Borra todo el val canciones= listOf(...)</div><div class="paso-desc">Las líneas tachadas de Antes. Desde val canciones hasta el paréntesis que cierra, las 8 canciones incluidas.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Borra la línea rvCanciones.adapter= ...</div><div class="paso-desc">También tachada. El adaptador se va a poner cuando lleguen las canciones de Firestore.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Quedan dos líneas</div><div class="paso-desc">findViewById del RecyclerView y su layoutManager.</div></div></div>
   </div>
 </div>
 
@@ -1650,41 +1705,42 @@ data class Cancion(
 
 <div class="slide slide-concept blue-accent">
   <span class="slide-badge badge-pasos">Paso 3 de 5 &middot; ListaActivity.kt</span>
-  <div class="concept-label anim">Debajo de onCreate, antes de btnIAOnClick</div>
+  <div class="concept-label anim">Debajo de onCreate, antes de btnAgregarOnclick</div>
   <div class="concept-title anim">Leer las<br><span>canciones</span></div>
   <div class="concept-body ancho anim">
 <div class="code-block"><div class="code-title">ListaActivity.kt &middot; dos funciones nuevas</div>
-<pre>    override fun onResume() {
-        super.onResume()
-        cargarCanciones()
-    }
-
-    fun cargarCanciones() {
-        val uid = FirebaseAuth.getInstance().currentUser!!.uid
-        val db = FirebaseFirestore.getInstance()
-        db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)
-            .orderBy(&quot;titulo&quot;)
-            .get()
-            .addOnCompleteListener(this) { tarea -&gt;
-                if (tarea.isSuccessful) {
-                    val canciones = mutableListOf&lt;Cancion&gt;()
-                    for (documento in tarea.result) {
-                        val cancion = Cancion(
-                            documento.id,
-                            documento.getString(&quot;titulo&quot;) ?: &quot;&quot;,
-                            documento.getString(&quot;artista&quot;) ?: &quot;&quot;,
-                            documento.getString(&quot;genero&quot;) ?: &quot;&quot;,
-                            (documento.getLong(&quot;veces&quot;) ?: 0L).toInt()
-                        )
-                        canciones.add(cancion)
-                    }
-                    val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCanciones)
-                    rvCanciones.adapter = CancionAdapter(canciones)
-                } else {
-                    Toast.makeText(this, &quot;No se pudo leer: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()
-                }
-            }
-    }</pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Escribe las dos funciones</div><div class="paso-desc">Después de la llave que cierra onCreate.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Los import</div><div class="paso-desc">import android.widget.Toast y import com.google.firebase.firestore.FirebaseFirestore. FirebaseAuth ya estaba de la sesión 5.</div></div></div>
+<pre><span class="hl">    override fun onResume() {</span>
+<span class="hl">        super.onResume()</span>
+<span class="hl">        cargarCanciones()</span>
+<span class="hl">    }</span>
+<span class="hl"></span>
+<span class="hl">    fun cargarCanciones()</span>
+<span class="hl">    {</span>
+<span class="hl">        val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
+<span class="hl">        val db = FirebaseFirestore.getInstance()</span>
+<span class="hl">        db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</span>
+<span class="hl">            .orderBy(&quot;titulo&quot;)</span>
+<span class="hl">            .get()</span>
+<span class="hl">            .addOnCompleteListener(this) { entregado -&gt;</span>
+<span class="hl">                if (entregado.isSuccessful) {</span>
+<span class="hl">                    val canciones = mutableListOf&lt;Cancion&gt;()</span>
+<span class="hl">                    for (documento in entregado.result) {</span>
+<span class="hl">                        val cancion = Cancion(</span>
+<span class="hl">                            documento.id,</span>
+<span class="hl">                            documento.getString(&quot;titulo&quot;) ?: &quot;&quot;,</span>
+<span class="hl">                            documento.getString(&quot;artista&quot;) ?: &quot;&quot;,</span>
+<span class="hl">                            documento.getString(&quot;genero&quot;) ?: &quot;&quot;,</span>
+<span class="hl">                            (documento.getLong(&quot;veces&quot;) ?: 0L).toInt()</span>
+<span class="hl">                        )</span>
+<span class="hl">                        canciones.add(cancion)</span>
+<span class="hl">                    }</span>
+<span class="hl">                    val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCancionesLista)</span>
+<span class="hl">                    rvCanciones.adapter = CancionAdapter(canciones)</span>
+<span class="hl">                } else {</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo leer: ${entregado.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                }</span>
+<span class="hl">            }</span>
+<span class="hl">    }</span></pre></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Escribe las dos funciones</div><div class="paso-desc">Después de la llave que cierra onCreate.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Los tres import</div><div class="paso-desc">import android.widget.Toast, import com.google.firebase.auth.FirebaseAuth y import com.google.firebase.firestore.FirebaseFirestore. Están en rojo en el archivo completo (paso 4).</div></div></div>
   </div>
 </div>
 
@@ -1694,7 +1750,7 @@ data class Cancion(
   <div class="concept-label anim">La consulta</div>
   <div class="concept-title anim">Pedir<br>la <span>colección</span></div>
   <div class="concept-body ancho anim">
-<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>override fun onResume() {</code></td><td>Cada vez que la Lista se ve...</td></tr><tr><td><code>cargarCanciones()</code></td><td>...pide las canciones.</td></tr><tr><td><code>db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</code></td><td>La misma ruta que al guardar.</td></tr><tr><td><code>.orderBy(&quot;titulo&quot;)</code></td><td>Ordenadas por título, de la A a la Z.</td></tr><tr><td><code>.get()</code></td><td>Pide todos los documentos de esa colección, una vez.</td></tr><tr><td><code>val canciones = mutableListOf&lt;Cancion&gt;()</code></td><td>Una lista vacía a la que se le pueden agregar elementos (listOf no deja).</td></tr><tr><td><code>for (documento in tarea.result) {</code></td><td>Recorre los documentos que llegaron, uno por uno.</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>override fun onResume() {</code></td><td>Cada vez que la Lista se ve...</td></tr><tr><td><code>cargarCanciones()</code></td><td>...pide las canciones.</td></tr><tr><td><code>db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</code></td><td>La misma ruta que al guardar.</td></tr><tr><td><code>.orderBy(&quot;titulo&quot;)</code></td><td>Ordenadas por título, de la A a la Z.</td></tr><tr><td><code>.get()</code></td><td>Pide todos los documentos de esa colección, una vez.</td></tr><tr><td><code>val canciones = mutableListOf&lt;Cancion&gt;()</code></td><td>Una lista vacía a la que se le pueden agregar elementos (listOf no deja).</td></tr><tr><td><code>for (documento in entregado.result) {</code></td><td>Recorre los documentos que llegaron, uno por uno.</td></tr></tbody></table>
   </div>
 </div>
 
@@ -1704,7 +1760,7 @@ data class Cancion(
   <div class="concept-label anim">De documento a Cancion</div>
   <div class="concept-title anim">Armar cada<br><span>Cancion</span></div>
   <div class="concept-body ancho anim">
-<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>documento.id</code></td><td>El ID del documento, para el campo id.</td></tr><tr><td><code>documento.getString(&quot;titulo&quot;) ?: &quot;&quot;</code></td><td>Lee el campo titulo como texto. ?: "" significa: si no existe, usa un texto vacío.</td></tr><tr><td><code>(documento.getLong(&quot;veces&quot;) ?: 0L).toInt()</code></td><td>Firestore guarda los números como Long (número grande). Si no existe, 0L. toInt() lo deja como Int, que es lo que pide Cancion.</td></tr><tr><td><code>canciones.add(cancion)</code></td><td>Suma la canción a la lista.</td></tr><tr><td><code>rvCanciones.adapter = CancionAdapter(canciones)</code></td><td>Con todas las canciones, pone el adaptador de la clase asincrónica 1. Va dentro del if: si se pusiera afuera, la lista estaría vacía todavía.</td></tr></tbody></table><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Los nombres tienen que ser idénticos</strong><p>"titulo" al leer tiene que ser igual a "titulo" al guardar. Si guardaste "Titulo" o "título", getString da null y la fila sale vacía.</p></div></div>
+<table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>documento.id</code></td><td>El ID del documento, para el campo id.</td></tr><tr><td><code>documento.getString(&quot;titulo&quot;) ?: &quot;&quot;</code></td><td>Lee el campo titulo como texto. ?: "" significa: si no existe, usa un texto vacío.</td></tr><tr><td><code>(documento.getLong(&quot;veces&quot;) ?: 0L).toInt()</code></td><td>Firestore guarda los números como Long (número grande). Si no existe, 0L. toInt() lo deja como Int, que es lo que pide Cancion. Las canciones que lleguen desde iTunes (clase asincrónica 2) no traen veces: gracias a ?: 0L se muestran con 0.</td></tr><tr><td><code>canciones.add(cancion)</code></td><td>Suma la canción a la lista.</td></tr><tr><td><code>rvCanciones.adapter = CancionAdapter(canciones)</code></td><td>Con todas las canciones, pone el adaptador de la clase asincrónica 1. Va dentro del if: si se pusiera afuera, la lista estaría vacía todavía.</td></tr></tbody></table><div class="callout callout-warn anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Los nombres tienen que ser idénticos</strong><p>"titulo" al leer tiene que ser igual a "titulo" al guardar. Si guardaste "Titulo" o "título", getString da null y la fila sale vacía.</p></div></div>
   </div>
 </div>
 
@@ -1727,7 +1783,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.auth.FirebaseAuth
+<span class="hl">import com.google.firebase.auth.FirebaseAuth</span>
 <span class="hl">import com.google.firebase.firestore.FirebaseFirestore</span>
 
 class ListaActivity : AppCompatActivity() {
@@ -1741,8 +1797,8 @@ class ListaActivity : AppCompatActivity() {
             insets
         }
 
-        val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCanciones)
-        rvCanciones.layoutManager = LinearLayoutManager(this)
+        val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCancionesLista)
+        rvCanciones.layoutManager= LinearLayoutManager(this)
     }
 
 <span class="hl">    override fun onResume() {</span>
@@ -1750,16 +1806,17 @@ class ListaActivity : AppCompatActivity() {
 <span class="hl">        cargarCanciones()</span>
 <span class="hl">    }</span>
 <span class="hl"></span>
-<span class="hl">    fun cargarCanciones() {</span>
+<span class="hl">    fun cargarCanciones()</span>
+<span class="hl">    {</span>
 <span class="hl">        val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
 <span class="hl">        val db = FirebaseFirestore.getInstance()</span>
 <span class="hl">        db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</span>
 <span class="hl">            .orderBy(&quot;titulo&quot;)</span>
 <span class="hl">            .get()</span>
-<span class="hl">            .addOnCompleteListener(this) { tarea -&gt;</span>
-<span class="hl">                if (tarea.isSuccessful) {</span>
+<span class="hl">            .addOnCompleteListener(this) { entregado -&gt;</span>
+<span class="hl">                if (entregado.isSuccessful) {</span>
 <span class="hl">                    val canciones = mutableListOf&lt;Cancion&gt;()</span>
-<span class="hl">                    for (documento in tarea.result) {</span>
+<span class="hl">                    for (documento in entregado.result) {</span>
 <span class="hl">                        val cancion = Cancion(</span>
 <span class="hl">                            documento.id,</span>
 <span class="hl">                            documento.getString(&quot;titulo&quot;) ?: &quot;&quot;,</span>
@@ -1769,29 +1826,28 @@ class ListaActivity : AppCompatActivity() {
 <span class="hl">                        )</span>
 <span class="hl">                        canciones.add(cancion)</span>
 <span class="hl">                    }</span>
-<span class="hl">                    val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCanciones)</span>
+<span class="hl">                    val rvCanciones = findViewById&lt;RecyclerView&gt;(R.id.rvCancionesLista)</span>
 <span class="hl">                    rvCanciones.adapter = CancionAdapter(canciones)</span>
 <span class="hl">                } else {</span>
-<span class="hl">                    Toast.makeText(this, &quot;No se pudo leer: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo leer: ${entregado.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
 <span class="hl">                }</span>
 <span class="hl">            }</span>
 <span class="hl">    }</span>
 
-    fun btnIAOnClick(view: View) {
-        val intent = Intent(this, IAActivity::class.java)
-        startActivity(intent)
-    }
-
-    fun btnAgregarOnClick(view: View) {
+    fun btnAgregarOnclick(view: View)
+    {
         val intent = Intent(this, BuscarActivity::class.java)
         startActivity(intent)
     }
 
-    fun btnSalirOnClick(view: View) {
-        val auth = FirebaseAuth.getInstance()
-        auth.signOut()
-        val intent = Intent(this, MainActivity::class.java)
+    fun btnIAOnClick(view: View)
+    {
+        val intent = Intent(this, IAActivity::class.java)
         startActivity(intent)
+    }
+
+    fun btnSalirOnClick(view: View)
+    {
         finish()
     }
 }</pre></div>
@@ -1804,7 +1860,7 @@ class ListaActivity : AppCompatActivity() {
   <div class="concept-label anim">Cada cuenta, sus canciones</div>
   <div class="concept-title anim">Prueba<br>la <span>Lista</span></div>
   <div class="concept-body ancho anim">
-<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Run e ingresa con tu cuenta</div><div class="paso-desc">La Lista muestra las 3 canciones del bloque 05, ordenadas: Fix You, Gracias a la Vida, Tren al Sur.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Agrega una cuarta</div><div class="paso-desc">Flowers, Miley Cyrus, Pop. Al guardar vuelves a la Lista y ya aparece.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Cierra la app y ábrela</div><div class="paso-desc">Las 4 siguen ahí.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Toca la X y crea otra cuenta</div><div class="paso-desc">Registro con otro correo, por ejemplo bruno@prueba.cl. Ingresa con ella.</div></div></div><div class="paso"><div class="paso-num">5</div><div class="paso-cont"><div class="paso-tit">La Lista de Bruno</div><div class="paso-desc">Vacía. Las canciones son de la otra cuenta.</div></div></div><div class="code-block"><div class="code-title">Lo que quedó en Firestore</div>
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Run e ingresa con tu cuenta</div><div class="paso-desc">La Lista muestra las 3 canciones del bloque 05, ordenadas: Fix You, Gracias a la Vida, Tren al Sur.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Agrega una cuarta</div><div class="paso-desc">Flowers, Miley Cyrus, Pop. Al guardar vuelves a la Lista y ya aparece.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Cierra la app, ábrela e ingresa</div><div class="paso-desc">Las 4 siguen ahí.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Toca la X y crea otra cuenta</div><div class="paso-desc">La app se cierra. Ábrela, toca ¿No tienes cuenta? Regístrate y crea bruno@prueba.cl. Ingresa con esa cuenta.</div></div></div><div class="paso"><div class="paso-num">5</div><div class="paso-cont"><div class="paso-tit">La Lista de Bruno</div><div class="paso-desc">Vacía. Las canciones son de la otra cuenta.</div></div></div><div class="code-block"><div class="code-title">Lo que quedó en Firestore</div>
 <pre>Firestore de tu proyecto
 └── usuarios
     ├── Xk3pQ9...                  Ana
@@ -1842,12 +1898,12 @@ class ListaActivity : AppCompatActivity() {
   <div class="concept-title anim">El +1<br><span>guarda</span></div>
   <div class="concept-body ancho anim">
 <div style="display:flex;flex-direction:column;gap:16px;max-width:1120px;"><div class="code-block"><div class="code-title">Antes (clase asincrónica 1)</div>
-<pre>        holder.btnMasUno.setOnClickListener {
-            cancion.veces = cancion.veces + 1
+<pre>        holder.btnMasUno.setOnClickListener{
+            cancion.veces = cancion.veces+1
             holder.txtVeces.text = &quot;Escuchada ${cancion.veces} veces&quot;
         }</pre></div><div class="code-block"><div class="code-title">Después</div>
-<pre>        holder.btnMasUno.setOnClickListener {
-            cancion.veces = cancion.veces + 1
+<pre>        holder.btnMasUno.setOnClickListener{
+            cancion.veces = cancion.veces+1
             holder.txtVeces.text = &quot;Escuchada ${cancion.veces} veces&quot;
 
 <span class="hl">            val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
@@ -1866,7 +1922,7 @@ class ListaActivity : AppCompatActivity() {
   <div class="concept-title anim">Enviar<br>el <span>id</span></div>
   <div class="concept-body ancho anim">
 <div style="display:flex;flex-direction:column;gap:16px;max-width:1120px;"><div class="code-block"><div class="code-title">Antes (clase asincrónica 1)</div>
-<pre>        holder.itemView.setOnClickListener {
+<pre>        holder.itemView.setOnClickListener{
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
             intent.putExtra(&quot;cancion&quot;, cancion.titulo)
@@ -1875,7 +1931,7 @@ class ListaActivity : AppCompatActivity() {
             intent.putExtra(&quot;veces&quot;, cancion.veces)
             contexto.startActivity(intent)
         }</pre></div><div class="code-block"><div class="code-title">Después</div>
-<pre>        holder.itemView.setOnClickListener {
+<pre>        holder.itemView.setOnClickListener{
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
 <span class="hl">            intent.putExtra(&quot;id&quot;, cancion.id)</span>
@@ -1896,7 +1952,6 @@ class ListaActivity : AppCompatActivity() {
   <div class="concept-body ancho anim">
 <div class="code-block"><div class="code-title">CancionAdapter.kt</div>
 <pre>package com.example.mimusica
-
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
@@ -1907,14 +1962,16 @@ import androidx.recyclerview.widget.RecyclerView
 <span class="hl">import com.google.firebase.auth.FirebaseAuth</span>
 <span class="hl">import com.google.firebase.firestore.FirebaseFirestore</span>
 
-class CancionAdapter(private val canciones: List&lt;Cancion&gt;) :
-    RecyclerView.Adapter&lt;CancionAdapter.FilaViewHolder&gt;() {
+class CancionAdapter(private val canciones: List&lt;Cancion&gt;):
+RecyclerView.Adapter&lt;CancionAdapter.FilaViewHolder&gt;()
+{
+    class FilaViewHolder(view: View): RecyclerView.ViewHolder(view)
+    {
+        val txtTitulo: TextView = view.findViewById(R.id.txtTituloFilaItem)
+        val txtArtista: TextView = view.findViewById(R.id.txtArtistaFilaItem)
+        val txtVeces: TextView = view.findViewById(R.id.txtVecesFilaItem)
+        val btnMasUno: Button = view.findViewById(R.id.btnMasUnoFilaItem)
 
-    class FilaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val txtTitulo: TextView = view.findViewById(R.id.txtTituloFila)
-        val txtArtista: TextView = view.findViewById(R.id.txtArtistaFila)
-        val txtVeces: TextView = view.findViewById(R.id.txtVecesFila)
-        val btnMasUno: Button = view.findViewById(R.id.btnMasUno)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilaViewHolder {
@@ -1927,13 +1984,13 @@ class CancionAdapter(private val canciones: List&lt;Cancion&gt;) :
     }
 
     override fun onBindViewHolder(holder: FilaViewHolder, position: Int) {
-        val cancion = canciones[position]
-        holder.txtTitulo.text = cancion.titulo
-        holder.txtArtista.text = cancion.artista
+       val cancion = canciones[position]
+        holder.txtTitulo.text =cancion.titulo
+        holder.txtArtista.text= cancion.artista
         holder.txtVeces.text = &quot;Escuchada ${cancion.veces} veces&quot;
 
-        holder.btnMasUno.setOnClickListener {
-            cancion.veces = cancion.veces + 1
+        holder.btnMasUno.setOnClickListener{
+            cancion.veces = cancion.veces+1
             holder.txtVeces.text = &quot;Escuchada ${cancion.veces} veces&quot;
 
 <span class="hl">            val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
@@ -1943,7 +2000,7 @@ class CancionAdapter(private val canciones: List&lt;Cancion&gt;) :
 <span class="hl">                .update(&quot;veces&quot;, cancion.veces)</span>
         }
 
-        holder.itemView.setOnClickListener {
+        holder.itemView.setOnClickListener{
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
 <span class="hl">            intent.putExtra(&quot;id&quot;, cancion.id)</span>
@@ -1965,26 +2022,28 @@ class CancionAdapter(private val canciones: List&lt;Cancion&gt;) :
   <div class="concept-title anim">Eliminar<br>de <span>verdad</span></div>
   <div class="concept-body ancho anim">
 <div style="display:flex;flex-direction:column;gap:16px;max-width:1120px;"><div class="code-block"><div class="code-title">Antes (sesión 4)</div>
-<pre>    fun btnEliminarOnClick(view: View) {
-        Toast.makeText(this, &quot;Canción eliminada&quot;, Toast.LENGTH_SHORT).show()
-        finish()
+<pre>    fun btnEliminarOnClick(view: View)
+    {
+        <span class="del">Toast.makeText(this, &quot;Canción eliminada&quot;, Toast.LENGTH_SHORT).show()</span>
+        <span class="del">finish()</span>
     }</pre></div><div class="code-block"><div class="code-title">Después</div>
-<pre>    fun btnEliminarOnClick(view: View) {
+<pre>    fun btnEliminarOnClick(view: View)
+    {
 <span class="hl">        val id = intent.getStringExtra(&quot;id&quot;)!!</span>
 <span class="hl">        val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
 <span class="hl">        val db = FirebaseFirestore.getInstance()</span>
 <span class="hl">        db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</span>
 <span class="hl">            .document(id)</span>
 <span class="hl">            .delete()</span>
-<span class="hl">            .addOnCompleteListener(this) { tarea -&gt;</span>
-<span class="hl">                if (tarea.isSuccessful) {</span>
-                    Toast.makeText(this, &quot;Canción eliminada&quot;, Toast.LENGTH_SHORT).show()
-                    finish()
+<span class="hl">            .addOnCompleteListener(this) { entregado -&gt;</span>
+<span class="hl">                if (entregado.isSuccessful) {</span>
+<span class="hl">                    Toast.makeText(this, &quot;Canción eliminada&quot;, Toast.LENGTH_SHORT).show()</span>
+<span class="hl">                    finish()</span>
 <span class="hl">                } else {</span>
-<span class="hl">                    Toast.makeText(this, &quot;No se pudo eliminar: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo eliminar: ${entregado.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
 <span class="hl">                }</span>
 <span class="hl">            }</span>
-    }</pre></div></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val id = intent.getStringExtra(&quot;id&quot;)!!</code></td><td>Recibe el id que envió el adaptador. !!: siempre viene, porque el Detalle solo se abre desde una fila.</td></tr><tr><td><code>.document(id)</code></td><td>El documento de esta canción.</td></tr><tr><td><code>.delete()</code></td><td>Lo borra completo, con todos sus campos.</td></tr><tr><td><code>if (tarea.isSuccessful) {</code></td><td>Si se borró: Toast y finish(). Al volver, onResume de la Lista vuelve a leer y la canción ya no está.</td></tr></tbody></table>
+    }</pre></div></div><div class="callout callout-info anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>El Toast y el finish() no se pierden</strong><p>Se borran de donde estaban (tachados) y se vuelven a escribir dentro del if (en rojo): ahora solo se muestran si Firestore borró de verdad.</p></div></div><table class="tbl"><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>val id = intent.getStringExtra(&quot;id&quot;)!!</code></td><td>Recibe el id que envió el adaptador. !!: siempre viene, porque el Detalle solo se abre desde una fila.</td></tr><tr><td><code>.document(id)</code></td><td>El documento de esta canción.</td></tr><tr><td><code>.delete()</code></td><td>Lo borra completo, con todos sus campos.</td></tr><tr><td><code>if (entregado.isSuccessful) {</code></td><td>Si se borró: Toast y finish(). Al volver, onResume de la Lista vuelve a leer y la canción ya no está.</td></tr></tbody></table>
   </div>
 </div>
 
@@ -2024,32 +2083,38 @@ class DetalleActivity : AppCompatActivity() {
         val genero = intent.getStringExtra(&quot;genero&quot;)
         val veces = intent.getIntExtra(&quot;veces&quot;, 0)
 
-        val txtCancion = findViewById&lt;TextView&gt;(R.id.txtCancion)
-        val txtArtista = findViewById&lt;TextView&gt;(R.id.txtArtista)
-        val txtGenero = findViewById&lt;TextView&gt;(R.id.txtGenero)
-        val txtVeces = findViewById&lt;TextView&gt;(R.id.txtVeces)
+        val txtCancion = findViewById&lt;TextView&gt;(R.id.txtCancionDetalle)
+        val txtArtista= findViewById&lt;TextView&gt;(R.id.txtArtistaDetalle)
+        val txtGenero = findViewById&lt;TextView&gt;(R.id.txtGeneroDetalle)
+        val txtVeces = findViewById&lt;TextView&gt;(R.id.txtVecesDetalle)
 
-        txtCancion.text = cancion
+        txtCancion.text =cancion
         txtArtista.text = artista
         txtGenero.text = genero
         txtVeces.text = &quot;Escuchada $veces veces&quot;
     }
 
-    fun btnEliminarOnClick(view: View) {
+    fun btnEliminarOnClick(view: View)
+    {
 <span class="hl">        val id = intent.getStringExtra(&quot;id&quot;)!!</span>
 <span class="hl">        val uid = FirebaseAuth.getInstance().currentUser!!.uid</span>
 <span class="hl">        val db = FirebaseFirestore.getInstance()</span>
 <span class="hl">        db.collection(&quot;usuarios&quot;).document(uid).collection(&quot;canciones&quot;)</span>
 <span class="hl">            .document(id)</span>
 <span class="hl">            .delete()</span>
-<span class="hl">            .addOnCompleteListener(this) { tarea -&gt;</span>
-<span class="hl">                if (tarea.isSuccessful) {</span>
-                    Toast.makeText(this, &quot;Canción eliminada&quot;, Toast.LENGTH_SHORT).show()
-                    finish()
+<span class="hl">            .addOnCompleteListener(this) { entregado -&gt;</span>
+<span class="hl">                if (entregado.isSuccessful) {</span>
+<span class="hl">                    Toast.makeText(this, &quot;Canción eliminada&quot;, Toast.LENGTH_SHORT).show()</span>
+<span class="hl">                    finish()</span>
 <span class="hl">                } else {</span>
-<span class="hl">                    Toast.makeText(this, &quot;No se pudo eliminar: ${tarea.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="hl">                    Toast.makeText(this, &quot;No se pudo eliminar: ${entregado.exception?.message}&quot;, Toast.LENGTH_LONG).show()</span>
 <span class="hl">                }</span>
 <span class="hl">            }</span>
+    }
+
+    fun btnVolverOnClick(view: View)
+    {
+        finish()
     }
 }</pre></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Los import</strong><p>Los dos nuevos están en rojo, arriba: FirebaseAuth y FirebaseFirestore.</p></div></div>
   </div>
@@ -2061,7 +2126,7 @@ class DetalleActivity : AppCompatActivity() {
   <div class="concept-label anim">En el emulador y en la consola</div>
   <div class="concept-title anim">Prueba el +1<br>y <span>Eliminar</span></div>
   <div class="concept-body ancho anim">
-<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Ingresa con tu cuenta</div><div class="paso-desc">Las 4 canciones del bloque 06.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Toca 3 veces el +1 de Fix You</div><div class="paso-desc">Dice Escuchada 3 veces.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Cierra la app y ábrela</div><div class="paso-desc">Sigue diciendo 3. En la consola, el campo veces de Fix You dice 3.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Toca la fila de Flowers</div><div class="paso-desc">Se abre el Detalle con sus datos.</div></div></div><div class="paso"><div class="paso-num">5</div><div class="paso-cont"><div class="paso-tit">Toca Eliminar de mi colección</div><div class="paso-desc">Toast Canción eliminada, vuelves a la Lista y Flowers ya no está. En la consola tampoco.</div></div></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>El +1 sobrevive al cerrar la app y Eliminar borra la canción de la Lista y de la consola.</p></div></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Git, Commit</div><div class="paso-desc">Menú Git, Commit (o Cmd+K en Mac / Ctrl+K en Windows).</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Revisa los archivos marcados</div><div class="paso-desc">CancionAdapter.kt y DetalleActivity.kt.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Mensaje</div><div class="paso-desc">+1 y eliminar en Firestore</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Commit and Push</div><div class="paso-desc">El botón de la flecha al lado de Commit. Confirma Push. Tu dupla hace Git, Pull.</div></div></div>
+<div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Ingresa con tu cuenta</div><div class="paso-desc">Las 4 canciones del bloque 06.</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Toca 3 veces el +1 de Fix You</div><div class="paso-desc">Dice Escuchada 3 veces.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Cierra la app, ábrela e ingresa</div><div class="paso-desc">Sigue diciendo 3. En la consola, el campo veces de Fix You dice 3.</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Toca la fila de Flowers</div><div class="paso-desc">Se abre el Detalle con sus datos.</div></div></div><div class="paso"><div class="paso-num">5</div><div class="paso-cont"><div class="paso-tit">Toca Eliminar de mi colección</div><div class="paso-desc">Toast Canción eliminada, vuelves a la Lista y Flowers ya no está. En la consola tampoco.</div></div></div><div class="callout callout-tip anim"><div class="callout-icon">&#9679;</div><div class="callout-content"><strong>Comprueba antes de seguir</strong><p>El +1 sobrevive al cerrar la app y Eliminar borra la canción de la Lista y de la consola.</p></div></div><div class="paso"><div class="paso-num">1</div><div class="paso-cont"><div class="paso-tit">Git, Commit</div><div class="paso-desc">Menú Git, Commit (o Cmd+K en Mac / Ctrl+K en Windows).</div></div></div><div class="paso"><div class="paso-num">2</div><div class="paso-cont"><div class="paso-tit">Revisa los archivos marcados</div><div class="paso-desc">CancionAdapter.kt y DetalleActivity.kt.</div></div></div><div class="paso"><div class="paso-num">3</div><div class="paso-cont"><div class="paso-tit">Mensaje</div><div class="paso-desc">+1 y eliminar en Firestore</div></div></div><div class="paso"><div class="paso-num">4</div><div class="paso-cont"><div class="paso-tit">Commit and Push</div><div class="paso-desc">El botón de la flecha al lado de Commit. Confirma Push. Tu dupla hace Git, Pull.</div></div></div>
   </div>
 </div>
 
